@@ -1986,5 +1986,90 @@
     "facebook_pending": {},
     "instagram_container_id": "18126326642062407",
     "instagram_id": "18439933498199143"
+  },
+  "2026-11-28": {
+    "plan": {
+      "slot": "2026-11-28",
+      "topic": "Fluminense FC 0\u20131 Cruzeiro EC | 2026-11-27",
+      "category": "results",
+      "format": "text",
+      "title": "Fluminense FC 0\u20131 Cruzeiro EC",
+      "caption": "Full time: Fluminense FC 0\u20131 Cruzeiro EC\n\nCampeonato Brasileiro S\u00e9rie A | 2026-11-27\nScore shown as reported by football-data.org (including extra time when applicable).\n\nWhat stood out to you?\n\nSource: https://www.football-data.org/\n#football #matchday",
+      "entities": [
+        "Fluminense FC",
+        "Cruzeiro EC"
+      ],
+      "evidence": {
+        "area": {
+          "id": 2032,
+          "name": "Brazil",
+          "code": "BRA",
+          "flag": "https://crests.football-data.org/764.svg"
+        },
+        "competition": {
+          "id": 2013,
+          "name": "Campeonato Brasileiro S\u00e9rie A",
+          "code": "BSA",
+          "type": "LEAGUE",
+          "emblem": "https://crests.football-data.org/bsa.png"
+        },
+        "season": {
+          "id": 2474,
+          "startDate": "2026-01-28",
+          "endDate": "2026-12-02",
+          "currentMatchday": 37,
+          "winner": null
+        },
+        "id": 555105,
+        "utcDate": "2026-11-27T23:00:00Z",
+        "status": "FINISHED",
+        "matchday": 37,
+        "stage": "REGULAR_SEASON",
+        "group": null,
+        "lastUpdated": "2026-11-28T04:25:09Z",
+        "homeTeam": {
+          "id": 1765,
+          "name": "Fluminense FC",
+          "shortName": "Fluminense",
+          "tla": "FLU",
+          "crest": "https://crests.football-data.org/1765.png"
+        },
+        "awayTeam": {
+          "id": 1771,
+          "name": "Cruzeiro EC",
+          "shortName": "Cruzeiro",
+          "tla": "CRU",
+          "crest": "https://crests.football-data.org/1771.png"
+        },
+        "score": {
+          "winner": "AWAY_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 0,
+            "away": 1
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "odds": {
+          "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+        },
+        "referees": [
+          {
+            "id": 206929,
+            "name": "Matheus Delgado Candan\u00e7an",
+            "type": "REFEREE",
+            "nationality": "Brazil"
+          }
+        ]
+      }
+    },
+    "facebook": {
+      "1098623579997373": "1098623579997373_122120845892340601"
+    },
+    "facebook_pending": {},
+    "instagram_skipped": "Facebook text-only post; Instagram requires an image"
   }
 }
