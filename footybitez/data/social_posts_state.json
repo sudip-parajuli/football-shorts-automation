@@ -2071,5 +2071,118 @@
     },
     "facebook_pending": {},
     "instagram_skipped": "Facebook text-only post; Instagram requires an image"
+  },
+  "2026-11-29": {
+    "plan": {
+      "slot": "2026-11-29",
+      "topic": "Rules you didn\u2019t know exist",
+      "category": "players",
+      "format": "photo",
+      "title": "The Hidden Rulebook Behind Every Football",
+      "caption": "Ever wonder what makes a football, well, a football?\n\nYou might think a football's just a ball, eh? But there are actually really strict rules governing its design.\n\nLaw 2 of the Laws of the Game, maintained by IFAB, details everything. It covers its spherical shape, size, mass, and even material composition.\n\nBeyond that, FIFA and other bodies add even more stringent standards. They ensure balls used in their competitions meet specific criteria.\n\nIt's not just about the rules, either. That iconic 32-panel design, made famous by the Adidas Telstar, was actually developed back in 1962 by Eigil Nielsen.\n\nSources: https://en.wikipedia.org/wiki/Ball_(association_football)\n\n#football #footballplayers #FootyBitez",
+      "entities": [
+        "Football (ball)",
+        "football",
+        "International Football Association Board",
+        "FIFA",
+        "Adidas Telstar",
+        "Eigil Nielsen"
+      ],
+      "evidence": {
+        "title": "The Hidden Rulebook Behind Every Football",
+        "hook": "Ever wonder what makes a football, well, a football?",
+        "primary_entity": "Football (ball)",
+        "music_mood": "reflective",
+        "segments": [
+          {
+            "text": "You might think a football's just a ball, eh? But there are actually really strict rules governing its design.",
+            "visual_keyword": "you might think football s just ball eh but there football illustration",
+            "visual_entities": [
+              "football"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso"
+            ],
+            "source_quote": "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Ball_(association_football)"
+            ]
+          },
+          {
+            "text": "Law 2 of the Laws of the Game, maintained by IFAB, details everything. It covers its spherical shape, size, mass, and even material composition.",
+            "visual_keyword": "Law 2 football ball",
+            "visual_entities": [
+              "International Football Association Board"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso"
+            ],
+            "source_quote": "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Ball_(association_football)"
+            ]
+          },
+          {
+            "text": "Beyond that, FIFA and other bodies add even more stringent standards. They ensure balls used in their competitions meet specific criteria.",
+            "visual_keyword": "FIFA ball standards",
+            "visual_entities": [
+              "FIFA"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso"
+            ],
+            "source_quote": "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Ball_(association_football)"
+            ]
+          },
+          {
+            "text": "It's not just about the rules, either. That iconic 32-panel design, made famous by the Adidas Telstar, was actually developed back in 1962 by Eigil Nielsen.",
+            "visual_keyword": "Adidas Telstar 32-panel ball",
+            "visual_entities": [
+              "Adidas Telstar",
+              "Eigil Nielsen"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso"
+            ],
+            "source_quote": "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Ball_(association_football)"
+            ]
+          }
+        ],
+        "outro": "So, next time you watch a match, spare a thought for the ball's hidden rulebook!",
+        "full_text": "Ever wonder what makes a football, well, a football? You might think a football's just a ball, eh? But there are actually really strict rules governing its design. Law 2 of the Laws of the Game, maintained by IFAB, details everything. It covers its spherical shape, size, mass, and even material composition. Beyond that, FIFA and other bodies add even more stringent standards. They ensure balls used in their competitions meet specific criteria. It's not just about the rules, either. That iconic 32-panel design, made famous by the Adidas Telstar, was actually developed back in 1962 by Eigil Nielsen. So, next time you watch a match, spare a thought for the ball's hidden rulebook!",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso",
+            "url": "https://en.wikipedia.org/wiki/Ball_(association_football)"
+          }
+        ],
+        "research_context": "ENTITY: Ball (association football)\nSOURCE URL: https://en.wikipedia.org/wiki/Ball_(association_football)\nSUMMARY: A football or soccer ball (ball use in this sport)is the ball used in the sport of association football. The ball's spherical shape, as well as its size, mass, and material composition, are specified by Law 2 of the Laws of the Game maintained by the International Football Association Board. Additional, more stringent standards are specified by FIFA and other governing bodies for the balls used in the competitions they sanction. Each FIFA changes the ball.\nThe modern 32-panel ball design was developed in 1962 by Eigil Nielsen. The design brought to prominence with Adidas Telstar which featured a black-and-white patterned spherical truncated icosahedron design, and has become a symbol of asso"
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122120946476340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18126592172062407",
+    "instagram_id": "17955077721057833"
   }
 }
