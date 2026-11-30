@@ -2184,5 +2184,89 @@
     "facebook_pending": {},
     "instagram_container_id": "18126592172062407",
     "instagram_id": "17955077721057833"
+  },
+  "2026-11-30": {
+    "plan": {
+      "slot": "2026-11-30",
+      "topic": "Why FIFA expanded the World Cup to 48 teams",
+      "category": "coaches",
+      "format": "photo",
+      "title": "Why FIFA Switched the World Cup to 48 Teams",
+      "caption": "Did expanding the World Cup really help the game?\n\nFIFA tried the 48\u2011team format at the U\u201117 World Cup in 2026, seeing more nations compete.\n\nThe success meant bigger TV audiences and more sponsor money, so senior planners copied it.\n\nCoaches now face tighter group\u2011stage schedules, but they also get chances to test youngsters on the big stage.\n\nSo, does a 48\u2011team World Cup make the sport richer for everyone?\n\nSources: https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup\n\n#football #footballtactics #FootyBitez",
+      "entities": [
+        "FIFA"
+      ],
+      "evidence": {
+        "title": "Why FIFA Switched the World Cup to 48 Teams",
+        "hook": "Did expanding the World Cup really help the game?",
+        "primary_entity": "FIFA",
+        "music_mood": "neutral",
+        "segments": [
+          {
+            "text": "FIFA tried the 48\u2011team format at the U\u201117 World Cup in 2026, seeing more nations compete.",
+            "visual_keyword": "2026 U\u201117 World Cup 48\u2011team format",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi"
+            ],
+            "source_quote": "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup"
+            ]
+          },
+          {
+            "text": "The success meant bigger TV audiences and more sponsor money, so senior planners copied it.",
+            "visual_keyword": "success meant bigger tv audiences more sponsor money senior planners football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi"
+            ],
+            "source_quote": "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup"
+            ]
+          },
+          {
+            "text": "Coaches now face tighter group\u2011stage schedules, but they also get chances to test youngsters on the big stage.",
+            "visual_keyword": "coaches now face tighter group stage schedules but also get football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi"
+            ],
+            "source_quote": "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup"
+            ]
+          }
+        ],
+        "outro": "So, does a 48\u2011team World Cup make the sport richer for everyone?",
+        "full_text": "Did expanding the World Cup really help the game? FIFA tried the 48\u2011team format at the U\u201117 World Cup in 2026, seeing more nations compete. The success meant bigger TV audiences and more sponsor money, so senior planners copied it. Coaches now face tighter group\u2011stage schedules, but they also get chances to test youngsters on the big stage. So, does a 48\u2011team World Cup make the sport richer for everyone?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi",
+            "url": "https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup"
+          }
+        ],
+        "research_context": "ENTITY: 2026 FIFA U-17 World Cup\nSOURCE URL: https://en.wikipedia.org/wiki/2026_FIFA_U-17_World_Cup\nSUMMARY: The 2026 FIFA U-17 World Cup is the 21st edition of the FIFA U-17 World Cup, the annual international men's youth football tournament contested by the under-17 national teams of the member associations of FIFA. It is being held in Qatar in November. This edition is the second edition of the annual cycle adopted by FIFA for the U-17 World Cup as well as the second to be played in a 48-team format (previously, held as a biennial 24-team tournament). As part of these changes, FIFA also granted Qatar the hosting rights for the tournament for a five-year period from 2025 to 2029.\nPortugal were the defending champions, having won their first title in 2025, but failed to qualify for this year's edi"
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122121036596340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18126738440062407",
+    "instagram_id": "17912212338334446"
   }
 }
