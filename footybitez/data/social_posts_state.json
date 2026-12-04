@@ -2358,5 +2358,122 @@
     "facebook_pending": {},
     "instagram_container_id": "18127076678062407",
     "instagram_id": "18484820098117838"
+  },
+  "2026-12-04": {
+    "plan": {
+      "slot": "2026-12-04",
+      "topic": "How pressure destroys talent",
+      "category": "matches",
+      "format": "photo",
+      "title": "When Pressure Turns Talent Into Failure on the Pitch",
+      "caption": "Can pressure really ruin a gifted footballer\u2019s career?\n\nYoung stars burst onto the scene, but stress spikes and confidence drops within weeks.\n\nAcademies spot raw skill, yet the weight of expectation smothers development and joy.\n\nEven elite players freeze in penalty shoot\u2011outs when the crowd roars louder than their thoughts.\n\nResearch shows fear of public scrutiny can cripple the mind, turning brilliance into hesitation.\n\nSo, how can clubs protect brilliance from the crushing weight of pressure?\n\nSources: https://www.youtube.com/watch?v=PieTvCHWZV8 https://www.youtube.com/watch?v=I25SlO6HOLI\n\n#football #matchday #FootyBitez",
+      "entities": [
+        "talent under pressure"
+      ],
+      "evidence": {
+        "title": "When Pressure Turns Talent Into Failure on the Pitch",
+        "hook": "Can pressure really ruin a gifted footballer\u2019s career?",
+        "primary_entity": "talent under pressure",
+        "music_mood": "reflective",
+        "segments": [
+          {
+            "text": "Young stars burst onto the scene, but stress spikes and confidence drops within weeks.",
+            "visual_keyword": "young stars burst onto scene but stress spikes confidence drops football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1",
+              "S2"
+            ],
+            "source_quotes": [
+              "SNIPPET: Aug 20, 2026 \u00b7 You won't believe this fact about How pressure destroys talent!Why do talented footballers struggle under pressure? Mental performance is crucial, as stress ...",
+              "SNIPPET: May 19, 2026 \u00b7 This video explores the psychological side of football and how pressure destroys performance when the mind isn\u2019t prepared for chaos, fear, and expectations. From confidence to mentality,... Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential. Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite"
+            ],
+            "source_quote": "SNIPPET: Aug 20, 2026 \u00b7 You won't believe this fact about How pressure destroys talent!Why do talented footballers struggle under pressure? Mental performance is crucial, as stress ...",
+            "source_urls": [
+              "https://www.youtube.com/watch?v=PieTvCHWZV8",
+              "https://www.youtube.com/watch?v=I25SlO6HOLI"
+            ]
+          },
+          {
+            "text": "Academies spot raw skill, yet the weight of expectation smothers development and joy.",
+            "visual_keyword": "academies spot raw skill yet weight expectation smothers development joy football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S3"
+            ],
+            "source_quotes": [
+              "SNIPPET: Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential."
+            ],
+            "source_quote": "SNIPPET: Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential.",
+            "source_urls": [
+              "https://pro-sportagent.com/2026/06/16/why-talented-footballers-fail-the-psychology-behind-unfulfilled-potential/"
+            ]
+          },
+          {
+            "text": "Even elite players freeze in penalty shoot\u2011outs when the crowd roars louder than their thoughts.",
+            "visual_keyword": "even elite players freeze penalty shoot outs when crowd roars football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S4"
+            ],
+            "source_quotes": [
+              "SNIPPET: Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite footballers falter under immense pressure. Research indicates that the weight of expectation and fear of public scrutiny can negatively impact their performance."
+            ],
+            "source_quote": "SNIPPET: Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite footballers falter under immense pressure. Research indicates that the weight of expectation and fear of public scrutiny can negatively impact their performance.",
+            "source_urls": [
+              "https://economictimes.indiatimes.com/us/news/psychology-explains-why-footballs-biggest-stars-face-extra-pressure-during-penalty-shootouts/articleshow/132130189.cms"
+            ]
+          },
+          {
+            "text": "Research shows fear of public scrutiny can cripple the mind, turning brilliance into hesitation.",
+            "visual_keyword": "psychology of football pressure and fear",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S2"
+            ],
+            "source_quotes": [
+              "SNIPPET: May 19, 2026 \u00b7 This video explores the psychological side of football and how pressure destroys performance when the mind isn\u2019t prepared for chaos, fear, and expectations. From confidence to mentality,... Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential. Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite"
+            ],
+            "source_quote": "SNIPPET: May 19, 2026 \u00b7 This video explores the psychological side of football and how pressure destroys performance when the mind isn\u2019t prepared for chaos, fear, and expectations. From confidence to mentality,... Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential. Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite",
+            "source_urls": [
+              "https://www.youtube.com/watch?v=I25SlO6HOLI"
+            ]
+          }
+        ],
+        "outro": "So, how can clubs protect brilliance from the crushing weight of pressure?",
+        "full_text": "Can pressure really ruin a gifted footballer\u2019s career? Young stars burst onto the scene, but stress spikes and confidence drops within weeks. Academies spot raw skill, yet the weight of expectation smothers development and joy. Even elite players freeze in penalty shoot\u2011outs when the crowd roars louder than their thoughts. Research shows fear of public scrutiny can cripple the mind, turning brilliance into hesitation. So, how can clubs protect brilliance from the crushing weight of pressure?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SNIPPET: Aug 20, 2026 \u00b7 You won't believe this fact about How pressure destroys talent!Why do talented footballers struggle under pressure? Mental performance is crucial, as stress ...",
+            "url": "https://www.youtube.com/watch?v=PieTvCHWZV8"
+          },
+          {
+            "id": "S2",
+            "text": "SNIPPET: May 19, 2026 \u00b7 This video explores the psychological side of football and how pressure destroys performance when the mind isn\u2019t prepared for chaos, fear, and expectations. From confidence to mentality,... Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential. Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite",
+            "url": "https://www.youtube.com/watch?v=I25SlO6HOLI"
+          },
+          {
+            "id": "S3",
+            "text": "SNIPPET: Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential.",
+            "url": "https://pro-sportagent.com/2026/06/16/why-talented-footballers-fail-the-psychology-behind-unfulfilled-potential/"
+          },
+          {
+            "id": "S4",
+            "text": "SNIPPET: Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite footballers falter under immense pressure. Research indicates that the weight of expectation and fear of public scrutiny can negatively impact their performance.",
+            "url": "https://economictimes.indiatimes.com/us/news/psychology-explains-why-footballs-biggest-stars-face-extra-pressure-during-penalty-shootouts/articleshow/132130189.cms"
+          }
+        ],
+        "research_context": "WEB SOURCE: How pressure destroys talent #shorts #football - YouTube\nSOURCE URL: https://www.youtube.com/watch?v=PieTvCHWZV8\nSNIPPET: Aug 20, 2026 \u00b7 You won't believe this fact about How pressure destroys talent!Why do talented footballers struggle under pressure? Mental performance is crucial, as stress ...\n\n=====\n\nWEB SOURCE: Why talented players fail under pressure? - YouTubeWhy Talented Footballers Fail | Psychology & PerformancePsychology explains why football\u2019s biggest stars face extra ...Psychological Pressure in Football: How It Affects ...Why Talented Players Shut Down Under Pressure in Soccer ...Why Do Some Footballers Crack Under Pressure?\nSOURCE URL: https://www.youtube.com/watch?v=I25SlO6HOLI\nSNIPPET: May 19, 2026 \u00b7 This video explores the psychological side of football and how pressure destroys performance when the mind isn\u2019t prepared for chaos, fear, and expectations. From confidence to mentality,... Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential. Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite \n\n=====\n\nWEB SOURCE: Why Talented Footballers Fail | Psychology & Performance\nSOURCE URL: https://pro-sportagent.com/2026/06/16/why-talented-footballers-fail-the-psychology-behind-unfulfilled-potential/\nSNIPPET: Jun 16, 2026 \u00b7 Why talented footballers fail is one of the biggest questions in modern football. Every year, clubs, academies, and scouts identify young players with exceptional talent, technical ability, and enormous potential.\n\n=====\n\nWEB SOURCE: Psychology explains why football\u2019s biggest stars face extra ...\nSOURCE URL: https://economictimes.indiatimes.com/us/news/psychology-explains-why-footballs-biggest-stars-face-extra-pressure-during-penalty-shootouts/articleshow/132130189.cms\nSNIPPET: Jul 2, 2026 \u00b7 Penalty shootouts, while thrilling, often see elite footballers falter under immense pressure. Research indicates that the weight of expectation and fear of public scrutiny can negatively impact their performance."
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122121339536340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18127247309062407",
+    "instagram_id": "18503491609108324"
   }
 }
