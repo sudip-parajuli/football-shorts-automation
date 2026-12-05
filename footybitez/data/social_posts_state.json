@@ -2475,5 +2475,93 @@
     "facebook_pending": {},
     "instagram_container_id": "18127247309062407",
     "instagram_id": "18503491609108324"
+  },
+  "2026-12-05": {
+    "plan": {
+      "slot": "2026-12-05",
+      "topic": "Sporting Clube de Portugal 3\u20132 CS Mar\u00edtimo | 2026-12-04",
+      "category": "results",
+      "format": "photo",
+      "title": "Sporting Clube de Portugal 3\u20132 CS Mar\u00edtimo",
+      "caption": "Full time: Sporting Clube de Portugal 3\u20132 CS Mar\u00edtimo\n\nPrimeira Liga | 2026-12-04\nScore shown as reported by football-data.org (including extra time when applicable).\n\nWhat stood out to you?\n\nSource: https://www.football-data.org/\n#football #matchday",
+      "entities": [
+        "Sporting Clube de Portugal",
+        "CS Mar\u00edtimo"
+      ],
+      "evidence": {
+        "area": {
+          "id": 2187,
+          "name": "Portugal",
+          "code": "POR",
+          "flag": "https://crests.football-data.org/765.svg"
+        },
+        "competition": {
+          "id": 2017,
+          "name": "Primeira Liga",
+          "code": "PPL",
+          "type": "LEAGUE",
+          "emblem": "https://crests.football-data.org/PPL.png"
+        },
+        "season": {
+          "id": 2526,
+          "startDate": "2026-08-08",
+          "endDate": "2027-05-16",
+          "currentMatchday": 13,
+          "winner": null
+        },
+        "id": 567365,
+        "utcDate": "2026-12-04T20:15:00Z",
+        "status": "FINISHED",
+        "matchday": 13,
+        "stage": "REGULAR_SEASON",
+        "group": null,
+        "lastUpdated": "2026-12-05T00:20:29Z",
+        "homeTeam": {
+          "id": 498,
+          "name": "Sporting Clube de Portugal",
+          "shortName": "Sporting CP",
+          "tla": "SPO",
+          "crest": "https://crests.football-data.org/498.png"
+        },
+        "awayTeam": {
+          "id": 5575,
+          "name": "CS Mar\u00edtimo",
+          "shortName": "Mar\u00edtimo",
+          "tla": "CSM",
+          "crest": "https://crests.football-data.org/5575.png"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 3,
+            "away": 2
+          },
+          "halfTime": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        "odds": {
+          "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+        },
+        "referees": [
+          {
+            "id": 37629,
+            "name": "Lu\u00eds Godinho",
+            "type": "REFEREE",
+            "nationality": "Portugal"
+          }
+        ]
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122121431324340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18127371611062407",
+    "instagram_id": "17895354489617934"
   }
 }
