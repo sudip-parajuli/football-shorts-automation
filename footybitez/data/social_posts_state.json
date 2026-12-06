@@ -2563,5 +2563,94 @@
     "facebook_pending": {},
     "instagram_container_id": "18127371611062407",
     "instagram_id": "17895354489617934"
+  },
+  "2026-12-06": {
+    "plan": {
+      "slot": "2026-12-06",
+      "topic": "The Neymar transfer that broke the market",
+      "category": "players",
+      "format": "text",
+      "title": "Neymar\u2019s Return to Santos Shakes Transfer Market Expectations",
+      "caption": "How can one player\u2019s move send shockwaves through the market?\n\nNeymar\u2019s latest contract sees him back at Santos, the club he captains.\n\nHe\u2019s the all\u2011time top scorer and assist\u2011provider for Brazil, a rarity that drives any fee sky\u2011high.\n\nWith over 100 goals for three clubs, his market value spikes beyond typical South American deals.\n\nWill his Santos move force clubs to rethink how they value star talent?\n\nSources: https://en.wikipedia.org/wiki/Neymar\n\n#football #footballplayers #FootyBitez",
+      "entities": [
+        "Neymar",
+        "Santos"
+      ],
+      "evidence": {
+        "title": "Neymar\u2019s Return to Santos Shakes Transfer Market Expectations",
+        "hook": "How can one player\u2019s move send shockwaves through the market?",
+        "primary_entity": "Neymar",
+        "music_mood": "tense",
+        "segments": [
+          {
+            "text": "Neymar\u2019s latest contract sees him back at Santos, the club he captains.",
+            "visual_keyword": "neymar s latest contract sees him back santos club he football illustration",
+            "visual_entities": [
+              "Neymar",
+              "Santos"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes"
+            ],
+            "source_quote": "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Neymar"
+            ]
+          },
+          {
+            "text": "He\u2019s the all\u2011time top scorer and assist\u2011provider for Brazil, a rarity that drives any fee sky\u2011high.",
+            "visual_keyword": "he s all time top scorer assist provider brazil rarity football illustration",
+            "visual_entities": [
+              "Neymar"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes"
+            ],
+            "source_quote": "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Neymar"
+            ]
+          },
+          {
+            "text": "With over 100 goals for three clubs, his market value spikes beyond typical South American deals.",
+            "visual_keyword": "over 100 goals three clubs his market value spikes beyond football illustration",
+            "visual_entities": [
+              "Neymar"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes"
+            ],
+            "source_quote": "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Neymar"
+            ]
+          }
+        ],
+        "outro": "Will his Santos move force clubs to rethink how they value star talent?",
+        "full_text": "How can one player\u2019s move send shockwaves through the market? Neymar\u2019s latest contract sees him back at Santos, the club he captains. He\u2019s the all\u2011time top scorer and assist\u2011provider for Brazil, a rarity that drives any fee sky\u2011high. With over 100 goals for three clubs, his market value spikes beyond typical South American deals. Will his Santos move force clubs to rethink how they value star talent?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes",
+            "url": "https://en.wikipedia.org/wiki/Neymar"
+          }
+        ],
+        "research_context": "ENTITY: Neymar\nSOURCE URL: https://en.wikipedia.org/wiki/Neymar\nSUMMARY: Neymar da Silva Santos J\u00fanior (born 5 February 1992), is a Brazilian professional footballer who plays as an attacking midfielder and a forward for the Campeonato Brasileiro S\u00e9rie A club Santos, which he also captains. He is known for his dribbling, technical ability, agility, passing, and finishing. Often regarded as one of the greatest players of all time, Neymar is both the all-time top goalscorer (80) and assist provider (59) for the Brazil national team. He is one of the few players to have scored over 100 goals with three different clubs. Official performance data ranked him as one of the top two players in Europe for five consecutive seasons from 2015\u201316 to 2019\u201320, ranking as the bes"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "1098623579997373_122121507728340601"
+    },
+    "facebook_pending": {},
+    "instagram_skipped": "Facebook text-only post; Instagram requires an image"
   }
 }
