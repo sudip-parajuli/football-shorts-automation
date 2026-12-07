@@ -2652,5 +2652,127 @@
     },
     "facebook_pending": {},
     "instagram_skipped": "Facebook text-only post; Instagram requires an image"
+  },
+  "2026-12-07": {
+    "plan": {
+      "slot": "2026-12-07",
+      "topic": "Jamie Vardy's rise from non-league",
+      "category": "coaches",
+      "format": "photo",
+      "title": "From Non\u2011League Grit to Premier League Glory: Vardy\u2019s Coach\u2011Crafted Rise",
+      "caption": "How did a 16\u2011year\u2011old released kid become a top\u2011flight striker?\n\nHe left Sheffield Wednesday at 16, then dropped into Stocksbridge Park Steels, learning the grind.\n\nA 25\u2011goal debut season at FC Halifax Town earned him Players' Player of the Year and caught a scout\u2019s eye.\n\nFleetwood Town paid an undisclosed fee in 2011; he hit 31 league goals, proving the coach\u2019s system worked.\n\nThose non\u2011league lessons forged his relentless press and finish, the traits that later dazzled Leicester City.\n\nWhat can today\u2019s youth coaches learn from Vardy\u2019s non\u2011league foundation?\n\nSources: https://en.wikipedia.org/wiki/Jamie_Vardy\n\n#football #footballtactics #FootyBitez\n\nPhoto: \u041a\u0438\u0440\u0438\u043b\u043b \u0412\u0435\u043d\u0435\u0434\u0438\u043a\u0442\u043e\u0432 / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:Jamie_Vardy_2018_(cropped).jpg / https://creativecommons.org/licenses/by-sa/3.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "Jamie Vardy",
+        "Stocksbridge Park Steels",
+        "FC Halifax Town",
+        "Fleetwood Town"
+      ],
+      "evidence": {
+        "title": "From Non\u2011League Grit to Premier League Glory: Vardy\u2019s Coach\u2011Crafted Rise",
+        "hook": "How did a 16\u2011year\u2011old released kid become a top\u2011flight striker?",
+        "primary_entity": "Jamie Vardy",
+        "music_mood": "reflective",
+        "segments": [
+          {
+            "text": "He left Sheffield Wednesday at 16, then dropped into Stocksbridge Park Steels, learning the grind.",
+            "visual_keyword": "Jamie Vardy at Stocksbridge Park Steels",
+            "visual_entities": [
+              "Jamie Vardy",
+              "Stocksbridge Park Steels"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the"
+            ],
+            "source_quote": "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Jamie_Vardy"
+            ]
+          },
+          {
+            "text": "A 25\u2011goal debut season at FC Halifax Town earned him Players' Player of the Year and caught a scout\u2019s eye.",
+            "visual_keyword": "Vardy scoring for FC Halifax Town",
+            "visual_entities": [
+              "Jamie Vardy",
+              "FC Halifax Town"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the"
+            ],
+            "source_quote": "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Jamie_Vardy"
+            ]
+          },
+          {
+            "text": "Fleetwood Town paid an undisclosed fee in 2011; he hit 31 league goals, proving the coach\u2019s system worked.",
+            "visual_keyword": "fleetwood town paid undisclosed fee 2011 he hit 31 league football illustration",
+            "visual_entities": [
+              "Jamie Vardy",
+              "Fleetwood Town"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the"
+            ],
+            "source_quote": "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Jamie_Vardy"
+            ]
+          },
+          {
+            "text": "Those non\u2011league lessons forged his relentless press and finish, the traits that later dazzled Leicester City.",
+            "visual_keyword": "those non league lessons forged his relentless press finish traits football illustration",
+            "visual_entities": [
+              "Jamie Vardy"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the"
+            ],
+            "source_quote": "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Jamie_Vardy"
+            ]
+          }
+        ],
+        "outro": "What can today\u2019s youth coaches learn from Vardy\u2019s non\u2011league foundation?",
+        "full_text": "How did a 16\u2011year\u2011old released kid become a top\u2011flight striker? He left Sheffield Wednesday at 16, then dropped into Stocksbridge Park Steels, learning the grind. A 25\u2011goal debut season at FC Halifax Town earned him Players' Player of the Year and caught a scout\u2019s eye. Fleetwood Town paid an undisclosed fee in 2011; he hit 31 league goals, proving the coach\u2019s system worked. Those non\u2011league lessons forged his relentless press and finish, the traits that later dazzled Leicester City. What can today\u2019s youth coaches learn from Vardy\u2019s non\u2011league foundation?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the",
+            "url": "https://en.wikipedia.org/wiki/Jamie_Vardy"
+          }
+        ],
+        "research_context": "ENTITY: Jamie Vardy\nSOURCE URL: https://en.wikipedia.org/wiki/Jamie_Vardy\nSUMMARY: Jamie Richard Vardy (n\u00e9  Gill; born 11 January 1987) is an English professional footballer who plays as a striker for EFL Championship club Burnley.\nAfter being released by Sheffield Wednesday at age 16, Vardy began his senior career with Stocksbridge Park Steels. He broke into the first team in 2007 and spent three seasons there before joining Northern Premier League Premier Division club FC Halifax Town in 2010. Scoring 25 goals in his debut season, he won the club's Players' Player of the Year award and then moved to Conference Premier club Fleetwood Town in August 2011 for an undisclosed fee. He scored 31 league goals in his first season at his new team, winning the team's Player of the "
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia primary entity image",
+        "subject": "Jamie Vardy",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Jamie_Vardy_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jamie_Vardy_2018_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "creator": "\u041a\u0438\u0440\u0438\u043b\u043b \u0412\u0435\u043d\u0435\u0434\u0438\u043a\u0442\u043e\u0432",
+        "verification": "exact football article identity; entity portrait, not match footage"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122121592322340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18127657352062407",
+    "instagram_id": "18041548940847764"
   }
 }
