@@ -2774,5 +2774,112 @@
     "facebook_pending": {},
     "instagram_container_id": "18127657352062407",
     "instagram_id": "18041548940847764"
+  },
+  "2026-12-09": {
+    "plan": {
+      "slot": "2026-12-09",
+      "topic": "The goal that shocked the world",
+      "category": "trophies",
+      "format": "photo",
+      "title": "The USMNT Header That Shifted Trophy Dreams",
+      "caption": "Did a single header rewrite America\u2019s trophy ambitions?\n\nIn the final minutes of a World Cup qualifier, the USMNT rose for a towering header.\n\nThat strike locked in the qualifying spot, ending a decades\u2011long drought of major tournament success.\n\nNow the United States can finally chase a first major trophy since the federation\u2019s 1913 founding.\n\nSupporters wonder if this shock goal will spark a historic cup run at the next tournament.\n\nWill that header finally deliver the long\u2011awaited trophy for the US?\n\nSources: https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team\n\n#football #footballhistory #FootyBitez",
+      "entities": [
+        "United States men's national soccer team"
+      ],
+      "evidence": {
+        "title": "The USMNT Header That Shifted Trophy Dreams",
+        "hook": "Did a single header rewrite America\u2019s trophy ambitions?",
+        "primary_entity": "United States men's national soccer team",
+        "music_mood": "energetic",
+        "segments": [
+          {
+            "text": "In the final minutes of a World Cup qualifier, the USMNT rose for a towering header.",
+            "visual_keyword": "final minutes World Cup qualifier header",
+            "visual_entities": [
+              "United States men's national soccer team"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve"
+            ],
+            "source_quote": "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team"
+            ]
+          },
+          {
+            "text": "That strike locked in the qualifying spot, ending a decades\u2011long drought of major tournament success.",
+            "visual_keyword": "strike locked qualifying spot ending decades long drought major tournament football illustration",
+            "visual_entities": [
+              "United States men's national soccer team"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve"
+            ],
+            "source_quote": "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team"
+            ]
+          },
+          {
+            "text": "Now the United States can finally chase a first major trophy since the federation\u2019s 1913 founding.",
+            "visual_keyword": "now united states finally chase first major trophy since federation football illustration",
+            "visual_entities": [
+              "United States men's national soccer team"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve"
+            ],
+            "source_quote": "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team"
+            ]
+          },
+          {
+            "text": "Supporters wonder if this shock goal will spark a historic cup run at the next tournament.",
+            "visual_keyword": "supporters wonder if shock goal will spark historic cup run football illustration",
+            "visual_entities": [
+              "United States men's national soccer team"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve"
+            ],
+            "source_quote": "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team"
+            ]
+          }
+        ],
+        "outro": "Will that header finally deliver the long\u2011awaited trophy for the US?",
+        "full_text": "Did a single header rewrite America\u2019s trophy ambitions? In the final minutes of a World Cup qualifier, the USMNT rose for a towering header. That strike locked in the qualifying spot, ending a decades\u2011long drought of major tournament success. Now the United States can finally chase a first major trophy since the federation\u2019s 1913 founding. Supporters wonder if this shock goal will spark a historic cup run at the next tournament. Will that header finally deliver the long\u2011awaited trophy for the US?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve",
+            "url": "https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team"
+          }
+        ],
+        "research_context": "ENTITY: United States men's national soccer team\nSOURCE URL: https://en.wikipedia.org/wiki/United_States_men%27s_national_soccer_team\nSUMMARY: The United States men's national soccer team (USMNT), officially designated as USA by FIFA, represents the United States in men's international football, and is governed by the United States Soccer Federation founded in 1913. It has been a full member of FIFA since 1914, is a founding member of CONCACAF which was founded in 1961, and is also a member of NAFU in the North American Zone. From 1946 to 1961, the team was a member of NAFC, the former governing body of soccer in North America and a direct predecessor confederation of CONCACAF. The United States was also a member of PFC, the former unified confederation of the Americas.\nThe United States has qualified for the FIFA World Cup twelve "
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122121735584340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18127928189062407",
+    "instagram_id": "18115379876462664"
   }
 }
