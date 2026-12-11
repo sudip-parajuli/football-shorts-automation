@@ -2881,5 +2881,123 @@
     "facebook_pending": {},
     "instagram_container_id": "18127928189062407",
     "instagram_id": "18115379876462664"
+  },
+  "2026-12-11": {
+    "plan": {
+      "slot": "2026-12-11",
+      "topic": "Top 10 one-season wonders in Premier League history",
+      "category": "matches",
+      "format": "photo",
+      "title": "Inside the United Premier Soccer League Expansion",
+      "caption": "Can a regional league grow to over nine hundred teams?\n\nThe United Premier Soccer League started in twenty eleven as a regional competition in Southern California.\n\nBy the twenty twenty six season, the American league expanded to include over nine hundred teams across fifty states, Canada, and Mexico.\n\nTeams play two seasons each year, leading to regional playoffs and a single national champion.\n\nSome regions feature internal promotion and relegation across up to three levels.\n\nHow far will this American league expand next?\n\nSources: https://en.wikipedia.org/wiki/United_Premier_Soccer_League\n\n#football #matchday #FootyBitez\n\nPhoto: Makelevi / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:York_United_Lionel_Lopez.jpg / https://creativecommons.org/licenses/by-sa/4.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "United Premier Soccer League",
+        "Leonel L\u00f3pez"
+      ],
+      "evidence": {
+        "title": "Inside the United Premier Soccer League Expansion",
+        "hook": "Can a regional league grow to over nine hundred teams?",
+        "primary_entity": "United Premier Soccer League",
+        "music_mood": "neutral",
+        "segments": [
+          {
+            "text": "The United Premier Soccer League started in twenty eleven as a regional competition in Southern California.",
+            "visual_keyword": "united premier soccer league started twenty eleven regional competition southern football illustration",
+            "visual_entities": [
+              "United Premier Soccer League",
+              "Leonel L\u00f3pez"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi"
+            ],
+            "source_quote": "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_Premier_Soccer_League"
+            ]
+          },
+          {
+            "text": "By the twenty twenty six season, the American league expanded to include over nine hundred teams across fifty states, Canada, and Mexico.",
+            "visual_keyword": "twenty six season american league expanded include over nine football illustration",
+            "visual_entities": [
+              "United Premier Soccer League"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi"
+            ],
+            "source_quote": "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_Premier_Soccer_League"
+            ]
+          },
+          {
+            "text": "Teams play two seasons each year, leading to regional playoffs and a single national champion.",
+            "visual_keyword": "teams play two seasons each year leading regional playoffs single football illustration",
+            "visual_entities": [
+              "United Premier Soccer League"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi"
+            ],
+            "source_quote": "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_Premier_Soccer_League"
+            ]
+          },
+          {
+            "text": "Some regions feature internal promotion and relegation across up to three levels.",
+            "visual_keyword": "soccer promotion and relegation",
+            "visual_entities": [
+              "United Premier Soccer League"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi"
+            ],
+            "source_quote": "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/United_Premier_Soccer_League"
+            ]
+          }
+        ],
+        "outro": "How far will this American league expand next?",
+        "full_text": "Can a regional league grow to over nine hundred teams? The United Premier Soccer League started in twenty eleven as a regional competition in Southern California. By the twenty twenty six season, the American league expanded to include over nine hundred teams across fifty states, Canada, and Mexico. Teams play two seasons each year, leading to regional playoffs and a single national champion. Some regions feature internal promotion and relegation across up to three levels. How far will this American league expand next?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi",
+            "url": "https://en.wikipedia.org/wiki/United_Premier_Soccer_League"
+          }
+        ],
+        "research_context": "ENTITY: United Premier Soccer League\nSOURCE URL: https://en.wikipedia.org/wiki/United_Premier_Soccer_League\nSUMMARY: The United Premier Soccer League (UPSL) is an American for-profit soccer league that was founded in Santa Ana in Southern California, with teams in regionalized conferences throughout the United States, and recently Canada and Mexico. The league was founded in 2011 by Santa Ana Winds President Leonel L\u00f3pez as a regional league for teams in Greater Los Angeles, but expanded to include 900+ teams from 50 states as of the 2026 season.\nTwo seasons are played each year, with regional play culminating in a playoff system that crowns a single national champion each season. The league features internal promotion and relegation with up to three levels in some regions; only clubs in the top-tier Premi"
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia primary entity image",
+        "subject": "Leonel L\u00f3pez",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/York_United_Lionel_Lopez.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "source_page": "https://commons.wikimedia.org/wiki/File:York_United_Lionel_Lopez.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "creator": "Makelevi",
+        "verification": "exact football article identity; entity portrait, not match footage"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122121800444340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18128080904062407",
+    "instagram_id": "17926948623223039"
   }
 }
