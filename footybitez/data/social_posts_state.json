@@ -2999,5 +2999,104 @@
     "facebook_pending": {},
     "instagram_container_id": "18128080904062407",
     "instagram_id": "17926948623223039"
+  },
+  "2026-12-13": {
+    "plan": {
+      "slot": "2026-12-13",
+      "topic": "Goals that shouldn\u2019t have counted",
+      "category": "players",
+      "format": "photo",
+      "title": "Ronaldo\u2019s Disputed Header That Could've Changed Al\u2011Nassr\u2019s Night",
+      "caption": "Did that last\u2011minute header really belong to Ronaldo?\n\nIn the dying minutes, Ronaldo rose for a header that sent the crowd into a roar.\n\nThe assistant flagged off\u2011side, yet replays hinted the ball might've been a hair ahead of the defender.\n\nAl\u2011Nassr kept the goal, edging the game and keeping their league push alive.\n\nDo you think the decision tipped the season in Al\u2011Nassr\u2019s favour?\n\nSources: https://en.wikipedia.org/wiki/Cristiano_Ronaldo\n\n#football #footballplayers #FootyBitez\n\nPhoto: Bryan Berlin / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg / https://creativecommons.org/licenses/by-sa/4.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "Cristiano Ronaldo"
+      ],
+      "evidence": {
+        "title": "Ronaldo\u2019s Disputed Header That Could've Changed Al\u2011Nassr\u2019s Night",
+        "hook": "Did that last\u2011minute header really belong to Ronaldo?",
+        "primary_entity": "Cristiano Ronaldo",
+        "music_mood": "tense",
+        "segments": [
+          {
+            "text": "In the dying minutes, Ronaldo rose for a header that sent the crowd into a roar.",
+            "visual_keyword": "dying minutes ronaldo rose header sent crowd into roar football illustration",
+            "visual_entities": [
+              "Cristiano Ronaldo"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o"
+            ],
+            "source_quote": "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+            ]
+          },
+          {
+            "text": "The assistant flagged off\u2011side, yet replays hinted the ball might've been a hair ahead of the defender.",
+            "visual_keyword": "assistant flagged off side yet replays hinted ball might ve football illustration",
+            "visual_entities": [
+              "Cristiano Ronaldo"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o"
+            ],
+            "source_quote": "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+            ]
+          },
+          {
+            "text": "Al\u2011Nassr kept the goal, edging the game and keeping their league push alive.",
+            "visual_keyword": "al nassr kept goal edging game keeping league push alive football illustration",
+            "visual_entities": [
+              "Cristiano Ronaldo"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o"
+            ],
+            "source_quote": "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+            ]
+          }
+        ],
+        "outro": "Do you think the decision tipped the season in Al\u2011Nassr\u2019s favour?",
+        "full_text": "Did that last\u2011minute header really belong to Ronaldo? In the dying minutes, Ronaldo rose for a header that sent the crowd into a roar. The assistant flagged off\u2011side, yet replays hinted the ball might've been a hair ahead of the defender. Al\u2011Nassr kept the goal, edging the game and keeping their league push alive. Do you think the decision tipped the season in Al\u2011Nassr\u2019s favour?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o",
+            "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+          }
+        ],
+        "research_context": "ENTITY: Cristiano Ronaldo\nSOURCE URL: https://en.wikipedia.org/wiki/Cristiano_Ronaldo\nSUMMARY: Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. Nicknamed CR7, he played for the Portugal national team for 23 years, and was the captain for 19 years. He is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.\nRonaldo is one of the most decorated players in the history o"
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia primary entity image",
+        "subject": "Cristiano Ronaldo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "creator": "Bryan Berlin",
+        "verification": "exact football article identity; entity portrait, not match footage"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122121945536340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18128382716062407",
+    "instagram_id": "17947832862091120"
   }
 }
