@@ -3187,5 +3187,119 @@
     },
     "facebook_pending": {},
     "instagram_skipped": "Facebook text-only post; Instagram requires an image"
+  },
+  "2026-12-15": {
+    "plan": {
+      "slot": "2026-12-15",
+      "topic": "Strangest red cards ever",
+      "category": "lifestyle",
+      "format": "photo",
+      "title": "Strangest Red Cards That Left Fans Stunned",
+      "caption": "Ever seen a player sent off for a simple celebration?\n\nReferees sometimes pull a red for tiny actions, not just fouls.\n\nThese odd dismissals expose how fragile football's rule structure really is.\n\nFrom jaw\u2011dropping referee errors to teammate bust\u2011ups, the list reads like comedy.\n\nA July 2026 piece adds fresh, funny dismissals that shocked fans worldwide.\n\nWhich bizarre red card still makes you shake your head?\n\nSources: https://soccerfancentral.com/the-strangest-red-cards-ever-issued-a-deep-dive-into-footballs-most-peculiar-penalties/ https://www.goalswithoutborders.com/weirdest-red-cards-football-history/\n\n#football #footballplayers #FootyBitez",
+      "entities": [
+        "red cards"
+      ],
+      "evidence": {
+        "title": "Strangest Red Cards That Left Fans Stunned",
+        "hook": "Ever seen a player sent off for a simple celebration?",
+        "primary_entity": "red cards",
+        "music_mood": "energetic",
+        "segments": [
+          {
+            "text": "Referees sometimes pull a red for tiny actions, not just fouls.",
+            "visual_keyword": "referees sometimes pull red tiny actions just fouls football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SNIPPET: Jun 2, 2025 \u00b7 This article looks into some of the strangest red cards ever issued, showing how wild the game can get. Key Takeaways Referees sometimes give out red cards for really odd reasons, not just typical fouls. Player actions that seem small, like celebrating too much or reacting strangely, can lead to a dismissal."
+            ],
+            "source_quote": "SNIPPET: Jun 2, 2025 \u00b7 This article looks into some of the strangest red cards ever issued, showing how wild the game can get. Key Takeaways Referees sometimes give out red cards for really odd reasons, not just typical fouls. Player actions that seem small, like celebrating too much or reacting strangely, can lead to a dismissal.",
+            "source_urls": [
+              "https://soccerfancentral.com/the-strangest-red-cards-ever-issued-a-deep-dive-into-footballs-most-peculiar-penalties/"
+            ]
+          },
+          {
+            "text": "These odd dismissals expose how fragile football's rule structure really is.",
+            "visual_keyword": "these odd dismissals expose how fragile football s rule structure football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S2"
+            ],
+            "source_quotes": [
+              "SNIPPET: The weirdest red cards ever matter because they expose football\u2019s fragile structure. The sport looks simple from a distance: two teams, one ball, one referee, one set of laws. But every match also depends on timing, psychology, identity, and interpretation. A red card is one of football\u2019s strongest tools because it changes the game immediately."
+            ],
+            "source_quote": "SNIPPET: The weirdest red cards ever matter because they expose football\u2019s fragile structure. The sport looks simple from a distance: two teams, one ball, one referee, one set of laws. But every match also depends on timing, psychology, identity, and interpretation. A red card is one of football\u2019s strongest tools because it changes the game immediately.",
+            "source_urls": [
+              "https://www.goalswithoutborders.com/weirdest-red-cards-football-history/"
+            ]
+          },
+          {
+            "text": "From jaw\u2011dropping referee errors to teammate bust\u2011ups, the list reads like comedy.",
+            "visual_keyword": "list of bizarre red cards in football history",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S3"
+            ],
+            "source_quotes": [
+              "SNIPPET: Apr 24, 2025 \u00b7 From jaw-dropping referee errors to teammate bust-ups, this list contains the 10 most bizarre red cards in football history."
+            ],
+            "source_quote": "SNIPPET: Apr 24, 2025 \u00b7 From jaw-dropping referee errors to teammate bust-ups, this list contains the 10 most bizarre red cards in football history.",
+            "source_urls": [
+              "https://www.givemesport.com/most-bizarre-red-cards-football-soccer-history-ranked/"
+            ]
+          },
+          {
+            "text": "A July 2026 piece adds fresh, funny dismissals that shocked fans worldwide.",
+            "visual_keyword": "july 2026 piece adds fresh funny dismissals shocked fans worldwide football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S4"
+            ],
+            "source_quotes": [
+              "SNIPPET: Jul 13, 2026 \u00b7 Strangest red cards in football history revealed. Explore the funniest, most controversial, and unbelievable dismissals that shocked fans worldwide."
+            ],
+            "source_quote": "SNIPPET: Jul 13, 2026 \u00b7 Strangest red cards in football history revealed. Explore the funniest, most controversial, and unbelievable dismissals that shocked fans worldwide.",
+            "source_urls": [
+              "https://www.love4football.com/history/strangest-red-cards-in-football-history"
+            ]
+          }
+        ],
+        "outro": "Which bizarre red card still makes you shake your head?",
+        "full_text": "Ever seen a player sent off for a simple celebration? Referees sometimes pull a red for tiny actions, not just fouls. These odd dismissals expose how fragile football's rule structure really is. From jaw\u2011dropping referee errors to teammate bust\u2011ups, the list reads like comedy. A July 2026 piece adds fresh, funny dismissals that shocked fans worldwide. Which bizarre red card still makes you shake your head?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SNIPPET: Jun 2, 2025 \u00b7 This article looks into some of the strangest red cards ever issued, showing how wild the game can get. Key Takeaways Referees sometimes give out red cards for really odd reasons, not just typical fouls. Player actions that seem small, like celebrating too much or reacting strangely, can lead to a dismissal.",
+            "url": "https://soccerfancentral.com/the-strangest-red-cards-ever-issued-a-deep-dive-into-footballs-most-peculiar-penalties/"
+          },
+          {
+            "id": "S2",
+            "text": "SNIPPET: The weirdest red cards ever matter because they expose football\u2019s fragile structure. The sport looks simple from a distance: two teams, one ball, one referee, one set of laws. But every match also depends on timing, psychology, identity, and interpretation. A red card is one of football\u2019s strongest tools because it changes the game immediately.",
+            "url": "https://www.goalswithoutborders.com/weirdest-red-cards-football-history/"
+          },
+          {
+            "id": "S3",
+            "text": "SNIPPET: Apr 24, 2025 \u00b7 From jaw-dropping referee errors to teammate bust-ups, this list contains the 10 most bizarre red cards in football history.",
+            "url": "https://www.givemesport.com/most-bizarre-red-cards-football-soccer-history-ranked/"
+          },
+          {
+            "id": "S4",
+            "text": "SNIPPET: Jul 13, 2026 \u00b7 Strangest red cards in football history revealed. Explore the funniest, most controversial, and unbelievable dismissals that shocked fans worldwide.",
+            "url": "https://www.love4football.com/history/strangest-red-cards-in-football-history"
+          }
+        ],
+        "research_context": "WEB SOURCE: The Strangest Red Cards Ever Issued: A Deep Dive into ...\nSOURCE URL: https://soccerfancentral.com/the-strangest-red-cards-ever-issued-a-deep-dive-into-footballs-most-peculiar-penalties/\nSNIPPET: Jun 2, 2025 \u00b7 This article looks into some of the strangest red cards ever issued, showing how wild the game can get. Key Takeaways Referees sometimes give out red cards for really odd reasons, not just typical fouls. Player actions that seem small, like celebrating too much or reacting strangely, can lead to a dismissal.\n\n=====\n\nWEB SOURCE: The Weirdest Red Cards in Football History | Goals Without ...\nSOURCE URL: https://www.goalswithoutborders.com/weirdest-red-cards-football-history/\nSNIPPET: The weirdest red cards ever matter because they expose football\u2019s fragile structure. The sport looks simple from a distance: two teams, one ball, one referee, one set of laws. But every match also depends on timing, psychology, identity, and interpretation. A red card is one of football\u2019s strongest tools because it changes the game immediately.\n\n=====\n\nWEB SOURCE: 10 Most Bizarre Red Cards in Football History [Ranked]\nSOURCE URL: https://www.givemesport.com/most-bizarre-red-cards-football-soccer-history-ranked/\nSNIPPET: Apr 24, 2025 \u00b7 From jaw-dropping referee errors to teammate bust-ups, this list contains the 10 most bizarre red cards in football history.\n\n=====\n\nWEB SOURCE: Strangest Red Cards in Football History: 15 Shocking ...\nSOURCE URL: https://www.love4football.com/history/strangest-red-cards-in-football-history\nSNIPPET: Jul 13, 2026 \u00b7 Strangest red cards in football history revealed. Explore the funniest, most controversial, and unbelievable dismissals that shocked fans worldwide."
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122122078592340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18128853851062407",
+    "instagram_id": "18163144150518807"
   }
 }
