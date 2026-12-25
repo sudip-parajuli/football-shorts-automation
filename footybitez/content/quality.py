@@ -121,3 +121,17 @@ def documentary_errors(data):
     if not 550 <= total_words <= 1300:
         errors.append("Documentary narration must be 550–1300 words")
     return errors
+
+
+def news_short_title(headline, written_title=""):
+    """Preserve the source's wording and its qualifiers in the public title."""
+    source = " ".join(headline.split()).strip()
+    if len(source) <= 100 and source:
+        return source
+    if not source:
+        source = " ".join(written_title.split()).strip() or "Football news"
+    if len(source) <= 100:
+        return source
+    # Leave room to signal that a long source headline was shortened.
+    prefix = source[:100].rsplit(" ", 1)[0] if " " in source[:100] else source[:99]
+    return prefix.rstrip(" ,:;–—-")[:99] + "…"

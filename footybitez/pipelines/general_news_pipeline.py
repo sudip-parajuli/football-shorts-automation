@@ -17,6 +17,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from dotenv import load_dotenv
+from footybitez.content.quality import news_short_title
 from footybitez.utils.llm_models import GROQ_SCRIPT_MODEL
 
 load_dotenv()
@@ -351,7 +352,7 @@ class GeneralNewsPipeline:
 
         # Post-upload routines
         if not skip_upload:
-            title = f"{topic[:60]} 🔴 BREAKING FOOTBALL NEWS #shorts"
+            title = news_short_title(topic, script.get("title") or "")
             description = (
                 f"{script.get('full_text', '')}\n\n"
                 f"Source: {chosen_story.get('link', '')}\n\n"

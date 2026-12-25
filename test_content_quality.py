@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
-from footybitez.content.quality import contains_term, short_errors, documentary_errors
+from footybitez.content.quality import contains_term, short_errors, documentary_errors, news_short_title
 from footybitez.content.script_generator import ScriptGenerator
 from footybitez.video.preflight import inspect_video
 
@@ -16,6 +16,15 @@ def good_script():
 
 
 class QualityTests(unittest.TestCase):
+    def test_news_title_preserves_source_qualifiers_and_avoids_boilerplate(self):
+        title = 'Arsenal may reopen talks over a January transfer, according to reports'
+        self.assertEqual(news_short_title(title, 'Arsenal complete transfer'), title)
+        long = 'Arsenal may reopen talks with the player after discussions with their current club about a possible January transfer'
+        result = news_short_title(long)
+        self.assertLessEqual(len(result), 100)
+        self.assertTrue(result.endswith('…'))
+        self.assertTrue(long.startswith(result[:-1] + ' '))
+
     def test_word_boundaries(self):
         for word in ('teammate', 'summary', 'command', 'performance'):
             self.assertFalse(contains_term(word, 'mma'))

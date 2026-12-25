@@ -99,13 +99,17 @@ def make_prompt(topic, category, records):
 TOPIC: {topic}
 CATEGORY: {category}
 Start with a concrete 6-12 word tension or question, no greeting or generic hype.
-Answer the topic early, explain the mechanism/evidence, then deliver the payoff.
+Use the opening and first segment to name the player, team, match, or rule
+and show a specific outcome, decision, or unresolved point from the evidence.
+Follow it with one decisive detail and explain why it matters. For tactics, name
+the run, space, marking choice, or rule the viewer should look at. Keep the final
+beat for the consequence or answer. Do not pad it with a call to follow.
 Use short spoken sentences, usually 8-16 words. Sound like a UK football
 storyteller explaining this to a friend. Prefer concrete actions and simple words;
 avoid business-report phrases such as 'modern powerbrokers navigating complex
 legal systems'. Use contractions naturally, no forced shouting or generic hype.
 Use 3-5 substantive narration segments; end with a brief topic-specific question
-or payoff. Write a specific honest title under 70 characters. Do not use asterisks.
+or payoff. Write a complete, specific title under 70 characters without hashtags or asterisks.
 Use only supplied evidence for factual claims. Each segment cites evidence_ids
 such as ["S1"]. Never reproduce source text in a source_quote field: the program
 attaches the original evidence. Dates/numbers must occur in the cited evidence.
