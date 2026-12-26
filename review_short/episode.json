@@ -1,0 +1,12 @@
+{
+ "channel":"FootyBitez",
+ "slug":"goalkeeper-eight-seconds",
+ "language":"b","voice":"bm_george",
+ "sources":["https://www.theifab.com/laws/latest/fouls-and-misconduct/?hl=en-US"],
+ "scenes":[
+  {"label":"THE GOALKEEPER RULE","title":"How long can the keeper hold it?","note":"The rule applies inside the keeper’s own penalty area.","art":"timer","line":"The keeper catches it. How long can they hold it? Go on. Take a guess.","pace":1.09,"pause":0.33},
+  {"label":"THE TIME LIMIT","title":"Eight seconds","note":"The referee decides when the keeper has control.","art":"eight","line":"Eight seconds, once the referee judges they have control.","pace":1.04,"pause":0.26},
+  {"label":"WATCH THE REFEREE","title":"The last five are visible","note":"The referee counts down with a raised hand.","art":"count","line":"Watch the ref’s hand. They count down those last five seconds.","pace":1.11,"pause":0.24},
+  {"label":"THE RESTART","title":"A corner kick","note":"The opposition takes the corner from the nearest side.","art":"corner","line":"Still holding it after eight? The other team gets a corner.","pace":1.07,"pause":0.18}
+ ]
+}
