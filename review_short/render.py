@@ -132,13 +132,18 @@ def football(d,art,p,accent,ink):
         d.arc((81,373,162,454),0,round(360*p),fill='#ce723e',width=4)
         return
     if art=='count':
-        # The five highlighted steps represent the refereeâ€™s visible countdown.
+        # The five highlighted steps represent the referee’s visible countdown.
+        d.rounded_rectangle((328,444,391,500),radius=14,fill=accent)
+        for x,top in [(331,421),(345,406),(359,401),(373,410)]:
+            d.rectangle((x,top+6,x+13,465),fill=accent)
+            d.ellipse((x,top,x+13,top+13),fill=accent)
+        d.line((331,477,311,448),fill=accent,width=13)
         for i in range(5):
             x=94+i*108
             lit=i<=int(p*5)
             d.rounded_rectangle((x,530,x+96,682),radius=18,fill=accent if lit else '#e6eee3')
             d.text((x+48,605),str(5-i),font=font(58,True),fill='white' if lit else ink,anchor='mm')
-        d.text((360,751),'REFEREEâ€™S VISIBLE COUNT',font=font(23,True),fill=accent,anchor='mm')
+        d.text((360,751),'REFEREE’S VISIBLE COUNT',font=font(23,True),fill=accent,anchor='mm')
         return
     d.arc((168,412,552,796),-90,269,fill='#dbe9d8',width=24)
     d.arc((168,412,552,796),-90,-90+round(360*p),fill=accent,width=24)
