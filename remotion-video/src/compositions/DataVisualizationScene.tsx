@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React, { useMemo } from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
@@ -109,7 +110,7 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#0A0A12',
+        backgroundColor: editorialStyle.paper,
         padding: '60px 80px',
         fontFamily: 'Barlow Condensed, sans-serif',
         display: 'flex',
@@ -121,7 +122,7 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
         style={{
           fontSize: '44px',
           fontWeight: 700,
-          color: '#FFFFFF',
+          color: editorialStyle.ink,
           textTransform: 'uppercase',
           letterSpacing: '4px',
           marginBottom: '30px',
@@ -146,20 +147,20 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
                     alignItems: 'center',
                     padding: '18px 30px',
                     margin: '10px 0',
-                    backgroundColor: '#16162a',
+                    backgroundColor: '#fffdf5',
                     borderRadius: '10px',
                     borderLeft: '6px solid #F5A623',
                     transform: `translateX(${(p - 1) * 100}%)`,
                     opacity: p,
                     fontSize: '26px',
                     fontWeight: 600,
-                    color: '#FFFFFF',
+                    color: editorialStyle.ink,
                   }}
                 >
-                  <span style={{ color: '#F5A623', marginRight: '20px', width: '35px' }}>#{entry.rank || (idx + 1)}</span>
+                  <span style={{ color: editorialStyle.numberAccent, marginRight: '20px', width: '35px' }}>#{entry.rank || (idx + 1)}</span>
                   <span style={{ flex: 1 }}>{entry.name}</span>
-                  <span style={{ color: '#AAA', marginRight: '30px', fontSize: '22px' }}>{entry.club}</span>
-                  <span style={{ color: '#F5A623', fontWeight: 700 }}>
+                  <span style={{ color: '#526569', marginRight: '30px', fontSize: '22px' }}>{entry.club}</span>
+                  <span style={{ color: editorialStyle.numberAccent, fontWeight: 700 }}>
                     {Math.round(entry.value * p)} {entry.unit || 'goals'}
                   </span>
                 </div>
@@ -170,7 +171,7 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
           <div style={{ display: 'flex', width: '100%', height: '70%', alignItems: 'center', position: 'relative' }}>
             {/* Player A (Left) */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', paddingRight: '40px' }}>
-              <div style={{ fontSize: '42px', fontWeight: 700, color: '#FFFFFF', marginBottom: '15px' }}>{head_to_head_data.playerA.name}</div>
+              <div style={{ fontSize: '42px', fontWeight: 700, color: editorialStyle.ink, marginBottom: '15px' }}>{head_to_head_data.playerA.name}</div>
               <div style={{
                 width: `${pA * 85}%`,
                 height: '55px',
@@ -188,11 +189,11 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
             </div>
             
             {/* Middle Divider */}
-            <div style={{ width: '4px', height: '100%', backgroundColor: '#FFFFFF', opacity: 0.8 }} />
+            <div style={{ width: '4px', height: '100%', backgroundColor: editorialStyle.ink, opacity: 0.8 }} />
             
             {/* Player B (Right) */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingLeft: '40px' }}>
-              <div style={{ fontSize: '42px', fontWeight: 700, color: '#FFFFFF', marginBottom: '15px' }}>{head_to_head_data.playerB.name}</div>
+              <div style={{ fontSize: '42px', fontWeight: 700, color: editorialStyle.ink, marginBottom: '15px' }}>{head_to_head_data.playerB.name}</div>
               <div style={{
                 width: `${pB * 85}%`,
                 height: '55px',
@@ -230,7 +231,7 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
                 const isLatest = idx === animatedTimelineData.filter(pt => pt.opacity >= 0.5).length - 1;
                 if (!isLatest) return null;
                 return (
-                  <div key={idx} style={{ color: '#F5A623', fontSize: '26px', fontWeight: 600, textAlign: 'center' }}>
+                  <div key={idx} style={{ color: editorialStyle.numberAccent, fontSize: '26px', fontWeight: 600, textAlign: 'center' }}>
                     {d.label}: {d.event}
                   </div>
                 );

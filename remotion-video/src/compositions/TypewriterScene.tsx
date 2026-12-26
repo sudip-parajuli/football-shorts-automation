@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
@@ -46,10 +47,10 @@ export interface TypewriterSceneProps {
 }
 
 const WEIGHT_STYLES: Record<string, React.CSSProperties> = {
-  xl_accent: { fontSize: 72, color: "#F5A623", fontWeight: 700 },
-  xl_amber:  { fontSize: 72, color: "#FFFFFF", fontWeight: 700 },
-  lg:        { fontSize: 52, color: "#FFFFFF", fontWeight: 700 },
-  md:        { fontSize: 38, color: "#AAAAAA", fontWeight: 500 },
+  xl_accent: { fontSize: 72, color: editorialStyle.numberAccent, fontWeight: 700 },
+  xl_amber:  { fontSize: 72, color: editorialStyle.ink, fontWeight: 700 },
+  lg:        { fontSize: 52, color: editorialStyle.ink, fontWeight: 700 },
+  md:        { fontSize: 38, color: '#526569', fontWeight: 500 },
   dim:       { fontSize: 28, color: "#444444", fontWeight: 400 },
 };
 
@@ -72,7 +73,7 @@ export const TypewriterScene: React.FC<TypewriterSceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#0A0A12',
+        backgroundColor: editorialStyle.paper,
         justifyContent: 'center',
         alignItems: 'center',
         padding: '0 80px',
@@ -96,7 +97,7 @@ export const TypewriterScene: React.FC<TypewriterSceneProps> = ({
           <span
             style={{
               fontSize: 52,
-              color: '#F5A623',
+              color: editorialStyle.numberAccent,
               opacity: Math.floor(frame / 12) % 2 === 0 ? 1 : 0,
               display: 'inline-block',
             }}
@@ -140,7 +141,7 @@ export const TypewriterScene: React.FC<TypewriterSceneProps> = ({
                 <span
                   style={{
                     fontSize: style.fontSize,
-                    color: '#F5A623',
+                    color: editorialStyle.numberAccent,
                     opacity: Math.floor(frame / 12) % 2 === 0 ? 1 : 0,
                     marginRight: '15px',
                     display: 'inline-block',

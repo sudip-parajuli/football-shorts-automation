@@ -23,10 +23,10 @@ class NoVerifiedResult(RuntimeError):
     """The source responded successfully but has no eligible recent result."""
 
 
-def record_skipped_result(out, reason):
-    report = {'status':'skipped', 'category':'results', 'reason':str(reason)}
+def record_skipped_result(out, reason, category='results'):
+    report = {'status':'skipped', 'category':category, 'reason':str(reason)}
     (out/'run-status.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
-    logging.info('Result post skipped: %s', reason)
+    logging.info('Post skipped: %s', reason)
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as target:
             target.write('skipped=true\n')
@@ -106,8 +106,12 @@ def main():
             if selected:
                 topic, category = selected
             else:
-                from footybitez.content.topic_generator import TopicGenerator
-                topic, _ = TopicGenerator().get_random_topic()
+                from footybitez.content.topic_generator import TopicGenerator, TopicPoolExhausted
+                try:
+                    topic, _ = TopicGenerator().get_random_topic()
+                except TopicPoolExhausted as error:
+                    record_skipped_result(out, error, category)
+                    return
         if history and not existing and history.is_duplicate(topic):
             logging.info('Topic already used. Skipping %s',topic)
             return

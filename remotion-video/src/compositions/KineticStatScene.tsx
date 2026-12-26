@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -69,7 +70,7 @@ export const KineticStatScene: React.FC<KineticStatSceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#060610',
+        backgroundColor: editorialStyle.paper,
         justifyContent: 'center',
         alignItems: 'center',
         padding: '0 80px',
@@ -94,7 +95,7 @@ export const KineticStatScene: React.FC<KineticStatSceneProps> = ({
           <div
             style={{
               fontSize: 28,
-              color: '#AAAAAA',
+              color: '#526569',
               letterSpacing: 6,
               textTransform: 'uppercase',
               marginBottom: 10,
@@ -109,7 +110,7 @@ export const KineticStatScene: React.FC<KineticStatSceneProps> = ({
         <div
           style={{
             fontSize: 200,
-            color: '#F5A623',
+            color: editorialStyle.numberAccent,
             fontWeight: 800,
             lineHeight: '0.9',
             textShadow: '0 0 20px rgba(245, 166, 35, 0.2)',
@@ -123,7 +124,7 @@ export const KineticStatScene: React.FC<KineticStatSceneProps> = ({
           style={{
             width: '120px',
             height: '4px',
-            backgroundColor: '#F5A623',
+            backgroundColor: editorialStyle.numberAccent,
             margin: '25px 0',
           }}
         />
@@ -133,7 +134,7 @@ export const KineticStatScene: React.FC<KineticStatSceneProps> = ({
           <div
             style={{
               fontSize: 48,
-              color: '#FFFFFF',
+              color: editorialStyle.ink,
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: 2,

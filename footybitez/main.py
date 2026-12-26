@@ -18,7 +18,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from footybitez.content.history import ContentHistory, DuplicateContent
-from footybitez.content.topic_generator import TopicGenerator
+from footybitez.content.topic_generator import TopicGenerator, TopicPoolExhausted
 from footybitez.content.script_generator import ScriptGenerator
 from footybitez.media.media_sourcer import MediaSourcer
 from footybitez.video.remotion_video_creator import RemotionVideoCreator
@@ -68,7 +68,14 @@ def main(argv=None):
             if requested_topic:
                 topic,category=requested_topic,requested_category
             else:
-                topic,category=topic_gen.get_random_topic(excluded_topics=tried)
+                try:
+                    topic,category=topic_gen.get_random_topic(excluded_topics=tried)
+                except TopicPoolExhausted as error:
+                    logger.warning("No unused daily topic left: %s", error)
+                    if os.getenv("GITHUB_OUTPUT"):
+                        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                            output.write("skipped=true\n")
+                    return
             if not requested_topic and topic in tried:
                 continue
             tried.add(topic)

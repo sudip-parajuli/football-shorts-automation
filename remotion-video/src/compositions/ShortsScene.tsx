@@ -1,5 +1,5 @@
 import {PaperPhotoStage} from './PaperPhotoStage';
-import {FramedImage} from '../FramedImage';
+import style from '../editorialStyle.json';
 import type {CaptionWord} from '../SpokenCaptions';
 import {EditorialGraphic, GraphicBrief} from './EditorialGraphic';
 import React, { useMemo } from 'react';
@@ -31,9 +31,9 @@ export const SafeHeadline: React.FC<{text: string; hook?: boolean}> = ({text, ho
   }, [text, hook]);
   return <div style={{position:'absolute', left:100, top:hook ? 220 : 185, width:820, height:hook ? 350 : 220,
     boxSizing:'border-box', zIndex:30, fontFamily:'Barlow Condensed', fontWeight:700,
-    fontSize:layout.fontSize, lineHeight:1.12, color:'#fffbed', textAlign:'left',
+    fontSize:layout.fontSize, lineHeight:1.12, color:style.ink, textAlign:'left',
     opacity:interpolate(frame,[0,4],[0,1],{extrapolateRight:'clamp'}),
-    textShadow:'0 4px 18px #000a'}}>
+    textShadow:'none'}}>
     {layout.lines.map((line, index) => <div key={index} style={{width:820, whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}>{line}</div>)}
   </div>;
 };
@@ -48,7 +48,7 @@ const Player: React.FC<{x:number;y:number;color?:string}> = ({x,y,color='#f7c64d
   <path d="M-29 -8 Q0 -24 29 -8 L39 44 L18 48 L11 16 L13 68 L-10 68 L-13 16 L-21 47 L-40 40 Z" fill={color}/>
 </g>;
 
-const Label: React.FC<{x:number;y:number;children:React.ReactNode;color?:string}> = ({x,y,children,color='#d8e8de'}) =>
+const Label: React.FC<{x:number;y:number;children:React.ReactNode;color?:string}> = ({x,y,children,color=style.ink}) =>
   <text x={x} y={y} textAnchor="middle" fill={color} fontSize={28} fontWeight={700} fontFamily="Barlow Condensed">{children}</text>;
 
 const Pitch: React.FC<{t:number;tactics?:boolean;training?:boolean}> = ({t,tactics,training}) => <g>
@@ -118,26 +118,25 @@ export const ShortsScene: React.FC<{scene:ShortVisual; hook?:boolean; hookText?:
   if (!hasMedia && (scene.kind!=='diagram' || !['contract','kit'].includes(scene.theme))) {
     throw new Error('Missing context-matching photo or supported explanatory diagram; unrelated filler is disabled');
   }
-  if (hasMedia && scene.photo_treatment==='archive' && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:scene.headline}/>;
-  return <AbsoluteFill style={{background:'#0b2027',overflow:'hidden'}}>
+  if (hasMedia && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:scene.headline} archive={scene.photo_treatment==='archive'}/>;
+  return <AbsoluteFill style={{background:style.paper,overflow:'hidden'}}>
     {hasMedia ? <>
-      {/\.(mp4|mov|webm)$/i.test(scene.src)
-        ? <Video src={staticFile(scene.src)} muted loop style={{width:'100%',height:'100%',objectFit:'cover'}}/>
-        : <FramedImage src={scene.src} durationInFrames={scene.duration_frames}/>}
-      <AbsoluteFill style={{background:'linear-gradient(#04131bd9 0%,#04131b22 42%,#04131bd9 85%)'}}/>
-      <div style={{position:'absolute',left:100,top:1380,color:'#a5c5bb',fontSize:24,fontFamily:'Barlow Condensed'}}>{scene.src.startsWith('card_') ? 'MATCH DATA GRAPHIC' : 'ILLUSTRATIVE FOOTAGE'}</div>
+      <div style={{position:'absolute',left:100,top:590,width:820,height:740,padding:15,boxSizing:'border-box',background:'#fffdf5',border:'1px solid #101b2430',boxShadow:'0 16px 30px #101b2430'}}>
+        <Video src={staticFile(scene.src)} muted loop style={{width:'100%',height:'100%',objectFit:'contain',background:'#e7e1d6'}}/>
+      </div>
+      <div style={{position:'absolute',left:100,top:1380,color:'#526569',fontSize:24,fontFamily:'Barlow Condensed'}}>ILLUSTRATIVE FOOTAGE</div>
     </> : <>
-      <AbsoluteFill style={{background:'radial-gradient(ellipse at 70% 45%,#28514d 0%,#0b2027 60%)'}}/>
+      <AbsoluteFill style={{backgroundImage:'radial-gradient(#101b2418 .7px,transparent .7px)',backgroundSize:'7px 7px'}}/>
       <svg viewBox="0 0 800 900" style={{position:'absolute',left:80,top:hook?520:440,width:880,height:990}}>
         {scene.theme==='contract' ? <Contract t={t}/> : scene.theme==='network' || scene.theme==='transfer'
           ? <Network t={t} transfer={scene.theme==='transfer'}/> : scene.theme==='pressure' ? <Pressure t={t}/>
           : scene.theme==='kit' ? <Kit t={t}/> : <Pitch t={t} tactics={scene.theme==='tactics'} training={scene.theme==='training'}/>}
       </svg>
-      <div style={{position:'absolute',left:100,top:1450,color:'#9cb8ae',fontSize:22,fontFamily:'Barlow Condensed',letterSpacing:2}}>ANIMATED EXPLAINER / NOT MATCH FOOTAGE</div>
+      <div style={{position:'absolute',left:100,top:1450,color:'#526569',fontSize:22,fontFamily:'Barlow Condensed',letterSpacing:2}}>ANIMATED EXPLAINER / NOT MATCH FOOTAGE</div>
     </>}
     <SafeHeadline text={hook ? hookText : scene.headline} hook={hook}/>
-    <div style={{position:'absolute',left:100,right:150,bottom:200,height:4,background:'#36534c'}}>
-      <div style={{height:4,width:`${progress*100}%`,background:'#f7c64d'}}/>
+    <div style={{position:'absolute',left:100,right:150,bottom:200,height:4,background:'#101b2420'}}>
+      <div style={{height:4,width:`${progress*100}%`,background:style.numberAccent}}/>
     </div>
   </AbsoluteFill>;
 };

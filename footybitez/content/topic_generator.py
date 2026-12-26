@@ -2,6 +2,10 @@ import random
 import os
 import json
 
+class TopicPoolExhausted(ValueError):
+    """No configured topic remains after shared publication-history filtering."""
+
+
 class TopicGenerator:
     def __init__(self):
         self.used_topics_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "used_topics.json")
@@ -121,6 +125,115 @@ class TopicGenerator:
             ]
         }
         
+        # Distinct, evergreen stories with concrete entities for grounded research.
+        # Publication history, not this list, remains the source of truth for duplicates.
+        self.categories.update({
+            "Historic club seasons": [
+                "Nottingham Forest's 1979 European Cup triumph",
+                "Nottingham Forest's 1978 English league title under Brian Clough",
+                "Aberdeen's 1983 European Cup Winners Cup campaign",
+                "Ajax's 1995 Champions League final against AC Milan",
+                "Porto's 2004 Champions League final against Monaco",
+                "Sampdoria's 1991 Serie A title season",
+                "Deportivo La Coruna's 2000 Spanish league title",
+                "Kaiserslautern's 1998 Bundesliga title after promotion",
+                "Montpellier's 2012 Ligue 1 title season",
+                "Wolfsburg's 2009 Bundesliga title season",
+                "Lille's 2011 domestic double",
+                "Napoli's 1987 first Serie A title",
+                "Bayer Leverkusen's unbeaten 2024 Bundesliga campaign",
+                "Inter Milan's 2010 Serie A Coppa Italia Champions League treble",
+                "Feyenoord's 1970 European Cup final",
+                "Celtic's 1967 Lisbon Lions European Cup triumph",
+                "Red Star Belgrade's 1991 European Cup final",
+                "Steaua Bucharest's 1986 European Cup final penalty shootout",
+                "Marseille's 1993 Champions League final",
+                "PSV Eindhoven's 1988 European Cup campaign",
+                "Atalanta's 2024 Europa League final against Bayer Leverkusen",
+                "Villarreal's 2021 Europa League final penalty shootout",
+                "Sevilla's first UEFA Cup final in 2006",
+                "Bologna's 2024 Champions League qualification under Thiago Motta",
+            ],
+            "International football turning points": [
+                "Denmark's unexpected Euro 1992 championship",
+                "Greece's Euro 2004 run under Otto Rehhagel",
+                "Senegal's 2002 World Cup opening match against France",
+                "Cameroon's 1990 World Cup quarterfinal run",
+                "South Korea's 2002 World Cup semifinal run",
+                "Morocco's 2022 World Cup quarterfinal against Portugal",
+                "Iceland's Euro 2016 knockout win against England",
+                "Wales at Euro 2016 under Chris Coleman",
+                "Costa Rica's 2014 World Cup group stage campaign",
+                "Croatia's 1998 World Cup third place finish",
+                "Uruguay's 2011 Copa America title",
+                "Chile's 2015 Copa America final against Argentina",
+                "Zambia's 2012 Africa Cup of Nations final",
+                "Ivory Coast's 2015 Africa Cup of Nations penalty shootout",
+                "Australia's 2006 World Cup knockout qualification",
+                "Japan's 2022 World Cup group stage win against Spain",
+                "Saudi Arabia's 2022 World Cup win against Argentina",
+                "The Netherlands' Euro 1988 final against the Soviet Union",
+                "France's first European Championship title in 1984",
+                "Germany's Euro 1996 golden goal final",
+                "Norway's 1995 Women's World Cup victory",
+                "Japan's 2011 Women's World Cup final",
+                "England's Euro 2022 women's football final against Germany",
+                "Spain's 2023 Women's World Cup title campaign",
+            ],
+            "People and places": [
+                "Lev Yashin's Ballon d'Or achievement in 1963",
+                "George Weah's 1995 Ballon d'Or achievement",
+                "Hristo Stoichkov's role in Bulgaria's 1994 World Cup campaign",
+                "Roger Milla's return at the 1990 World Cup",
+                "Marta and the 2007 Women's World Cup Golden Boot",
+                "Miroslav Klose's World Cup goal record journey",
+                "Davor Suker's 1998 World Cup Golden Boot",
+                "Gianluigi Buffon's 2006 World Cup campaign with Italy",
+                "Ferenc Puskas at Real Madrid after leaving Hungary",
+                "Garrincha's role in Brazil's 1962 World Cup win",
+                "Pavel Nedved's 2003 Ballon d'Or season",
+                "Kaka's 2007 Champions League season with AC Milan",
+                "Andriy Shevchenko's 2004 Ballon d'Or season",
+                "Luka Modric's 2018 Ballon d'Or season",
+                "George Best's 1968 European Cup final",
+                "Lilian Thuram's two goals in the 1998 World Cup semifinal",
+                "The history of the Maracana stadium",
+                "How the San Siro stadium became home to two clubs",
+                "The construction of the new Wembley Stadium",
+                "Dortmund's Yellow Wall and the Westfalenstadion",
+                "The origins of the Celtic Park stadium",
+                "Why Athletic Bilbao recruits players from the Basque region",
+                "The origins of the Copa Libertadores trophy",
+                "The history of football's Panenka penalty",
+            ],
+            "The game behind the game": [
+                "The history of the penalty shootout in professional football",
+                "How the Bosman ruling changed European football contracts",
+                "How goal-line technology works in football",
+                "How the UEFA Champions League coefficient system works",
+                "Why football introduced the yellow and red card system",
+                "How the golden goal rule worked and why it ended",
+                "Why the away goals rule was removed from UEFA competitions",
+                "How the FIFA Club World Cup changed its tournament format",
+                "The purpose of solidarity payments in football transfers",
+                "What training compensation means in FIFA football transfers",
+                "How professional football loans work",
+                "What a release clause means in a football contract",
+                "How a football player can become a free agent",
+                "How promotion and relegation work in the English Football League",
+                "Why football clubs maintain youth academies",
+                "How the European Championship qualification playoffs work",
+                "What expected goals measures in football analytics",
+                "How football analysts estimate pressing intensity with PPDA",
+                "Why pressing traps can isolate a defender",
+                "How overlapping and underlapping fullbacks create passing options",
+                "The difference between man marking and zonal marking at corners",
+                "How a double pivot works in a 4-2-3-1 football formation",
+                "Why a rest defence matters during an attacking transition",
+                "How the five substitution rule entered competitive football",
+            ],
+        })
+
         # Flatten for legacy support or random "any" selection
         self.all_topics = []
         for cat_topics in self.categories.values():
@@ -176,7 +289,7 @@ class TopicGenerator:
             unused = [(topic, name) for name, topics in self.categories.items()
                       for topic in topics if is_unused(topic)]
             if not unused:
-                raise ValueError("All configured topics have been used. Add fresh topics before publishing again.")
+                raise TopicPoolExhausted("All configured topics have been used. Add fresh topics before publishing again.")
             return random.choice(unused)
             
         return random.choice(available_topics), category

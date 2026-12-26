@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -17,7 +18,7 @@ const PulseMotion: React.FC<{ frame: number; fps: number; color: string; label?:
 }) => {
   const rings = [0, 6, 12, 18, 24];
   return (
-    <AbsoluteFill style={{ backgroundColor: '#06060F', alignItems: 'center', justifyContent: 'center' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, alignItems: 'center', justifyContent: 'center' }}>
       {rings.map((delay, i) => {
         const p = spring({ frame: Math.max(0, frame - delay), fps, config: { damping: 20, stiffness: 60 } });
         const scale = 0.3 + p * (0.9 + i * 0.25);
@@ -47,7 +48,7 @@ const PulseMotion: React.FC<{ frame: number; fps: number; color: string; label?:
         <div style={{
           position: 'absolute',
           bottom: '20%',
-          color: '#fff',
+          color: editorialStyle.ink,
           fontFamily: 'Barlow Condensed, sans-serif',
           fontSize: 38,
           fontWeight: 700,
@@ -77,7 +78,7 @@ const LinesMotion: React.FC<{ frame: number; fps: number; color: string; label?:
   ];
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#060610', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, overflow: 'hidden' }}>
       {/* Diagonal accent */}
       <div style={{
         position: 'absolute',
@@ -109,7 +110,7 @@ const LinesMotion: React.FC<{ frame: number; fps: number; color: string; label?:
           position: 'absolute',
           left: '8%',
           top: '38%',
-          color: '#fff',
+          color: editorialStyle.ink,
           fontFamily: 'Barlow Condensed, sans-serif',
           fontSize: 52,
           fontWeight: 800,
@@ -133,7 +134,7 @@ const GridMotion: React.FC<{ frame: number; fps: number; color: string; label?: 
   const scanY = interpolate(frame, [0, 60], [-10, 110], { extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#040410', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, overflow: 'hidden' }}>
       {/* Grid */}
       <div style={{
         position: 'absolute',
@@ -213,7 +214,7 @@ const CounterMotion: React.FC<{
   const labelOpacity = interpolate(frame, [5, 15], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#080812', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
       {/* Background glow */}
       <div style={{
         position: 'absolute',
@@ -225,7 +226,7 @@ const CounterMotion: React.FC<{
 
       {label && (
         <div style={{
-          color: '#AAA',
+          color: '#526569',
           fontFamily: 'Barlow Condensed, sans-serif',
           fontSize: 30,
           fontWeight: 600,
@@ -244,7 +245,7 @@ const CounterMotion: React.FC<{
         gap: 12,
       }}>
         <span style={{
-          color: '#fff',
+          color: editorialStyle.ink,
           fontFamily: 'Barlow Condensed, sans-serif',
           fontSize: 160,
           fontWeight: 900,
@@ -299,7 +300,7 @@ const SlashMotion: React.FC<{ frame: number; fps: number; color: string; label?:
   const labelP = spring({ frame: Math.max(0, frame - 10), fps, config: { damping: 14, stiffness: 100 } });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#050510', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, overflow: 'hidden' }}>
       {/* Primary slash */}
       <div style={{
         position: 'absolute',
@@ -327,7 +328,7 @@ const SlashMotion: React.FC<{ frame: number; fps: number; color: string; label?:
           position: 'absolute',
           left: '8%',
           top: '35%',
-          color: '#fff',
+          color: editorialStyle.ink,
           fontFamily: 'Barlow Condensed, sans-serif',
           fontSize: 64,
           fontWeight: 900,

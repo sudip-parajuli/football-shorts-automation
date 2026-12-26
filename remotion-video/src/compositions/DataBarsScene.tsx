@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -33,7 +34,7 @@ export const DataBarsScene: React.FC<DataBarsSceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#080810',
+        backgroundColor: editorialStyle.paper,
         padding: '80px 100px',
         fontFamily: 'Barlow Condensed, sans-serif',
         justifyContent: 'center',
@@ -44,7 +45,7 @@ export const DataBarsScene: React.FC<DataBarsSceneProps> = ({
         style={{
           fontSize: '48px',
           fontWeight: 700,
-          color: '#FFFFFF',
+          color: editorialStyle.ink,
           textTransform: 'uppercase',
           letterSpacing: '4px',
           marginBottom: '50px',
@@ -98,7 +99,7 @@ export const DataBarsScene: React.FC<DataBarsSceneProps> = ({
               <div
                 style={{
                   fontSize: '28px',
-                  color: '#AAAAAA',
+                  color: '#526569',
                   fontWeight: 600,
                   textTransform: 'uppercase',
                   marginBottom: '8px',
@@ -134,7 +135,7 @@ export const DataBarsScene: React.FC<DataBarsSceneProps> = ({
                     marginLeft: '20px',
                     fontSize: '32px',
                     fontWeight: 700,
-                    color: '#FFFFFF',
+                    color: editorialStyle.ink,
                     opacity: textOpacity,
                   }}
                 >

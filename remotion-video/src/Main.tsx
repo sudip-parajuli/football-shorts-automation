@@ -1,4 +1,5 @@
 import React from 'react';
+import style from './editorialStyle.json';
 import {SpokenCaptions} from './SpokenCaptions';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
@@ -41,14 +42,14 @@ type MainProps = z.infer<typeof MainSchema>;
 export const Main: React.FC<MainProps> = (props) => {
   const {fps} = useVideoConfig();
   let cumulative=0;
-  return <AbsoluteFill style={{background:'#0b2027'}}>
+  return <AbsoluteFill style={{background:style.paper}}>
     {props.sound_cues?.map((cue,index)=>props.edit_sounds?.[cue.sound] ? <Sequence key={index} from={cue.from_frame} durationInFrames={6}>
       <Audio src={staticFile(props.edit_sounds[cue.sound])} volume={.25}/>
     </Sequence> : null)}
     {props.background_music && <Audio src={staticFile(props.background_music)} volume={.04} loop/>}
-    <div style={{position:'absolute',left:100,top:80,zIndex:60,fontFamily:'Barlow Condensed',fontSize:28,letterSpacing:5,color:'#d4e2d6'}}>FOOTYBITEZ</div>
+    <div style={{position:'absolute',left:100,top:80,zIndex:60,fontFamily:'Barlow Condensed',fontSize:28,letterSpacing:5,color:style.ink}}>FOOTYBITEZ</div>
     <div style={{position:'absolute',right:160,top:65,zIndex:60,display:'flex',gap:18}}>
-      {props.club_logos?.map(src=><Img key={src} src={staticFile(src)} style={{width:80,height:80,objectFit:'contain',filter:'drop-shadow(0 3px 8px #0008)'}}/>)}
+      {props.club_logos?.map(src=><Img key={src} src={staticFile(src)} style={{width:80,height:80,objectFit:'contain',filter:'drop-shadow(0 3px 8px #101b2430)'}}/>)}
     </div>
     {props.segments.map((segment,index)=>{
       const frames=Math.max(1,Math.round(segment.duration*fps));

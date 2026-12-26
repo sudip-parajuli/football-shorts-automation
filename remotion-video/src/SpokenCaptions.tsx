@@ -22,10 +22,10 @@ export const SpokenCaptions: React.FC<{timing:CaptionWord[]}> = ({timing}) => {
   const active=groups.find((group,index)=>seconds>=group[0].start && seconds<(groups[index+1]?.[0].start ?? group[group.length-1].start+group[group.length-1].duration+.12));
   if(!active) return null;
   return <div style={{position:'absolute',left:portrait?100:200,width:portrait?780:1520,bottom:portrait?style.shortCaptionBottom:70,zIndex:50,textAlign:'center',
-    fontFamily:style.font,fontSize:portrait?64:54,fontWeight:700,lineHeight:1.12,color:'#fffbed',
-    textShadow:'0 3px 8px #000',overflowWrap:'anywhere'}}>
-    {active.map((word,index)=><span key={index} style={{color:seconds>=word.start && seconds<word.start+word.duration ? style.accent:'#fffbed',
-      background:'#031017c9',padding:'3px 8px',boxDecorationBreak:'clone'}}>{stripCaptionMarkup(word.word)} </span>)}
+    fontFamily:style.font,fontSize:portrait?64:54,fontWeight:700,lineHeight:1.12,color:style.ink,
+    textShadow:'none',overflowWrap:'anywhere'}}>
+    {active.map((word,index)=><span key={index} style={{color:seconds>=word.start && seconds<word.start+word.duration ? style.numberAccent:style.ink,
+      background:'#fffdf5ed',padding:'3px 8px',boxDecorationBreak:'clone'}}>{stripCaptionMarkup(word.word)} </span>)}
   </div>;
 };
 

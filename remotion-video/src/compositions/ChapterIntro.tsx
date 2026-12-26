@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, spring } from 'remotion';
 
@@ -30,7 +31,7 @@ export const ChapterIntro: React.FC<ChapterIntroProps> = ({ number, title, durat
   const fadeOut = interpolate(frame, [totalFrames - 8, totalFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0A0A12", opacity: fadeOut, justifyContent: 'center', alignItems: 'center' }}>
+    <AbsoluteFill style={{ backgroundColor: editorialStyle.paper, opacity: fadeOut, justifyContent: 'center', alignItems: 'center' }}>
       {/* Amber sweep line */}
       <div style={{
         position: "absolute",
@@ -38,7 +39,7 @@ export const ChapterIntro: React.FC<ChapterIntroProps> = ({ number, title, durat
         left: 0,
         width: `${lineProgress * 100}%`,
         height: 3,
-        backgroundColor: "#F5A623"
+        backgroundColor: editorialStyle.numberAccent
       }} />
       
       {/* CHAPTER X */}
@@ -47,7 +48,7 @@ export const ChapterIntro: React.FC<ChapterIntroProps> = ({ number, title, durat
         top: "32%",
         left: "50%",
         transform: `translateX(-50%) scale(${chapterScale})`,
-        color: "#F5A623",
+        color: editorialStyle.numberAccent,
         fontSize: 36,
         fontFamily: "Barlow Condensed, sans-serif",
         fontWeight: 700,
@@ -65,7 +66,7 @@ export const ChapterIntro: React.FC<ChapterIntroProps> = ({ number, title, durat
         left: "50%",
         transform: "translateX(-50%)",
         opacity: titleOpacity,
-        color: "#FFFFFF",
+        color: editorialStyle.ink,
         fontSize: 56,
         fontFamily: "Barlow Condensed, sans-serif",
         fontWeight: 700,

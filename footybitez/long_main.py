@@ -18,7 +18,7 @@ project_root = os.path.dirname(current_dir)
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from footybitez.content.topic_generator import TopicGenerator
+from footybitez.content.topic_generator import TopicGenerator, TopicPoolExhausted
 from footybitez.content.documentary_generator import DocumentaryGenerator
 from footybitez.media.media_sourcer import MediaSourcer
 from footybitez.media.voice_generator import VoiceGenerator
@@ -293,7 +293,13 @@ def main():
                 skipped.write_text(json.dumps({'reason':'Topic already used','topic':topic}),encoding='utf-8')
                 return
         else:
-            topic, category = topic_gen.get_random_topic()
+            try:
+                topic, category = topic_gen.get_random_topic()
+            except TopicPoolExhausted as error:
+                logger.warning("No unused documentary topic left: %s", error)
+                skipped.parent.mkdir(parents=True, exist_ok=True)
+                skipped.write_text(json.dumps({'reason': str(error)}), encoding='utf-8')
+                return
 
         logger.info(f"Selected Topic: {topic} ({category})")
 
