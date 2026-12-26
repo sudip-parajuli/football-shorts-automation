@@ -11,31 +11,33 @@
   "scenes": [
     {
       "label": "WHEN THE CLOCK STARTS",
-      "title": "The keeper has control",
+      "title": "Hold it past eight? Corner.",
       "note": "Training clip and match photo · Pexels",
       "art": "keeper",
       "beats": [
         {
-          "line": "See the catch? The ref starts counting once the keeper has control.",
-          "pace": 1.1,
-          "pause": 0.18,
-          "gain": 0.5
+          "line": "Hold it past eight? You’ve just conceded a corner.",
+          "pace": 1.12,
+          "pause": 0.24,
+          "gain": 1.1
         }
-      ]
+      ],
+      "sfx": "whistle_hit"
     },
     {
       "label": "THE LIMIT",
-      "title": "Eight seconds to release",
+      "title": "Hand control starts the clock",
       "note": "Applies inside the goalkeeper’s own penalty area.",
       "art": "eight",
       "beats": [
         {
-          "line": "They’ve got eight seconds to let it go.",
-          "pace": 1.07,
-          "pause": 0.2,
-          "gain": 0.7
+          "line": "Inside your box, the clock starts when the ref sees you’ve got hand control.",
+          "pace": 1.11,
+          "pause": 0.17,
+          "gain": 0
         }
-      ]
+      ],
+      "sfx": "clock"
     },
     {
       "label": "THE VISUAL COUNT",
@@ -44,12 +46,13 @@
       "art": "count",
       "beats": [
         {
-          "line": "The ref raises a hand for the final five.",
+          "line": "Five seconds left? Watch the ref’s raised hand.",
           "pace": 1.1,
-          "pause": 0.2,
-          "gain": 0
+          "pause": 0.18,
+          "gain": 0.3
         }
-      ]
+      ],
+      "sfx": "clock"
     },
     {
       "label": "IF TIME RUNS OUT",
@@ -58,18 +61,36 @@
       "art": "corner",
       "beats": [
         {
-          "line": "Still in their hands after eight?",
+          "line": "Go over eight, and the attackers get a corner on the nearest side.",
           "pace": 1.1,
-          "pause": 0.2,
-          "gain": 0.2
+          "pause": 0.21,
+          "gain": 0.45
         },
         {
-          "line": "Corner kick. To the other team.",
-          "pace": 1.06,
-          "pause": 0.17,
-          "gain": 0.9
+          "line": "Keep doing it, and you can get booked.",
+          "pace": 1.09,
+          "pause": 0.19,
+          "gain": 0
+        }
+      ],
+      "sfx": "buzzer"
+    },
+    {
+      "label": "THE TAKEAWAY",
+      "title": "Release before time runs out",
+      "note": "IFAB Law 12 · Goalkeeper control of the ball",
+      "art": "eight",
+      "sfx": "sub_drop",
+      "beats": [
+        {
+          "line": "Less stalling. Faster restarts. Blink, and you’re defending.",
+          "pace": 1.11,
+          "pause": 0.2,
+          "gain": 0.45
         }
       ]
     }
-  ]
+  ],
+  "title": "The Goalkeeper’s Eight-Second Rule",
+  "description": "When a goalkeeper controls the ball with their hands inside their own penalty area for more than eight seconds, the opponents get a corner. The referee visibly counts down the final five seconds.\n\nTraining clip: Anastasia Shuraeva / Pexels. Match photo: Franco Monsalvo / Pexels. The decision and restart are shown with original diagrams."
 }

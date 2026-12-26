@@ -34,6 +34,34 @@ def wrap(text,draw,face,width):
             current=candidate
     return lines+[current]
 
+def add_sound_effects(audio, scenes, timings):
+    """Mix original, speech-safe one-shot effects at scene boundaries."""
+    def mix(at, duration, wave):
+        first = round(at * RATE)
+        time = np.arange(round(duration * RATE)) / RATE
+        count = min(len(time), len(audio) - first)
+        if count > 0:
+            audio[first:first + count] += wave(time)[:count]
+
+    start = 0.0
+    for scene, (end, _) in zip(scenes, timings):
+        cue = scene.get('sfx')
+        if cue == 'whistle_hit':
+            mix(start, .10, lambda t: .06*np.sin(2*np.pi*(1900*t + 2500*t*t))*np.sin(np.pi*t/.10)**2)
+            mix(start + .08, .23, lambda t: .042*np.sin(2*np.pi*(64*t - 36*t*t))*np.exp(-17*t))
+        elif cue == 'clock':
+            for tick in np.arange(start + .13, end - .10, .39):
+                mix(tick, .03, lambda t: .025*np.sin(2*np.pi*1700*t)*np.exp(-130*t))
+        elif cue == 'buzzer':
+            mix(start, .15, lambda t: .03*np.tanh(2.8*np.sin(2*np.pi*147*t))*np.exp(-17*t))
+        elif cue == 'sub_drop':
+            mix(start, .30, lambda t: .043*np.sin(2*np.pi*(92*t - 79*t*t))*np.exp(-9*t))
+        elif cue:
+            raise ValueError(f'Unknown sound cue: {cue}')
+        start = end
+    return np.clip(audio, -.98, .98)
+
+
 def generate(manifest,wav):
     import torch
     from kokoro import KPipeline
@@ -83,7 +111,7 @@ def generate(manifest,wav):
             raise RuntimeError(f"No narration cues for {scene['title']}")
         timings.append((offset/RATE,tokens))
         print(f"Synthesized {scene['title']}",flush=True)
-    sf.write(wav,np.concatenate(sections),RATE)
+    sf.write(wav,add_sound_effects(np.concatenate(sections),manifest['scenes'],timings),RATE)
     return timings
 
 def group_captions(tokens):

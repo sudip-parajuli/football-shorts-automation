@@ -19,10 +19,20 @@ on:
         required: false
         default: 'General'
       publish:
-        description: 'Publish publicly to YouTube and social platforms (false creates a downloadable preview)'
+        description: 'Publish publicly (approved review artifacts go to YouTube only)'
         type: boolean
         required: false
         default: false
+      review_run_id:
+        description: 'Directed Short review workflow run ID (optional)'
+        type: string
+        required: false
+        default: ''
+      review_sha256:
+        description: 'SHA-256 of the exact review artifact you approved'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -33,6 +43,7 @@ env:
 
 jobs:
   build-and-upload:
+    if: github.event_name != 'workflow_dispatch' || inputs.review_run_id == ''
     runs-on: ubuntu-latest
 
     steps:
@@ -168,3 +179,49 @@ jobs:
           footybitez/output/visual-coverage.json
           footybitez/output/narration-report.json
           footybitez/output/visual-gaps.json
+
+  approved-short:
+    if: github.event_name == 'workflow_dispatch' && inputs.review_run_id != '' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: footybitez-approved-short-upload
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_RUN_ID: ${{ inputs.review_run_id }}
+        run: |
+          [[ "$REVIEW_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEW_RUN_ID" |
+            jq -e '.conclusion == "success" and .path == ".github/workflows/directed-short-review.yml" and (.head_branch == "editorial/shorts-quality" or .head_branch == "main")'
+      - uses: actions/download-artifact@v4
+        with:
+          name: directed-short-review
+          path: approved-review
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.review_run_id }}
+      - name: Verify approved media
+        env:
+          APPROVED_SHA: ${{ inputs.review_sha256 }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m review_short.publish_approved approved-review --sha256 "$APPROVED_SHA"
+      - name: Upload to FootyBitez
+        if: inputs.publish
+        env:
+          APPROVED_SHA: ${{ inputs.review_sha256 }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          test -n "$YOUTUBE_TOKEN_JSON"
+          python -m pip install google-api-python-client google-auth-oauthlib
+          python -m review_short.publish_approved approved-review --sha256 "$APPROVED_SHA" --publish
