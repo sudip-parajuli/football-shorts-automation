@@ -10,76 +10,64 @@
   ],
   "scenes": [
     {
-      "label": "THE GOALKEEPER RULE",
-      "title": "How long can the keeper hold it?",
-      "note": "Illustrative training footage and catch photo · Pexels",
+      "label": "WHEN THE CLOCK STARTS",
+      "title": "The keeper has control",
+      "note": "Training clip and match photo · Pexels",
       "art": "keeper",
       "beats": [
         {
-          "line": "Eight seconds. Then what?",
-          "pace": 1.12,
-          "pause": 0.15,
-          "gain": 1.1
-        },
-        {
-          "line": "Watch what happens when the keeper holds on.",
+          "line": "See the catch? The ref starts counting once the keeper has control.",
           "pace": 1.1,
-          "pause": 0.17,
-          "gain": 0
+          "pause": 0.18,
+          "gain": 0.5
         }
       ]
     },
     {
-      "label": "THE TIME LIMIT",
-      "title": "Eight seconds from control",
-      "note": "The referee decides when the keeper has control.",
+      "label": "THE LIMIT",
+      "title": "Eight seconds to release",
+      "note": "Applies inside the goalkeeper’s own penalty area.",
       "art": "eight",
       "beats": [
         {
-          "line": "The clock starts when the ref sees control.",
-          "pace": 1.08,
-          "pause": 0.14,
-          "gain": 0
+          "line": "They’ve got eight seconds to let it go.",
+          "pace": 1.07,
+          "pause": 0.2,
+          "gain": 0.7
         }
       ]
     },
     {
-      "label": "WATCH THE REFEREE",
-      "title": "Watch the raised hand",
-      "note": "The referee counts down with a raised hand.",
+      "label": "THE VISUAL COUNT",
+      "title": "The ref signals the last five",
+      "note": "Illustrated countdown · the referee uses a raised hand.",
       "art": "count",
       "beats": [
         {
-          "line": "Watch the hand.",
-          "pace": 1.11,
-          "pause": 0.1,
-          "gain": 0.5
-        },
-        {
-          "line": "That’s the last five seconds.",
-          "pace": 1.07,
-          "pause": 0.15,
+          "line": "The ref raises a hand for the final five.",
+          "pace": 1.1,
+          "pause": 0.2,
           "gain": 0
         }
       ]
     },
     {
-      "label": "THE RESTART",
-      "title": "A corner kick",
-      "note": "Opposition corner from the side nearest the keeper",
+      "label": "IF TIME RUNS OUT",
+      "title": "Corner to the other team",
+      "note": "The corner is taken from the side nearest the keeper.",
       "art": "corner",
       "beats": [
         {
-          "line": "Over eight?",
+          "line": "Still in their hands after eight?",
           "pace": 1.1,
-          "pause": 0.15,
-          "gain": 0.45
+          "pause": 0.2,
+          "gain": 0.2
         },
         {
-          "line": "Corner to the other team.",
+          "line": "Corner kick. To the other team.",
           "pace": 1.06,
-          "pause": 0.18,
-          "gain": 1.1
+          "pause": 0.17,
+          "gain": 0.9
         }
       ]
     }

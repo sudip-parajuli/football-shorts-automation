@@ -132,13 +132,13 @@ def football(d,art,p,accent,ink):
         d.arc((81,373,162,454),0,round(360*p),fill='#ce723e',width=4)
         return
     if art=='count':
-        # The five highlighted steps represent the referee’s visible countdown.
+        # The five highlighted steps represent the refereeâ€™s visible countdown.
         for i in range(5):
             x=94+i*108
             lit=i<=int(p*5)
             d.rounded_rectangle((x,530,x+96,682),radius=18,fill=accent if lit else '#e6eee3')
             d.text((x+48,605),str(5-i),font=font(58,True),fill='white' if lit else ink,anchor='mm')
-        d.text((360,751),'REFEREE’S VISIBLE COUNT',font=font(23,True),fill=accent,anchor='mm')
+        d.text((360,751),'REFEREEâ€™S VISIBLE COUNT',font=font(23,True),fill=accent,anchor='mm')
         return
     d.arc((168,412,552,796),-90,269,fill='#dbe9d8',width=24)
     d.arc((168,412,552,796),-90,-90+round(360*p),fill=accent,width=24)
@@ -203,6 +203,9 @@ def render(manifest,wav,timing,output,media):
                 else:
                     picture=keeper_still or keeper[-1]
                 im.paste(picture,(74,375))
+                if sample>=round(.65*FPS):
+                    d.rounded_rectangle((88,390,293,442),radius=13,fill='#184935')
+                    d.text((190,416),'BALL CONTROL',font=font(19,True),fill='white',anchor='mm')
             elif art=='hubble' and hubble:
                 im.paste(hubble,(74,375))
             elif space:
