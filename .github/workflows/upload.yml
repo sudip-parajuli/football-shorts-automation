@@ -185,7 +185,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      contents: read
+      contents: write
       actions: read
     concurrency:
       group: footybitez-approved-short-upload
@@ -220,6 +220,7 @@ jobs:
         if: inputs.publish
         env:
           APPROVED_SHA: ${{ inputs.review_sha256 }}
+          GITHUB_TOKEN: ${{ github.token }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
           test -n "$YOUTUBE_TOKEN_JSON"
