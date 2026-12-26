@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import {PaperPhotoStage} from './PaperPhotoStage';
 import {FramedImage} from '../FramedImage';
 import React from 'react';
@@ -91,7 +92,7 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
 
   if (photo_treatment==='archive' || photo_treatment==='comparison') {
     const sources=[cleanSrc,...(photo_treatment==='comparison' && cleanSecondarySrc?[cleanSecondarySrc]:[])];
-    return <PaperPhotoStage sources={sources} durationInFrames={durationInFrames} caption={caption || named_entity?.name || ''}/>;
+    return <PaperPhotoStage sources={sources} durationInFrames={durationInFrames} caption={caption || named_entity?.name || ''} archive={photo_treatment==='archive'}/>;
   }
 
   // Fade in over first 6 frames
@@ -105,12 +106,12 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
   const secondaryOpacity = interpolate(frame, [fps * 0.8, fps * 1.3], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#0a0a0a', opacity }}>
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: editorialStyle.paper, opacity }}>
       {/* Primary Image with Ken Burns */}
       {isMissingAsset ? (
         <AbsoluteFill
           style={{
-            background: 'linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%)',
+            background: editorialStyle.paper,
           }}
         />
       ) : (
@@ -123,7 +124,7 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.72) 100%)',
+          background: 'radial-gradient(ellipse at center, transparent 35%, #101b2418 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -136,7 +137,7 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
           left: 0,
           right: 0,
           height: '35%',
-          background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)',
+          background: 'linear-gradient(to top, #f4efe466 0%, transparent 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -168,7 +169,7 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
         >
           <Img
             src={staticFile(cleanSecondarySrc)}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', background:'#101b24' }}
+            style={{ width: '100%', height: '100%', objectFit: 'contain', background:'#fffdf5' }}
           />
         </div>
       )}
@@ -180,13 +181,13 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
             position: 'absolute',
             top: 68,
             left: 20,
-            color: '#fff',
+            color: editorialStyle.ink,
             fontFamily: 'Barlow Condensed, Oswald, sans-serif',
             fontSize: 26,
             fontWeight: 700,
             textTransform: 'uppercase',
             letterSpacing: '1.5px',
-            backgroundColor: 'rgba(245,166,35,0.92)',
+            backgroundColor: '#fffdf5ed',
             padding: '5px 16px 5px 14px',
             borderRadius: '3px',
             boxShadow: '0 2px 12px rgba(0,0,0,0.55)',
@@ -222,8 +223,8 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
           >
             <div
               style={{
-                backgroundColor: 'rgba(10,10,10,0.88)',
-                color: '#F5A623',
+                backgroundColor: '#fffdf5ed',
+                color: editorialStyle.numberAccent,
                 fontFamily: 'Barlow Condensed, Oswald, sans-serif',
                 fontSize: 22,
                 fontWeight: 700,
@@ -239,8 +240,8 @@ export const ImageScene: React.FC<ImageSceneProps> = ({
             {named_entity.description && (
               <div
                 style={{
-                  backgroundColor: 'rgba(245,166,35,0.85)',
-                  color: '#fff',
+                  backgroundColor: '#f4efe4',
+                  color: editorialStyle.ink,
                   fontFamily: 'Barlow Condensed, Oswald, sans-serif',
                   fontSize: 16,
                   fontWeight: 600,

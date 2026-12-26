@@ -1,3 +1,4 @@
+import style from '../editorialStyle.json';
 import {EditorialGraphic} from './EditorialGraphic';
 import {SpokenCaptions} from '../SpokenCaptions';
 import { cleanDisplayFields } from '../displayText';
@@ -35,11 +36,11 @@ const CinematicBars: React.FC = () => (
   <>
     <div style={{
       position: 'absolute', top: 0, left: 0, right: 0, height: 30,
-      backgroundColor: '#000', zIndex: 10, pointerEvents: 'none',
+      backgroundColor: style.paper, zIndex: 10, pointerEvents: 'none',
     }} />
     <div style={{
       position: 'absolute', bottom: 0, left: 0, right: 0, height: 30,
-      backgroundColor: '#000', zIndex: 10, pointerEvents: 'none',
+      backgroundColor: style.paper, zIndex: 10, pointerEvents: 'none',
     }} />
   </>
 );
@@ -60,7 +61,7 @@ export const MainVideo: React.FC<MainVideoProps> = ({
   let globalKbIndex = 0; // Global index for Ken Burns cycling across all scenes
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0a0a0a' }}>
+    <AbsoluteFill style={{ backgroundColor: style.paper }}>
       {/* Background Music */}
       {background_music && (
         <Audio

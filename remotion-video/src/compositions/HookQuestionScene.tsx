@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -32,7 +33,7 @@ export const HookQuestionScene: React.FC<HookQuestionSceneProps> = ({
           <span
             key={i}
             style={{
-              color: part.toLowerCase() === phrase.toLowerCase() ? '#F5A623' : '#FFFFFF',
+              color: part.toLowerCase() === phrase.toLowerCase() ? editorialStyle.numberAccent : editorialStyle.ink,
             }}
           >
             {part}
@@ -45,7 +46,7 @@ export const HookQuestionScene: React.FC<HookQuestionSceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#050510',
+        backgroundColor: editorialStyle.paper,
         justifyContent: 'center',
         alignItems: 'center',
         padding: '0 100px',
@@ -56,7 +57,7 @@ export const HookQuestionScene: React.FC<HookQuestionSceneProps> = ({
         style={{
           width: `${lineWidth}px`,
           height: '4px',
-          backgroundColor: '#F5A623',
+          backgroundColor: editorialStyle.numberAccent,
           marginBottom: '40px',
           boxShadow: '0 0 10px rgba(245, 166, 35, 0.4)',
         }}
@@ -83,7 +84,7 @@ export const HookQuestionScene: React.FC<HookQuestionSceneProps> = ({
         style={{
           width: `${lineWidth}px`,
           height: '4px',
-          backgroundColor: '#F5A623',
+          backgroundColor: editorialStyle.numberAccent,
           marginTop: '40px',
           boxShadow: '0 0 10px rgba(245, 166, 35, 0.4)',
         }}

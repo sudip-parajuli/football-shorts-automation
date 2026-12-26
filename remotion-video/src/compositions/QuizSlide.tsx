@@ -1,3 +1,4 @@
+import editorialStyle from '../editorialStyle.json';
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -25,8 +26,8 @@ export const QuizSlide: React.FC<QuizProps> = ({ question, options }) => {
 	return (
 		<AbsoluteFill
 			style={{
-				backgroundColor: '#050505',
-				color: 'white',
+				backgroundColor: editorialStyle.paper,
+				color: editorialStyle.ink,
 				display: 'flex',
 				flexDirection: 'column',
 				alignItems: 'center',
@@ -42,7 +43,7 @@ export const QuizSlide: React.FC<QuizProps> = ({ question, options }) => {
 					fontSize: '52px',
 					textTransform: 'uppercase',
 					letterSpacing: '8px',
-					color: '#F5A623',
+					color: editorialStyle.numberAccent,
 					fontWeight: 700,
 					marginBottom: '20px',
 				}}
@@ -81,8 +82,8 @@ export const QuizSlide: React.FC<QuizProps> = ({ question, options }) => {
 							fontSize: '60px',
 							padding: '28px 40px',
 							borderRadius: '18px',
-							backgroundColor: '#1A1A1A',
-							border: '2px solid #333',
+							backgroundColor: '#fffdf5',
+							border: '2px solid #101b2430',
 							display: 'flex',
 							alignItems: 'center',
 							opacity: optionOpacity(index),
@@ -91,7 +92,7 @@ export const QuizSlide: React.FC<QuizProps> = ({ question, options }) => {
 						<span
 							style={{
 								marginRight: '24px',
-								color: '#F5A623',
+								color: editorialStyle.numberAccent,
 								fontWeight: 700,
 								fontSize: '64px',
 							}}
@@ -108,7 +109,7 @@ export const QuizSlide: React.FC<QuizProps> = ({ question, options }) => {
 				style={{
 					marginTop: '50px',
 					fontSize: '44px',
-					color: '#888',
+					color: '#526569',
 					textAlign: 'center',
 					fontStyle: 'italic',
 				}}

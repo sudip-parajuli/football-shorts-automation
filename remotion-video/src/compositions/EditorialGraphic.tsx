@@ -19,9 +19,9 @@ export const EditorialGraphic:React.FC<{brief:GraphicBrief;durationInFrames:numb
   const page=pages.filter(value=>value.start<=frame/fps).at(-1) || pages[0];
   const number=brief.layout==='number' && Boolean(brief.focus);
   const decision=brief.layout==='decision';
-  const background=number?style.numberBackground:decision?style.decisionBackground:style.ink;
-  const foreground=number?style.ink:style.paper;
-  const accent=number?style.numberAccent:style.accent;
+  const background=style.paper;
+  const foreground=style.ink;
+  const accent=style.numberAccent;
   const motif=['contract','trophy','calendar','recovery','passing'].includes(brief.motif || '')?brief.motif:undefined;
   const illustrated=Boolean(motif || brief.artwork);
   const textWidth=portrait?830:illustrated?1040:1640;
@@ -49,7 +49,7 @@ export const EditorialGraphic:React.FC<{brief:GraphicBrief;durationInFrames:numb
       {brief.artwork?<GeneratedIllustration artwork={brief.artwork} frame={frame} accent={accent} timing={timing} durationInFrames={durationInFrames} fps={fps}/>:<ContextIllustration motif={motif} frame={frame} accent={accent}/>}
     </div>}
     {decision && brief.status && <div style={{position:'absolute',left:100,top:portrait?1440:810,padding:'12px 22px',border:`2px solid ${accent}`,borderRadius:8,color:accent,fontSize:28,textTransform:'uppercase'}}>{brief.status}</div>}
-    <div style={{position:'absolute',left:100,bottom:portrait?380:150,fontSize:24,letterSpacing:3,color:number?style.ink:style.muted}}>FOOTBALL EXPLAINED</div>
+    <div style={{position:'absolute',left:100,bottom:portrait?380:150,fontSize:24,letterSpacing:3,color:'#526569'}}>FOOTBALL EXPLAINED</div>
     <div style={{position:'absolute',left:100,right:portrait?150:100,bottom:portrait?200:35,height:3,background:`${style.muted}33`}}>
       <div style={{height:3,width:`${Math.min(1,frame/Math.max(1,durationInFrames-1))*100}%`,background:accent}}/>
     </div>

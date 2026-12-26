@@ -58,6 +58,16 @@ class RequestedShortTests(unittest.TestCase):
         self.topic.return_value.get_random_topic.assert_called_once()
         self.module.ScriptGenerator.return_value.generate_script.assert_called_once_with('Automatic story','Football Stories')
 
+    def test_exhausted_automatic_pool_skips_without_render_or_upload(self):
+        from footybitez.content.topic_generator import TopicPoolExhausted
+        self.topic.return_value.get_random_topic.side_effect=TopicPoolExhausted('All configured topics have been used.')
+        with patch.dict(os.environ,{'GITHUB_OUTPUT': str(Path(self.directory.name)/'outputs.txt'),'ENABLE_UPLOAD':'true'}):
+            self.module.main([])
+        self.assertIn('skipped=true', Path('outputs.txt').read_text())
+        self.module.ScriptGenerator.return_value.generate_script.assert_not_called()
+        self.module.RemotionVideoCreator.assert_not_called()
+        self.module.YouTubeUploader.assert_not_called()
+
     def test_failed_custom_research_does_not_switch_topics_or_render(self):
         self.module.ScriptGenerator.return_value.generate_script.return_value=None
         with self.assertRaises(SystemExit) as error:

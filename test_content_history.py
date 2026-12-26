@@ -85,6 +85,16 @@ class ContentHistoryTests(unittest.TestCase):
         self.assertEqual(payload['sha'],'sha-2')
         self.assertEqual(len(saved['entries']),2)
 
+    def test_refreshed_pool_can_select_new_topic_when_legacy_is_used(self):
+        from footybitez.content.topic_generator import TopicGenerator
+        generator = TopicGenerator()
+        legacy = set(generator.categories['Football Stories'])
+        fresh = "Aberdeen's 1983 European Cup Winners Cup campaign"
+        with patch.object(generator, '_load_used_topics', return_value={item.lower() for item in legacy}), \
+             patch('footybitez.content.history.ContentHistory') as history:
+            history.return_value.is_duplicate.side_effect = lambda item: item != fresh
+            self.assertEqual(generator.get_random_topic('Football Stories'), (fresh, 'Historic club seasons'))
+
     def test_topic_generator_does_not_recycle_an_exhausted_pool(self):
         from footybitez.content.topic_generator import TopicGenerator
         generator = TopicGenerator.__new__(TopicGenerator)
