@@ -1,12 +1,93 @@
 {
- "channel":"FootyBitez",
- "slug":"goalkeeper-eight-seconds",
- "language":"b","voice":"bm_george",
- "sources":["https://www.theifab.com/laws/latest/fouls-and-misconduct/?hl=en-US"],
- "scenes":[
-  {"label":"THE GOALKEEPER RULE","title":"How long can the keeper hold it?","note":"The rule applies inside the keeper’s own penalty area.","art":"timer","line":"The keeper catches it. How long can they hold it? Go on. Take a guess.","pace":1.09,"pause":0.33},
-  {"label":"THE TIME LIMIT","title":"Eight seconds","note":"The referee decides when the keeper has control.","art":"eight","line":"Eight seconds, once the referee judges they have control.","pace":1.04,"pause":0.26},
-  {"label":"WATCH THE REFEREE","title":"The last five are visible","note":"The referee counts down with a raised hand.","art":"count","line":"Watch the ref’s hand. They count down those last five seconds.","pace":1.11,"pause":0.24},
-  {"label":"THE RESTART","title":"A corner kick","note":"The opposition takes the corner from the nearest side.","art":"corner","line":"Still holding it after eight? The other team gets a corner.","pace":1.07,"pause":0.18}
- ]
+  "channel": "FootyBitez",
+  "slug": "goalkeeper-eight-seconds",
+  "language": "b",
+  "voice": "bm_fable",
+  "sources": [
+    "https://www.theifab.com/laws/latest/fouls-and-misconduct/?hl=en-US",
+    "https://www.pexels.com/video/people-playing-soccer-9502506/",
+    "https://www.pexels.com/photo/goalkeeper-catching-ball-in-soccer-match-32190693/"
+  ],
+  "scenes": [
+    {
+      "label": "THE GOALKEEPER RULE",
+      "title": "How long can the keeper hold it?",
+      "note": "Illustrative training footage and catch photo · Pexels",
+      "art": "keeper",
+      "beats": [
+        {
+          "line": "The keeper’s got it.",
+          "pace": 1.1,
+          "pause": 0.16,
+          "gain": 0.8
+        },
+        {
+          "line": "How long can they hold on?",
+          "pace": 1.07,
+          "pause": 0.32,
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "label": "THE TIME LIMIT",
+      "title": "Eight seconds from control",
+      "note": "The referee decides when the keeper has control.",
+      "art": "eight",
+      "beats": [
+        {
+          "line": "Eight seconds.",
+          "pace": 1.04,
+          "pause": 0.24,
+          "gain": 0.9
+        },
+        {
+          "line": "The referee starts the count when the keeper has control.",
+          "pace": 1.12,
+          "pause": 0.18,
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "label": "WATCH THE REFEREE",
+      "title": "Watch the raised hand",
+      "note": "The referee counts down with a raised hand.",
+      "art": "count",
+      "beats": [
+        {
+          "line": "See the ref’s hand?",
+          "pace": 1.08,
+          "pause": 0.18,
+          "gain": 0.45
+        },
+        {
+          "line": "That’s the last five seconds.",
+          "pace": 1.06,
+          "pause": 0.19,
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "label": "THE RESTART",
+      "title": "A corner kick",
+      "note": "Opposition corner from the side nearest the keeper",
+      "art": "corner",
+      "beats": [
+        {
+          "line": "Still got it after eight?",
+          "pace": 1.1,
+          "pause": 0.29,
+          "gain": 0
+        },
+        {
+          "line": "Corner to the other team.",
+          "pace": 1.06,
+          "pause": 0.18,
+          "gain": 1.0
+        }
+      ]
+    }
+  ]
 }
