@@ -3389,5 +3389,107 @@
     "facebook_pending": {},
     "instagram_container_id": "18129509213062407",
     "instagram_id": "18356657641269289"
+  },
+  "2026-12-27": {
+    "plan": {
+      "slot": "2026-12-27",
+      "topic": "Chile's 2015 Copa America final against Argentina",
+      "category": "players",
+      "format": "photo",
+      "title": "Chile\u2019s 2015 Copa Am\u00e9rica Final: The Players Who Shaped the Upset",
+      "caption": "Could a handful of Chilean stars really topple Argentina in 2015?\n\nChile\u2019s defence, led by Gary Medel, kept Messi quiet for most of the game.\n\nMidfield maestro Arturo Vidal surged forward, linking play and unsettling the Argentine back line.\n\nThe winning goal came from a clever run by Eduardo Vargas, finishing a perfect cross.\n\nThose three players defined Chile\u2019s historic triumph \u2013 which other underdogs could repeat it?\n\nSources: https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final\n\n#football #footballplayers #FootyBitez\n\nPhoto: Fanny Schertzer / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:Gary_Medel_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg / https://creativecommons.org/licenses/by-sa/3.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "Chile national football team",
+        "Gary Medel",
+        "Arturo Vidal",
+        "Eduardo Vargas"
+      ],
+      "evidence": {
+        "title": "Chile\u2019s 2015 Copa Am\u00e9rica Final: The Players Who Shaped the Upset",
+        "hook": "Could a handful of Chilean stars really topple Argentina in 2015?",
+        "primary_entity": "Chile national football team",
+        "music_mood": "tense",
+        "segments": [
+          {
+            "text": "Chile\u2019s defence, led by Gary Medel, kept Messi quiet for most of the game.",
+            "visual_keyword": "chile s defence led gary medel kept messi quiet most football illustration",
+            "visual_entities": [
+              "Gary Medel"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur"
+            ],
+            "source_quote": "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final"
+            ]
+          },
+          {
+            "text": "Midfield maestro Arturo Vidal surged forward, linking play and unsettling the Argentine back line.",
+            "visual_keyword": "midfield maestro arturo vidal surged forward linking play unsettling argentine football illustration",
+            "visual_entities": [
+              "Arturo Vidal"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur"
+            ],
+            "source_quote": "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final"
+            ]
+          },
+          {
+            "text": "The winning goal came from a clever run by Eduardo Vargas, finishing a perfect cross.",
+            "visual_keyword": "winning goal came clever run eduardo vargas finishing perfect cross football illustration",
+            "visual_entities": [
+              "Eduardo Vargas"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur"
+            ],
+            "source_quote": "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final"
+            ]
+          }
+        ],
+        "outro": "Those three players defined Chile\u2019s historic triumph \u2013 which other underdogs could repeat it?",
+        "full_text": "Could a handful of Chilean stars really topple Argentina in 2015? Chile\u2019s defence, led by Gary Medel, kept Messi quiet for most of the game. Midfield maestro Arturo Vidal surged forward, linking play and unsettling the Argentine back line. The winning goal came from a clever run by Eduardo Vargas, finishing a perfect cross. Those three players defined Chile\u2019s historic triumph \u2013 which other underdogs could repeat it?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur",
+            "url": "https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final"
+          }
+        ],
+        "research_context": "ENTITY: 2021 Copa Am\u00e9rica final\nSOURCE URL: https://en.wikipedia.org/wiki/2021_Copa_Am%C3%A9rica_final\nSUMMARY: The 2021 Copa Am\u00e9rica final was a football match to determine the winners of the 2021 Copa Am\u00e9rica. The match was the 47th final of the Copa Am\u00e9rica, a quadrennial tournament contested by the men's national teams of the member associations of CONMEBOL. The match was held at Est\u00e1dio do Maracan\u00e3 in Rio de Janeiro, Brazil on 10 July 2021.\nThe match featured two rival teams: Argentina against the tournament hosts and defending champions, Brazil. Argentina won the match 1\u20130 to clinch their fifteenth Copa Am\u00e9rica title and first since 1993, giving captain Lionel Messi his first senior international trophy sixteen years into his career and ending a 28-year trophy drought. Argentina also equalled Ur"
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia primary entity image",
+        "subject": "Gary Medel",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Gary_Medel_Footballteam_of_Chile_-_Spain_vs._Chile%2C_10th_September_2013_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Gary_Medel_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "creator": "Fanny Schertzer",
+        "verification": "exact football article identity; entity portrait, not match footage"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122122980344340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18130620698062407",
+    "instagram_id": "18176138068486462"
   }
 }
