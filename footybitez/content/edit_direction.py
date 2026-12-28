@@ -33,8 +33,12 @@ def graphic_brief(text):
     motif = ''
     for name, pattern in (
         ('contract', r'\b(contract|contracts|agreement|signing)\b'),
-        ('trophy', r'\b(trophy|trophies|silverware|champion|champions)\b'),
-        ('calendar', r'\b(schedule|deadline|calendar|season|retirement|retirements|farewell)\b'),
+        ('trophy', r'\b(trophy|trophies|silverware|champion|champions|prize)\b'),
+        ('calendar', r'\b(annually|annual|biennial|every two years|every year|schedule|deadline|calendar|season|retirement|retirements|farewell)\b'),
+        ('host', r'\b(host|hosts|hosting|hosted|host cities|host nations|capital)\b'),
+        ('tournament', r'\b(tournament|tournaments|world cup|championship|championships|competition|competitions)\b'),
+        ('stadium', r'\b(stadium|stadiums|stands|crowd|fans|supporters)\b'),
+        ('tactics', r'\b(formation|formations|pressing|offside trap|tactical|tactics)\b'),
         ('recovery', r'\b(injury|injured|recovery|rehabilitation)\b'),
         ('passing', r'\b(pass|passes|passing|backpass|backpasses)\b'),
     ):

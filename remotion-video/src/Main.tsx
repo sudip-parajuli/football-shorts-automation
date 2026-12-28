@@ -63,7 +63,7 @@ export const Main: React.FC<MainProps> = (props) => {
         {scenes.map((scene,sceneIndex)=><Sequence key={sceneIndex} from={scene.from_frame} durationInFrames={scene.duration_frames}>
           <ShortsScene scene={scene} hook={segment.type==='hook'} hookText={segment.text} timing={segment.timing.filter(word=>word.start>=scene.from_frame/fps && word.start<(scene.from_frame+scene.duration_frames)/fps).map(word=>({...word,start:word.start-scene.from_frame/fps}))}/>
         </Sequence>)}
-        {segment.type!=='hook' && <SpokenCaptions timing={segment.timing}/>}
+        {(segment.type!=='hook' || scenes.some(scene=>scene.kind!=='media')) && <SpokenCaptions timing={segment.timing}/>}
       </Sequence>;
     })}
   </AbsoluteFill>;

@@ -227,13 +227,19 @@ class MediaSourcer:
         Sanitizes a raw search query to be football-specific.
         Strips bad-sport keywords and appends sport-safe terms.
         """
+        from footybitez.media.football_scope import permitted_keywords, scope_for, search_suffix
         q = raw_query.strip()
+        scope = getattr(self, '_scene_scope', None) or scope_for(q)
+        allowed = permitted_keywords(scope)
+        suffix = search_suffix(scope)
         # Remove any bad keywords accidentally in the query
         for bk in self._BAD_KEYWORDS:
+            if bk in allowed:
+                continue
             q = re.sub(r"(?<!\w)" + re.escape(bk) + r"(?!\w)", "", q, flags=re.IGNORECASE).strip()
         # Always append the safe football suffix
-        if self._FOOTBALL_SAFE_SUFFIX not in q.lower():
-            q = f"{q} {self._FOOTBALL_SAFE_SUFFIX}"
+        if suffix not in q.lower():
+            q = f"{q} {suffix}"
         return q
 
     def _is_bad_image(self, url: str = "", title: str = "", tags: str = "") -> bool:
@@ -283,7 +289,11 @@ class MediaSourcer:
         combined = f"{url} {title} {tags}".lower()
         # Normalize underscores to spaces for better matching
         combined = combined.replace("_", " ").replace("-", " ")
+        from footybitez.media.football_scope import permitted_keywords
+        allowed = permitted_keywords(getattr(self, '_scene_scope', None))
         for bk in self._BAD_KEYWORDS:
+            if bk in allowed:
+                continue
             if re.search(r"(?<!\w)" + re.escape(bk) + r"(?!\w)", combined):
                 print(f"[Filter] Rejected image — matched bad keyword '{bk}' in: {url[:80]}")
                 return True
@@ -411,7 +421,7 @@ class MediaSourcer:
         prompt = (
             "Analyze this image. You must answer three questions:\n"
             "1. Is there any nudity, pornography, sexually suggestive poses, or NSFW content?\n"
-            "2. Is this image related to association football (soccer) — stadium, fans, players, jerseys, badges, or match action?\n"
+            "2. Is this image related to the specified football code (soccer, women’s football, beach soccer or futsal as requested) — stadium, fans, players, jerseys, badges, match action, or the explicitly narrated host-city landmark?\n"
             f"3. {context_clause}Does the image plausibly match that specific subject (the right "
             "player/team/event/topic), not just football in general? If no specific subject was given, answer true.\n"
             "Respond strictly in JSON format with three boolean keys:\n"
@@ -790,7 +800,7 @@ class MediaSourcer:
         # 7. DDG fallback (filtered)
         return self._fetch_ddg_image(f"{entity_query} soccer portrait", suffix=f"profile_{hash(entity_query)}")
 
-    def get_media(self, visual_keyword: str, count: int = 3, prefer_real_match: bool = False) -> list:
+    def get_media(self, visual_keyword: str, count: int = 3, prefer_real_match: bool = False, licensed_only: bool = False) -> list:
         """
         Fetches a list of image paths for a given visual keyword.
         Used by Shorts pipeline for segment visuals.
@@ -799,7 +809,7 @@ class MediaSourcer:
         """
         results = []
 
-        if prefer_real_match:
+        if prefer_real_match and not licensed_only:
             print(f"Prioritizing real match visuals from DDG for: {visual_keyword}")
             ddg_paths = self._fetch_ddg_images(visual_keyword, suffix=f"real_{hash(visual_keyword)}", count=count)
             results.extend(ddg_paths)
@@ -809,7 +819,7 @@ class MediaSourcer:
         safe_query = self._make_football_query(visual_keyword)
 
         # 1. If the keyword looks like a named entity, try Wikipedia + TheSportsDB first
-        if len(visual_keyword.split()) <= 3 and not re.search(r"\d", visual_keyword):
+        if not licensed_only and len(visual_keyword.split()) <= 3 and not re.search(r"\d", visual_keyword):
             wiki_entity = self.get_wikipedia_entity_image(visual_keyword)
             if wiki_entity:
                 results.append(wiki_entity)
@@ -848,7 +858,7 @@ class MediaSourcer:
             results.extend(openverse_paths)
 
         # 6. DDG fallback (filtered)
-        if len(results) < count:
+        if len(results) < count and not licensed_only:
             path = self._fetch_ddg_image(safe_query, suffix=f"seg_{hash(visual_keyword)}")
             if path:
                 results.append(path)
@@ -1224,7 +1234,9 @@ class MediaSourcer:
 
                     meta = imageinfo[0].get("extmetadata", {})
                     categories = meta.get("Categories", {}).get("value", "")
-                    license_name = meta.get("LicenseShortName", {}).get("value", "License not supplied by source")
+                    license_name = meta.get("LicenseShortName", {}).get("value", "")
+                    if not re.fullmatch(r"(?:CC BY(?:-SA)? \d(?:\.\d)?|CC0(?: 1\.0)?|Public domain)", license_name, re.I):
+                        continue
                     artist = meta.get("Artist", {}).get("value", "Unknown")
                     artist = re.sub('<[^<]+?>', '', artist)
 
@@ -1254,7 +1266,9 @@ class MediaSourcer:
 
                     if os.path.exists(fpath) and os.path.getsize(fpath) > 5000:
                         self.used_urls.add(url)
-                        self._add_credit(f"Image from Wikimedia Commons: {artist} ({license_name})")
+                        source_page = imageinfo[0].get("descriptionurl", "")
+                        license_url = meta.get("LicenseUrl", {}).get("value", "")
+                        self._add_credit(f"Image from Wikimedia Commons: {artist} ({license_name}) — {source_page} — {license_url}; displayed in context")
                         self._write_image_meta(fpath, "Wikimedia Commons", artist)
                         results.append(fpath)
 
@@ -1361,7 +1375,7 @@ class MediaSourcer:
             url = "https://api.openverse.org/v1/images/"
             params = {
                 "q": safe_query,
-                "license_type": "all-cc",
+                "license_type": "commercial",
                 "page_size": count * 4,  # fetch more to filter bad ones
             }
             headers = {'User-Agent': 'FootyBitezBot/1.0 (contact: admin@footybitez.com)'}
@@ -1381,7 +1395,9 @@ class MediaSourcer:
                     if self._name_mismatch(query, title=title, tags=tags):
                         continue
                     creator = hit.get('creator') or "Unknown"
-                    license_name = (hit.get('license') or 'CC').upper()
+                    license_name = (hit.get('license') or '').lower()
+                    if license_name not in {'by','by-sa','cc0','pdm'}:
+                        continue
                     fpath = os.path.join(self.download_dir, f"openverse_{hash(src)}.jpg")
                     # Openverse aggregates many source providers of mixed curation
                     # quality — treat like Wikimedia/DDG (fail closed on the safety
@@ -1390,7 +1406,7 @@ class MediaSourcer:
                     if os.path.exists(fpath):
                         self.used_urls.add(src)
                         paths.append(fpath)
-                        self._add_credit(f"Image by {creator} via Openverse ({license_name})")
+                        self._add_credit(f"Image by {creator} via Openverse ({license_name.upper()}) — {hit.get('foreign_landing_url','')} — {hit.get('license_url','')}")
                         self._write_image_meta(fpath, "Openverse", creator)
         except Exception as e:
             print(f"[Openverse] Error: {e}")
@@ -1421,7 +1437,8 @@ class MediaSourcer:
         try:
             safe_query = self._make_football_query(query)
             # Append negative terms in the query string (DDG supports them)
-            ddg_query = f"{safe_query} {self._FOOTBALL_NEG_SUFFIX}"
+            from footybitez.media.football_scope import negative_suffix, scope_for
+            ddg_query = f"{safe_query} {negative_suffix(getattr(self, '_scene_scope', None) or scope_for(safe_query))}"
             with DDGS() as ddgs:
                 results = list(ddgs.images(ddg_query, safesearch='on', max_results=25))
                 if results:
@@ -1456,7 +1473,8 @@ class MediaSourcer:
         paths = []
         try:
             safe_query = self._make_football_query(query)
-            ddg_query = f"{safe_query} {self._FOOTBALL_NEG_SUFFIX}"
+            from footybitez.media.football_scope import negative_suffix, scope_for
+            ddg_query = f"{safe_query} {negative_suffix(getattr(self, '_scene_scope', None) or scope_for(safe_query))}"
             with DDGS() as ddgs:
                 results = list(ddgs.images(ddg_query, safesearch='on', max_results=25))
                 if results:

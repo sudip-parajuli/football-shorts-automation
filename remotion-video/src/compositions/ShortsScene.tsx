@@ -118,13 +118,13 @@ export const ShortsScene: React.FC<{scene:ShortVisual; hook?:boolean; hookText?:
   if (!hasMedia && (scene.kind!=='diagram' || !['contract','kit'].includes(scene.theme))) {
     throw new Error('Missing context-matching photo or supported explanatory diagram; unrelated filler is disabled');
   }
-  if (hasMedia && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:scene.headline} archive={scene.photo_treatment==='archive'}/>;
+  if (hasMedia && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:''} archive={scene.photo_treatment==='archive'}/>;
   return <AbsoluteFill style={{background:style.paper,overflow:'hidden'}}>
     {hasMedia ? <>
-      <div style={{position:'absolute',left:100,top:590,width:820,height:740,padding:15,boxSizing:'border-box',background:'#fffdf5',border:'1px solid #101b2430',boxShadow:'0 16px 30px #101b2430'}}>
+      <div style={{position:'absolute',left:70,top:hook?500:190,width:860,height:hook?880:1200,padding:15,boxSizing:'border-box',background:'#fffdf5',border:'1px solid #101b2430',boxShadow:'0 16px 30px #101b2430'}}>
         <Video src={staticFile(scene.src)} muted loop style={{width:'100%',height:'100%',objectFit:'contain',background:'#e7e1d6'}}/>
       </div>
-      <div style={{position:'absolute',left:100,top:1380,color:'#526569',fontSize:24,fontFamily:'Barlow Condensed'}}>ILLUSTRATIVE FOOTAGE</div>
+      <div style={{position:'absolute',left:100,top:1430,color:'#526569',fontSize:24,fontFamily:'Barlow Condensed'}}>ILLUSTRATIVE FOOTAGE</div>
     </> : <>
       <AbsoluteFill style={{backgroundImage:'radial-gradient(#101b2418 .7px,transparent .7px)',backgroundSize:'7px 7px'}}/>
       <svg viewBox="0 0 800 900" style={{position:'absolute',left:80,top:hook?520:440,width:880,height:990}}>
@@ -134,7 +134,7 @@ export const ShortsScene: React.FC<{scene:ShortVisual; hook?:boolean; hookText?:
       </svg>
       <div style={{position:'absolute',left:100,top:1450,color:'#526569',fontSize:22,fontFamily:'Barlow Condensed',letterSpacing:2}}>ANIMATED EXPLAINER / NOT MATCH FOOTAGE</div>
     </>}
-    <SafeHeadline text={hook ? hookText : scene.headline} hook={hook}/>
+    {(!hasMedia || hook) && <SafeHeadline text={hook ? hookText : scene.headline} hook={hook}/>}
     <div style={{position:'absolute',left:100,right:150,bottom:200,height:4,background:'#101b2420'}}>
       <div style={{height:4,width:`${progress*100}%`,background:style.numberAccent}}/>
     </div>

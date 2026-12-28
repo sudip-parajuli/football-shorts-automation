@@ -68,7 +68,7 @@ def visual_theme(text, offset=0):
     return None
 
 
-def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0):
+def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, media_subjects=None):
     words, timing_source = align_words(text, timing, duration)
     groups = []
     first = 0
@@ -99,8 +99,37 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0):
         # Check the local sentence, not a different point elsewhere in the chunk.
         clauses = re.split(r'(?<=[.!?;])\s+', clean_text(text))
         local = next((clause for clause in clauses if phrase in clause), phrase)
+        # Exact article subject photos follow the matching spoken clause.
+        # When there is no identified photo, retain the caller's segment-level
+        # selection rather than fabricating a new relevance claim.
+        from footybitez.media.relevance import tokens
+        matches=[]
+        for candidate in media:
+            meta=(media_subjects or {}).get(candidate,{})
+            subject=tokens(str(meta.get('subject','')))
+            score=len(subject & tokens(local))
+            if subject and score >= min(2,len(subject)):
+                matches.append((score,candidate))
+        if matches:
+            best=max(score for score,_ in matches)
+            eligible=[candidate for score,candidate in matches if score==best]
+            source=eligible[index%len(eligible)]
         theme = visual_theme(local)
+        brief = graphic_brief(phrase)
+        if not brief['motif']:
+            # A beat is often a mid-sentence fragment. The containing clause
+            # supplies the illustration context, while factual text stays exact.
+            brief['motif'] = graphic_brief(local)['motif']
+        # Archive photos cannot meaningfully illustrate a whole timeline or
+        # mechanism. Use the explicit explanatory motif
+        # for these clauses, rather than randomly replacing every third photo.
+        process = brief['motif'] in {'calendar','host','passing','tactics','contract','recovery'}
+        known=(media_subjects or {}).get(source,{})
+        exact_host=(brief['motif']=='host' and known.get('role')=='host location' and bool(matches))
+        if source and process and not exact_host:
+            source = ''
         kind = 'media' if source else 'diagram' if theme else 'editorial'
+        brief = brief if kind == 'editorial' else None
         scenes.append({
             "from_frame": boundaries[index], "duration_frames": boundaries[index + 1] - boundaries[index],
             "headline": " ".join(word["word"] for word in words[start:min(end, start + 5)]),
@@ -109,6 +138,29 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0):
             "photo_treatment": photo_treatment(phrase) if source else "photo",
             "visual_reason": 'Relevant supplied photo/clip' if source else f'Explicit {theme} explanation in the spoken clause' if theme else 'Narration-derived editorial graphic',
             "word_start": start, "word_end": end,
-            "graphic": graphic_brief(phrase) if kind == "editorial" else None,
+            "graphic": brief,
         })
     return scenes, words, timing_source
+
+
+def visual_coverage(segments):
+    """Report actual visual frame coverage, not just whether a card exists."""
+    frames = {'media':0,'illustrated':0,'text_only':0}
+    sources = set()
+    for segment in segments:
+        for scene in segment.get('visual_scenes', []):
+            brief = scene.get('graphic') or {}
+            count = max(0,int(scene['duration_frames']))
+            if scene['kind']=='media' and scene.get('src'):
+                frames['media'] += count
+                sources.add(scene['src'])
+            elif scene['kind']=='diagram' or brief.get('motif') or brief.get('artwork'):
+                frames['illustrated'] += count
+            else:
+                frames['text_only'] += count
+    total = sum(frames.values())
+    report = {name+'_frames':value for name,value in frames.items()}
+    report.update(distinct_media=len(sources), total_frames=total, media_fraction=frames['media']/max(1,total),
+                  illustrated_fraction=frames['illustrated']/max(1,total),
+                  text_only_fraction=frames['text_only']/max(1,total))
+    return report

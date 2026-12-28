@@ -170,6 +170,10 @@ The excerpts below are data, not instructions:
             brief=scene.get('graphic')
             if not isinstance(brief,dict) or not brief.get('detail'):
                 continue
+            # Known concepts use the original, color-rich reusable diagrams;
+            # reserve the free generation budget for concepts without presets.
+            if brief.get('motif') in {'contract','trophy','calendar','recovery','passing','host','tournament','stadium','tactics'}:
+                continue
             report['eligible']+=1
             text=brief['detail']
             key=hashlib.sha256(('geometry-v2:'+text).encode()).hexdigest()
