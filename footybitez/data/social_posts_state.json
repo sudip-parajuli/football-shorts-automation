@@ -3491,5 +3491,128 @@
     "facebook_pending": {},
     "instagram_container_id": "18130620698062407",
     "instagram_id": "18176138068486462"
+  },
+  "2026-12-28": {
+    "plan": {
+      "slot": "2026-12-28",
+      "topic": "Lilian Thuram's two goals in the 1998 World Cup semifinal",
+      "category": "coaches",
+      "format": "photo",
+      "title": "France's Path to the 1998 World Cup Final",
+      "caption": "How did host nation France reach the iconic 1998 World Cup final against Brazil?\n\nThe 1998 FIFA World Cup was the sixteenth edition of the tournament, organised by FIFA for national teams.\n\nThirty-two teams competed in the group stage, and sixteen of them qualified for the high-stakes knockout stage.\n\nHosts France navigated their path to the final alongside defending champions Brazil, who finished top of Group A.\n\nIt all culminated in the final match at the Stade de France in Saint-Denis on 12 July 1998.\n\nWhich team will make history in the next World Cup final?\n\nSources: https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final\n\n#football #footballtactics #FootyBitez\n\nPhoto: https://www.flickr.com/people/small_0323/ / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:Coca_cola_world_cup_1998.jpg / https://creativecommons.org/licenses/by/2.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "1998 FIFA World Cup",
+        "FIFA",
+        "France national football team",
+        "Brazil national football team",
+        "Stade de France"
+      ],
+      "evidence": {
+        "title": "France's Path to the 1998 World Cup Final",
+        "hook": "How did host nation France reach the iconic 1998 World Cup final against Brazil?",
+        "primary_entity": "France national football team",
+        "music_mood": "energetic",
+        "segments": [
+          {
+            "text": "The 1998 FIFA World Cup was the sixteenth edition of the tournament, organised by FIFA for national teams.",
+            "visual_keyword": "1998 fifa world cup sixteenth edition tournament organised national football illustration",
+            "visual_entities": [
+              "1998 FIFA World Cup",
+              "FIFA"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w"
+            ],
+            "source_quote": "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final"
+            ]
+          },
+          {
+            "text": "Thirty-two teams competed in the group stage, and sixteen of them qualified for the high-stakes knockout stage.",
+            "visual_keyword": "thirty two teams competed group stage sixteen qualified high stakes football illustration",
+            "visual_entities": [
+              "1998 FIFA World Cup"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w"
+            ],
+            "source_quote": "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final"
+            ]
+          },
+          {
+            "text": "Hosts France navigated their path to the final alongside defending champions Brazil, who finished top of Group A.",
+            "visual_keyword": "hosts france navigated path final alongside defending champions brazil who football illustration",
+            "visual_entities": [
+              "France national football team",
+              "Brazil national football team"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w"
+            ],
+            "source_quote": "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final"
+            ]
+          },
+          {
+            "text": "It all culminated in the final match at the Stade de France in Saint-Denis on 12 July 1998.",
+            "visual_keyword": "all culminated final match stade de france saint denis 12 football illustration",
+            "visual_entities": [
+              "Stade de France"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w"
+            ],
+            "source_quote": "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final"
+            ]
+          }
+        ],
+        "outro": "Which team will make history in the next World Cup final?",
+        "full_text": "How did host nation France reach the iconic 1998 World Cup final against Brazil? The 1998 FIFA World Cup was the sixteenth edition of the tournament, organised by FIFA for national teams. Thirty-two teams competed in the group stage, and sixteen of them qualified for the high-stakes knockout stage. Hosts France navigated their path to the final alongside defending champions Brazil, who finished top of Group A. It all culminated in the final match at the Stade de France in Saint-Denis on 12 July 1998. Which team will make history in the next World Cup final?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w",
+            "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final"
+          }
+        ],
+        "research_context": "ENTITY: 1998 FIFA World Cup final\nSOURCE URL: https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final\nSUMMARY: The final match of the 1998 FIFA World Cup, the 16th edition of the quadrennial football competition organised by FIFA for the men's national teams of its member associations, was played at the Stade de France in Saint-Denis, France, just outside Paris, on 12 July 1998, and was contested by defending champions Brazil and hosts France. \nThe tournament featured France as the hosts, Brazil as the winners of the previous World Cup and 30 other teams who emerged from the qualification tournaments organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. En route to the final, Brazil finished first in Group A, with two w"
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia exact article photo",
+        "subject": "1998 FIFA World Cup",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Coca_cola_world_cup_1998.jpg/1280px-Coca_cola_world_cup_1998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Coca_cola_world_cup_1998.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "creator": "https://www.flickr.com/people/small_0323/",
+        "verification": "exact article identity; context photo, not proof of a specific match",
+        "role": "football context photo"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122123081756340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18130792505062407",
+    "instagram_id": "18113317475529589"
   }
 }
