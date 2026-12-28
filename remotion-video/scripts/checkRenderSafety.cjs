@@ -9,6 +9,8 @@ const good=render('SafeText');
 if(good.status!==0) throw new Error(`Safe layout failed: ${good.stderr}\n${good.stdout}`);
 // An old file must not make a rejected render look like a successful artifact.
 fs.rmSync('out/UnsafeText.png',{force:true});
+const leaderboard=render('SafeLeaderboard');
+if(leaderboard.status!==0) throw new Error(`Leaderboard entrance failed: ${leaderboard.stderr}\n${leaderboard.stdout}`);
 const bad=render('UnsafeText');
 if(bad.status===0 || !`${bad.stderr}\n${bad.stdout}`.includes('Text outside its safe layout')) throw new Error(`Overflow was not rejected by the layout guard: ${bad.stderr}\n${bad.stdout}`);
 console.log('Safe layout rendered; overflowing text was blocked.');

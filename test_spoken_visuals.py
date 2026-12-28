@@ -105,4 +105,93 @@ class SpokenVisualTests(unittest.TestCase):
         entities=supported_entities(segment,{'primary_entity':''})
         self.assertEqual(entities,['Cristiano Ronaldo'])
 
+
+class VisualQualityUpgradeTests(unittest.TestCase):
+    def test_explicit_beach_and_womens_scope_preserves_variant(self):
+        from footybitez.media.football_scope import scope_for, permitted_keywords, search_suffix
+        for query, expected, term in [('FIFA Beach Soccer World Cup','beach','beach soccer'),
+                                     ("2011 FIFA Women's World Cup final",'women','women'),
+                                     ('UEFA Futsal tournament','futsal','futsal')]:
+            scope=scope_for(query)
+            self.assertEqual(scope,expected)
+            self.assertIn(term,permitted_keywords(scope))
+            self.assertIn(term,search_suffix(scope))
+        self.assertEqual(scope_for('Manchester United transfer'),'standard')
+        self.assertNotIn('nfl',permitted_keywords('beach'))
+
+    def test_concrete_variant_query_before_prose_fragment(self):
+        from footybitez.media.real_assets import contextual_queries
+        segment={'text':'The Beach Soccer World Cup became a biennial tournament.',
+                 'visual_entities':['FIFA Beach Soccer World Cup'],
+                 'visual_keyword':'event annually transitioning international competition football illustration'}
+        queries,scope=contextual_queries(segment,{'primary_entity':'FIFA Beach Soccer World Cup'})
+        self.assertEqual(scope,'beach')
+        self.assertEqual(queries[0],'FIFA Beach Soccer World Cup')
+        self.assertIn('Beach soccer',queries)
+        self.assertFalse(any('illustration' in q for q in queries))
+
+    def test_variant_real_photos_precede_stock_and_use_licensed_fallback(self):
+        from footybitez.media.real_assets import segment_real_media
+        s=Mock()
+        s.get_media.return_value=['relevant.jpg']
+        seg={'text':'The Beach Soccer World Cup took place internationally.',
+             'visual_keyword':'international beach soccer tournament'}
+        with patch('footybitez.media.real_assets.wikipedia_primary_photo',return_value=None), \
+             patch('footybitez.media.real_assets.pexels_short_clip') as stock:
+            self.assertEqual(segment_real_media(s,seg,{'primary_entity':'Beach soccer'},0),['relevant.jpg'])
+            self.assertTrue(s.get_media.call_args.kwargs['licensed_only'])
+            self.assertIn('beach soccer',s.get_media.call_args.args[0].lower())
+            stock.assert_not_called()
+
+    def test_variant_filter_does_not_disable_other_sport_or_adult_filters(self):
+        from footybitez.media.media_sourcer import MediaSourcer
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            s=MediaSourcer(download_dir=d)
+            s._scene_scope='beach'
+            self.assertIn('beach soccer',s._make_football_query('beach soccer trophy'))
+            self.assertFalse(s._is_bad_image(title='FIFA Beach Soccer World Cup'))
+            self.assertTrue(s._is_bad_image(title='NFL beach soccer parody'))
+            self.assertTrue(s._is_bad_image(title='beach soccer pornography'))
+            s._scene_scope='standard'
+            self.assertTrue(s._is_bad_image(title='FIFA Beach Soccer World Cup'))
+
+    def test_dated_topic_cannot_be_replaced_by_unrelated_event(self):
+        from footybitez.content.quality import dated_topic_matches
+        self.assertFalse(dated_topic_matches("Japan's 2011 Women's World Cup final", '2027 FIFA Beach Soccer World Cup'))
+        self.assertFalse(dated_topic_matches('Japan 2011 final','2011 Lionel Messi career'))
+        self.assertTrue(dated_topic_matches("Japan's 2011 Women's World Cup final", 'The 2011 FIFA final was won by Japan.'))
+
+    def test_host_location_cannot_be_country_with_capital_reference(self):
+        from footybitez.media.real_assets import exact_host_location_match
+        self.assertTrue(exact_host_location_match('San Salvador', {'title':'San Salvador','extract':'San Salvador is the capital and largest city of El Salvador.'}))
+        self.assertFalse(exact_host_location_match('El Salvador', {'title':'El Salvador','extract':'El Salvador is a country in Central America. Its capital and largest city is San Salvador.'}))
+
+    def test_host_city_photo_matches_narrated_location(self):
+        scenes,_,_=plan_visual_beats('San Salvador will host the tournament next year.',[],5,
+            ['football.jpg','city.jpg'],media_subjects={'football.jpg':{'subject':'Beach Soccer World Cup'},
+            'city.jpg':{'subject':'San Salvador','role':'host location'}})
+        self.assertTrue(all(scene['src']=='city.jpg' for scene in scenes))
+
+    def test_single_archive_photo_does_not_replace_explicit_calendar_graphic(self):
+        scenes,_,_=plan_visual_beats('Organisers ran the tournament annually and then switched to a biennial schedule.',[],8,['archive.jpg'])
+        self.assertTrue(any(scene['kind']=='editorial' and scene['graphic']['motif']=='calendar' for scene in scenes))
+
+    def test_larger_motifs_and_visual_coverage(self):
+        from footybitez.content.edit_direction import graphic_brief
+        from footybitez.video.short_timeline import visual_coverage
+        pairs={'The tournament changed to a biennial schedule.':'calendar',
+               'The capital hosts the next edition.':'host',
+               'The teams compete in the World Cup tournament.':'tournament',
+               'The supporters filled the stadium.':'stadium',
+               'The manager changed formation and tactics.':'tactics'}
+        for text,motif in pairs.items(): self.assertEqual(graphic_brief(text)['motif'],motif)
+        seg={'visual_scenes':[{'kind':'media','src':'a.jpg','duration_frames':30},
+             {'kind':'editorial','graphic':{'motif':'host'},'duration_frames':40},
+             {'kind':'editorial','graphic':{'detail':'unillustrated'},'duration_frames':30}]}
+        coverage=visual_coverage([seg])
+        self.assertEqual(coverage['media_fraction'],.3)
+        self.assertEqual(coverage['illustrated_fraction'],.4)
+        self.assertEqual(coverage['text_only_fraction'],.3)
+
 if __name__=='__main__': unittest.main()

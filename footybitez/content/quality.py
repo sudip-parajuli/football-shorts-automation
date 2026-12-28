@@ -19,6 +19,17 @@ def visual_query_errors(query, narration, context):
     return []
 
 
+def dated_topic_matches(topic, context):
+    """Do not substitute a different historical competition for a dated topic."""
+    years = set(re.findall(r'\b(?:19|20)\d{2}\b', str(topic)))
+    if not years:
+        return True
+    from footybitez.media.relevance import tokens
+    evidence_years = set(re.findall(r'\b(?:19|20)\d{2}\b', str(context)))
+    anchors = tokens(str(topic)) - years - {'world','cup','final','fifa','history','tournament','championship','year'}
+    return years.issubset(evidence_years) and (not anchors or bool(anchors & tokens(str(context))))
+
+
 def grounding_errors(data, context):
     """Validate application-attached source passages, without case-based NER."""
     normalize = lambda value: " ".join(re.findall(r"\w+", value.lower()))

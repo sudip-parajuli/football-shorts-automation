@@ -33,6 +33,17 @@ class RemotionVideoCreator:
         filename = os.path.basename(filepath)
         dest = os.path.join(self.remotion_public, filename)
         shutil.copy2(filepath, dest)
+        # Preserve only source identity/provenance for visual beat matching.
+        # No additional private metadata is exposed to the renderer.
+        if os.path.splitext(str(filepath))[1].lower() in ('.jpg','.jpeg','.png','.webp','.mp4','.mov','.webm'):
+            try:
+                with open(str(filepath)+'.json',encoding='utf-8') as source:
+                    meta=json.load(source)
+                if isinstance(meta.get('subject'),str):
+                    with open(dest+'.json','w',encoding='utf-8') as output:
+                        json.dump({'subject':meta['subject'],'role':meta.get('role','')},output)
+            except (OSError,ValueError,TypeError):
+                pass
         return filename
 
     def cleanup_public_assets(self):
@@ -206,8 +217,15 @@ class RemotionVideoCreator:
                 recovered = segment_real_media(recovery_sourcer, segment, script_data, chunk['index'])
                 media_files = [self._copy_to_public(path) for path in recovered if path]
             from footybitez.video.short_timeline import plan_visual_beats
+            media_subjects = {}
+            for filename in media_files:
+                try:
+                    with open(os.path.join(self.remotion_public,filename+'.json'),encoding='utf-8') as source:
+                        media_subjects[filename]=json.load(source)
+                except (OSError,ValueError,TypeError):
+                    pass
             scenes, timing_data, timing_source = plan_visual_beats(
-                chunk["text"], timing_data, audio_duration, media_files, offset=i)
+                chunk["text"], timing_data, audio_duration, media_files, offset=i, media_subjects=media_subjects)
             missing = [scene for scene in scenes if scene['kind']=='unavailable']
             if missing:
                 report_path=os.path.join(self.output_dir,'visual-gaps.json')
@@ -241,6 +259,12 @@ class RemotionVideoCreator:
         with open(os.path.join(self.output_dir, 'svg-report.json'), 'w', encoding='utf-8') as report:
             json.dump(svg_report, report, indent=2)
 
+        from footybitez.video.short_timeline import visual_coverage
+        coverage_report = visual_coverage(remotion_props['segments'])
+        with open(os.path.join(self.output_dir, 'visual-coverage.json'), 'w', encoding='utf-8') as coverage:
+            json.dump(coverage_report, coverage, indent=2)
+        if coverage_report['text_only_fraction'] > .40:
+            raise MissingVisualError("More than 40% of the Short is text-only; try a better-sourced story rather than uploading sparse cards.")
         from footybitez.media.edit_audio import make_edit_sounds, plan_sound_cues
         sounds = make_edit_sounds(os.path.join(self.output_dir,'edit_sounds'))
         remotion_props['edit_sounds'] = {name:self._copy_to_public(path) for name,path in sounds.items()}
@@ -255,10 +279,6 @@ class RemotionVideoCreator:
         _shutil.copy2(props_path, os.path.join(self.output_dir, "render-props.json"))
         with open(os.path.join(self.output_dir, "visual-plan.json"), "w", encoding="utf-8") as plan:
             json.dump({"segments": [{key: segment[key] for key in ("type", "duration", "timing_source", "visual_scenes")} for segment in remotion_props["segments"]]}, plan, indent=2)
-        total_frames = sum(round(segment["duration"] * 24) for segment in remotion_props["segments"])
-        media_frames = sum(scene["duration_frames"] for segment in remotion_props["segments"] for scene in segment["visual_scenes"] if scene["kind"] == "media")
-        with open(os.path.join(self.output_dir, "visual-coverage.json"), "w", encoding="utf-8") as coverage:
-            json.dump({"media_fraction":media_frames / max(1,total_frames), "media_frames":media_frames, "total_frames":total_frames}, coverage, indent=2)
         with open(os.path.join(self.output_dir, "narration-report.json"), "w", encoding="utf-8") as voice_report:
             json.dump([{ "segment":segment["type"], **segment["voice"], "timing_source":segment["timing_source"] } for segment in remotion_props["segments"]], voice_report, indent=2)
         logger.info(f"Saved properties to {props_path}")

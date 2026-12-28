@@ -22,56 +22,97 @@ def exact_entity_match(entity, page):
         ("football", "soccer", "stadium", "fifa", "uefa", "goalkeeper", "footballer")))
 
 
-def wikipedia_primary_photo(sourcer, entity):
-    """Use the primary photo on the matching football article, never random files.
 
-    Identity and source metadata supply the fallback when the vision quota is
-    unavailable. This path is for entity portraits only, never dated match proof.
+def exact_host_location_match(entity, page):
+    """Only city/municipality articles, not country pages with a capital mention."""
+    extract=page.get('extract','')
+    first=re.split(r'(?<=[.!?])\s+',extract,maxsplit=1)[0]
+    return (identity_tokens(entity)==identity_tokens(page.get('title',''))
+            and bool(re.search(r'\bis\s+(?:the|a|an)\s+(?:(?:largest|major|historic)\s+)?(?:capital|city|municipality)\b',first,re.I)))
+
+def wikipedia_primary_photo(sourcer, entity, host_location=False):
+    """Find a real photo on an exact football article, including its gallery.
+
+    The lead image may be a logo, an undersized thumbnail, or absent. Gallery
+    candidates must match the subject in their actual file name, not just an
+    unrelated parent category. The same image safety checks still run.
     """
-    if len(identity_tokens(entity)) < 2:
+    expected = identity_tokens(entity)
+    if len(expected) < 2:
         return None
+    headers = {"User-Agent":"FootyBitez/2.0 (football documentary automation)"}
     params = {"action":"query", "format":"json", "redirects":1, "titles":entity,
-              "prop":"pageimages|extracts", "piprop":"original", "exintro":1, "explaintext":1, "exchars":900}
+              "prop":"pageimages|extracts|images", "piprop":"original", "exintro":1,
+              "explaintext":1, "exchars":900, "imlimit":30}
     try:
         response = requests.get("https://en.wikipedia.org/w/api.php", params=params,
-                                headers={"User-Agent":"FootyBitez/2.0 (football documentary automation)"}, timeout=12)
+                                headers=headers, timeout=12)
         response.raise_for_status()
         for page in response.json().get("query", {}).get("pages", {}).values():
-            if not exact_entity_match(entity, page):
+            is_location = host_location and exact_host_location_match(entity,page)
+            if not is_location and not exact_entity_match(entity,page):
                 continue
-            url = page.get("original", {}).get("source", "")
-            host = urlparse(url).hostname or ""
-            if not host.endswith("wikimedia.org") or sourcer._is_bad_image(url=url, title=page.get("title", "")):
+            original = page.get("original", {}).get("source", "")
+            lead = unquote(urlparse(original).path.rsplit('/',1)[-1]) if urlparse(original).hostname == "upload.wikimedia.org" else ""
+            files = [("File:"+lead,True)] if lead else []
+            # Most infobox images are flags/logos. Restrict additional candidates
+            # to photos whose names describe the very same article subject.
+            core = expected - {"fifa","uefa"}
+            for item in page.get('images',[]):
+                title = item.get('title','')
+                name = title.removeprefix('File:')
+                if core and core.issubset(identity_tokens(name.replace('_',' '))) and re.search(r'\.jpe?g$',name,re.I):
+                    if all(title!=existing for existing, _ in files):
+                        files.append((title,False))
+            files = [(title,is_lead) for title,is_lead in files if re.search(r'\.jpe?g$',title,re.I)][:4]
+            if not files:
                 continue
-            if url.lower().endswith(".svg"):
-                continue
-            # Retrieve the actual file's author/license, not just an article link.
-            filename = unquote(urlparse(url).path.rsplit('/', 1)[-1])
             info = requests.get('https://commons.wikimedia.org/w/api.php',
-                params={'action':'query','format':'json','titles':'File:'+filename,
-                        'prop':'imageinfo','iiprop':'extmetadata|url'},
-                headers={'User-Agent':'FootyBitez/2.0'},timeout=12)
+                params={'action':'query','format':'json','titles':'|'.join(title for title,_ in files),
+                        'prop':'imageinfo','iiprop':'extmetadata|url|size|mime','iiurlwidth':1280},
+                headers=headers, timeout=12)
             info.raise_for_status()
-            files = info.json().get('query',{}).get('pages',{}).values()
-            details = next((item['imageinfo'][0] for item in files if item.get('imageinfo')), {})
-            metadata = details.get('extmetadata',{})
-            def value(key):
-                return re.sub('<[^>]+>', '', metadata.get(key,{}).get('value','')).strip()
-            license_name = value('LicenseShortName')
-            if not license_name or not (license_name.startswith(('CC BY','CC0','Public domain'))):
-                continue
-            path = Path(sourcer.download_dir) / f"entity_{hashlib.sha256(url.encode()).hexdigest()[:16]}.jpg"
-            sourcer._download_file(url, str(path), context_query=entity, strict=False)
-            if path.is_file():
-                page_url = "https://en.wikipedia.org/wiki/" + page["title"].replace(" ", "_")
-                meta = {"source":"Wikipedia primary entity image", "subject":entity, "url":url,
-                        "source_page":details.get('descriptionurl',page_url), "license":license_name,
-                        "license_url":value('LicenseUrl'), "creator":value('Artist'),
-                        "verification":"exact football article identity; entity portrait, not match footage"}
-                Path(str(path)+".json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
-                sourcer._add_credit(f"{entity}: {meta['creator']} / {license_name} / {meta['source_page']} / {meta['license_url']}; cropped/overlaid")
-                return str(path)
-    except (requests.RequestException, ValueError, TypeError):
+            candidates = {item.get('title','').replace('_',' '):item for item in info.json().get('query',{}).get('pages',{}).values()}
+            for title, is_lead in files:
+                item = candidates.get(title.replace('_',' '),{})
+                details = next(iter(item.get('imageinfo',[])),{})
+                metadata = details.get('extmetadata',{})
+                def value(key):
+                    return re.sub('<[^>]+>', '', metadata.get(key,{}).get('value','')).strip()
+                license_name = value('LicenseShortName')
+                if not re.fullmatch(r"(?:CC BY(?:-SA)? \d(?:\.\d)?|CC0(?: 1\.0)?|Public domain)", license_name, re.I):
+                    continue
+                if license_name.startswith('CC BY') and (not value('Artist') or not value('LicenseUrl')):
+                    continue
+                url = details.get('thumburl') or details.get('url') or (original if is_lead else '')
+                if urlparse(url).hostname not in {"upload.wikimedia.org","thumb.wikimedia.org"} or sourcer._is_bad_image(url=url,title=title,tags=value('Categories')):
+                    continue
+                width = details.get('thumbwidth',details.get('width',0))
+                height = details.get('thumbheight',details.get('height',0))
+                if width and height and (min(width,height)<360 or max(width,height)<640):
+                    continue
+                path = Path(sourcer.download_dir) / f"entity_{hashlib.sha256(url.encode()).hexdigest()[:16]}.jpg"
+                # Only exact article portraits or exact-name gallery photos are
+                # trusted metadata fallbacks, never arbitrary search results.
+                sourcer._download_file(url, str(path), context_query=entity + (' host city landmark for football tournament' if is_location else ''), strict=False)
+                # A thumbnail failure sometimes leaves an otherwise licensed
+                # original available. Keep the host allowlist and safety checks.
+                full_url = details.get('url','')
+                if not path.is_file() and full_url != url and urlparse(full_url).hostname == "upload.wikimedia.org" and not sourcer._is_bad_image(url=full_url,title=title,tags=value('Categories')):
+                    url = full_url
+                    path = Path(sourcer.download_dir) / f"entity_{hashlib.sha256(url.encode()).hexdigest()[:16]}.jpg"
+                    sourcer._download_file(url,str(path),context_query=entity + (' host city landmark for football tournament' if is_location else ''),strict=False)
+                if path.is_file():
+                    page_url = "https://en.wikipedia.org/wiki/" + page["title"].replace(" ", "_")
+                    meta = {"source":"Wikipedia exact article photo", "subject":entity, "url":url,
+                            "source_page":details.get('descriptionurl',page_url), "license":license_name,
+                            "license_url":value('LicenseUrl'), "creator":value('Artist'),
+                            "verification":"exact article identity; context photo, not proof of a specific match",
+                            "role":"host location" if is_location else "football context photo"}
+                    Path(str(path)+".json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+                    sourcer._add_credit(f"{entity}: {meta['creator']} / {license_name} / {meta['source_page']} / {meta['license_url']}; displayed in context")
+                    return str(path)
+    except (requests.RequestException, ValueError, TypeError, OSError):
         pass
     return None
 
@@ -142,20 +183,84 @@ def pexels_short_clip(sourcer, query, index=0):
     return None
 
 
+def contextual_queries(segment, script):
+    """Search concrete subjects before prose-like AI image prompts."""
+    from footybitez.media.football_scope import scope_for
+    text = str(segment.get('text',''))
+    context = ' '.join((text, str(script.get('primary_entity','')), str(script.get('full_text',''))))
+    scope = scope_for(context)
+    entities = supported_entities(segment, script)
+    queries = list(entities)
+    from footybitez.media.relevance import tokens
+    evidence = str(script.get('research_context',''))
+    spoken = tokens(' '.join((text,str(script.get('full_text','')))))
+    for title in re.findall(r'^ENTITY:\s*(.+)$',evidence,re.M):
+        specific = tokens(title) - {'world','cup','fifa','uefa','final'}
+        years = set(re.findall(r'\b(?:19|20)\d{2}\b',title))
+        if specific and specific.intersection(spoken) and years.issubset(spoken):
+            queries.append(title)
+    # A series of real photographs from the same sport is more informative than
+    # searching a ten-word narration fragment plus "illustration".
+    if scope == 'beach':
+        queries.extend(['FIFA Beach Soccer World Cup', 'Beach soccer'])
+    elif scope == 'futsal':
+        queries.extend(['FIFA Futsal World Cup', 'Futsal'])
+    elif scope == 'women' and 'world cup' in context.lower():
+        queries.append("FIFA Women's World Cup")
+    keyword = str(segment.get('visual_keyword','')).strip()
+    if keyword and keyword.lower() not in ('football soccer','football','soccer'):
+        queries.append(re.sub(r'\b(?:illustration|illustrated|graphic|portrait)\b', '', keyword, flags=re.I).strip())
+    return list(dict.fromkeys(q for q in queries if q))[:5], scope
+
+
 def segment_real_media(sourcer, segment, script, index):
     paths = []
-    for entity in supported_entities(segment, script):
-        path = wikipedia_primary_photo(sourcer, entity)
-        if not path:
-            from footybitez.media.football_assets import sports_entity_image
-            path = sports_entity_image(sourcer, entity)
-        if path and path not in paths:
-            paths.append(path)
-    if not paths:
-        paths = sourcer.get_media(segment.get("visual_keyword", "football soccer"), count=2)
-    clip = None
-    if not supported_entities(segment, script):
-        clip = pexels_short_clip(sourcer, stock_query(segment.get("text", "")), index)
-    if clip:
-        paths.append(clip)
-    return paths
+    queries, scope = contextual_queries(segment, script)
+    old_scope = getattr(sourcer,'_scene_scope',None)
+    sourcer._scene_scope = scope
+    try:
+        # Exact entity photographs are verified from their article and license.
+        # Reuse a verified subject rather than spending quota on identical searches.
+        cache = getattr(sourcer,'_verified_context_photos',None)
+        if not isinstance(cache,dict):
+            cache = {}
+            sourcer._verified_context_photos = cache
+        entities = supported_entities(segment,script)
+        for entity in queries:
+            # The narrative search phrase is not a Wikipedia entity.
+            if entity not in entities and entity == queries[-1] and len(entity.split()) > 5:
+                continue
+            location = entity in entities and entity.casefold() in segment.get('text','').casefold() and bool(re.search(r'\b(?:host|hosts|hosting|capital|hosted)\b',segment.get('text',''),re.I))
+            key = (scope,entity.casefold(),location)
+            if key not in cache:
+                cache[key] = (wikipedia_primary_photo(sourcer,entity,host_location=True) if location
+                              else wikipedia_primary_photo(sourcer,entity))
+            path = cache[key]
+            if not path and entity in entities:
+                from footybitez.media.football_assets import sports_entity_image
+                path = sports_entity_image(sourcer,entity)
+            if path and path not in paths:
+                paths.append(path)
+            if len(paths)>=2:
+                break
+        # A short subject query yields better photos than the full prose prompt.
+        # Do not use generic men's football footage for beach/women/futsal stories.
+        if not paths:
+            for query in queries[:2] or [segment.get('visual_keyword','football soccer')]:
+                media_cache = getattr(sourcer,'_context_media_cache',None)
+                if not isinstance(media_cache,dict):
+                    media_cache = {}
+                    sourcer._context_media_cache = media_cache
+                key = (scope,query.casefold())
+                if key not in media_cache:
+                    media_cache[key] = sourcer.get_media(query,count=2,licensed_only=True)
+                paths = media_cache[key]
+                if paths:
+                    break
+        if not entities and scope == 'standard':
+            clip = pexels_short_clip(sourcer, stock_query(segment.get('text','')), index)
+            if clip:
+                paths.append(clip)
+        return paths
+    finally:
+        sourcer._scene_scope = old_scope

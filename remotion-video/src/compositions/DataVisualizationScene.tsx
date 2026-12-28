@@ -150,7 +150,8 @@ export const DataVisualizationScene: React.FC<DataVisualizationSceneProps> = ({
                     backgroundColor: '#fffdf5',
                     borderRadius: '10px',
                     borderLeft: '6px solid #F5A623',
-                    transform: `translateX(${(p - 1) * 100}%)`,
+                    // Keep the entrance animation inside the composition’s 80px safe padding.
+                    transform: `translateX(${(Math.max(0, Math.min(1, p)) - 1) * 24}px)`,
                     opacity: p,
                     fontSize: '26px',
                     fontWeight: 600,

@@ -208,6 +208,10 @@ class ScriptGenerator:
         if not context or context == "__NO_CONTEXT__":
             logger.error("No research context; refusing ungrounded generation for %s", topic)
             return None
+        from footybitez.content.quality import dated_topic_matches
+        if not dated_topic_matches(topic, context):
+            logger.warning("Research does not match the explicitly dated topic: %s", topic)
+            return None
         # Daily/general/match writing uses one explicit schema instead of the
         # legacy prompt's contradictory JSON examples and mandatory player names.
         from footybitez.content.short_writer import ShortWriter
