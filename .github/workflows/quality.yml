@@ -36,3 +36,24 @@ jobs:
         working-directory: remotion-video
       - run: npm run test:render-safety
         working-directory: remotion-video
+      - name: Render no-publish visual preview
+        if: github.event_name == 'pull_request'
+        run: |
+          cp scripts/fixtures/preview-context.jpg public/assets/preview-context.jpg
+          npx remotion render src/index.ts Main out/visual-preview.mp4 --props=scripts/fixtures/visualPreview.json --concurrency=1 --log=error
+          npx remotion still src/index.ts Main out/visual-photo.png --props=scripts/fixtures/visualPreview.json --frame=12 --log=error
+          npx remotion still src/index.ts Main out/visual-diagram.png --props=scripts/fixtures/visualPreview.json --frame=36 --log=error
+        working-directory: remotion-video
+      - name: Upload no-publish visual preview artifacts
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: footybitez-no-publish-preview
+          path: |
+            remotion-video/out/visual-preview.mp4
+            remotion-video/out/visual-photo.png
+            remotion-video/out/visual-diagram.png
+            remotion-video/out/SafeLeaderboard.png
+            remotion-video/scripts/fixtures/preview-context-credit.txt
+          retention-days: 3
+          if-no-files-found: error

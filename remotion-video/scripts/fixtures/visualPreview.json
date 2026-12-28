@@ -1,0 +1,45 @@
+{
+  "title_card": "",
+  "profile_image": "",
+  "segments": [
+    {
+      "type": "body",
+      "text": "Beach soccer archive context and tournament format",
+      "start": 0,
+      "duration": 2,
+      "media": [],
+      "timing": [],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 24,
+          "headline": "Chicago Beach Soccer Invitational archive",
+          "narration_snippet": "Chicago Beach Soccer Invitational archive",
+          "theme": "",
+          "src": "assets/preview-context.jpg",
+          "kind": "media",
+          "photo_treatment": "archive",
+          "graphic": null
+        },
+        {
+          "from_frame": 24,
+          "duration_frames": 24,
+          "headline": "Tournament format",
+          "narration_snippet": "Tournament format",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "archive",
+          "graphic": {
+            "layout": "statement",
+            "label": "TOURNAMENT CONTEXT",
+            "headline": "Tournament format",
+            "detail": "Teams advance through the competition",
+            "focus": "",
+            "motif": "tournament"
+          }
+        }
+      ]
+    }
+  ]
+}
