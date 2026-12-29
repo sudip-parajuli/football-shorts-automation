@@ -55,3 +55,38 @@ def graphic_brief(text):
         "actors": actors[:2],
         "status": status.group() if status else "",
     }
+
+
+# Curated explanatory compositions, not arbitrary generic icons. The content
+# predicates require the underlying concepts in the actual story, not just a
+# coincidentally similar keyword or visual prompt.
+SUBSTANTIVE_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value',
+                       'tournament', 'calendar', 'passing', 'tactics', 'contract'}
+STORY_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value'}
+
+def topic_text(value):
+    return re.sub(r'[^a-z0-9]+', ' ', str(value).lower()).strip()
+
+def concept_motif(text, story_context=''):
+    local, story = topic_text(text), topic_text(story_context or text)
+    if re.search(r'\bplay offs?\b|\bplayoffs?\b', story) and 'semi final' in story and 'final' in story and any(term in story for term in ('qualif', 'berth')):
+        if 'twelve teams' in local and 'nations league' in local:
+            return 'playoff-selection'
+        if 'winners' in local and 'final' in local and ('berth' in local or 'qualif' in local):
+            return 'playoff-final'
+        if all(term in story for term in ('top ranked', 'fourth ranked', 'second', 'third', 'single leg')):
+            return 'playoff-seeded'
+        return 'playoff-path'
+    if re.search(r'\byouth academ(?:y|ies)\b', story) and 'first team' in story:
+        if all(term in local for term in ('coach', 'scout', 'analyst')):
+            return 'academy-staff'
+        if 'transfer cost' in local and 'competitiveness' in local:
+            return 'academy-value'
+        return 'academy-path'
+    return ''
+
+CONCEPT_HEADLINES = {
+    'playoff-path':'The route to qualification', 'playoff-selection':'Who earns a play-off place?', 'playoff-final':'Win the final, qualify', 'playoff-seeded':'How a play-off path works',
+    'academy-path':'From academy to first team', 'academy-staff':'The development team',
+    'academy-value':'Why clubs invest in academies',
+}

@@ -1,7 +1,7 @@
 """Word-anchored visual beats for Shorts. No equal-time paragraph slides."""
 import math
 import re
-from footybitez.content.edit_direction import graphic_brief
+from footybitez.content.edit_direction import graphic_brief, concept_motif, CONCEPT_HEADLINES, SUBSTANTIVE_MOTIFS, STORY_MOTIFS
 from footybitez.content.staging import photo_treatment
 
 
@@ -68,7 +68,7 @@ def visual_theme(text, offset=0):
     return None
 
 
-def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, media_subjects=None):
+def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, media_subjects=None, story_context=""):
     words, timing_source = align_words(text, timing, duration)
     groups = []
     first = 0
@@ -116,6 +116,9 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
             source=eligible[index%len(eligible)]
         theme = visual_theme(local)
         brief = graphic_brief(phrase)
+        concept = concept_motif(text, story_context or text)
+        if concept:
+            brief.update(motif=concept, headline=CONCEPT_HEADLINES[concept], layout='statement', focus='', label='THE EXPLAINER')
         if not brief['motif']:
             # A beat is often a mid-sentence fragment. The containing clause
             # supplies the illustration context, while factual text stays exact.
@@ -123,12 +126,19 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
         # Archive photos cannot meaningfully illustrate a whole timeline or
         # mechanism. Use the explicit explanatory motif
         # for these clauses, rather than randomly replacing every third photo.
-        process = brief['motif'] in {'calendar','host','passing','tactics','contract','recovery'}
+        process = brief['motif'] in {'calendar','host','passing','tactics','contract','recovery'} | STORY_MOTIFS
+        # Alternate a verified, contextual training photo with a substantive
+        # academy diagram (never substitute it for the economics explanation).
         known=(media_subjects or {}).get(source,{})
+        context_subject = str(known.get('subject',known.get('query',''))).casefold()
+        if (concept in {'academy-staff','academy-path'} and index % 2 == 1 and source
+            and ('training' in context_subject or 'academy' in context_subject)
+            and ('football' in context_subject or 'soccer' in context_subject)):
+            process = False
         exact_host=(brief['motif']=='host' and known.get('role')=='host location' and bool(matches))
         if source and process and not exact_host:
             source = ''
-        kind = 'media' if source else 'diagram' if theme else 'editorial'
+        kind = 'media' if source else 'diagram' if theme and not concept else 'editorial'
         brief = brief if kind == 'editorial' else None
         scenes.append({
             "from_frame": boundaries[index], "duration_frames": boundaries[index + 1] - boundaries[index],
@@ -146,6 +156,8 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
 def visual_coverage(segments):
     """Report actual visual frame coverage, not just whether a card exists."""
     frames = {'media':0,'illustrated':0,'text_only':0}
+    substantive = 0
+    weak = 0
     sources = set()
     for segment in segments:
         for scene in segment.get('visual_scenes', []):
@@ -156,11 +168,25 @@ def visual_coverage(segments):
                 sources.add(scene['src'])
             elif scene['kind']=='diagram' or brief.get('motif') or brief.get('artwork'):
                 frames['illustrated'] += count
+                if scene['kind']=='diagram' or brief.get('motif') in SUBSTANTIVE_MOTIFS:
+                    substantive += count
+                else:
+                    weak += count
             else:
                 frames['text_only'] += count
     total = sum(frames.values())
     report = {name+'_frames':value for name,value in frames.items()}
-    report.update(distinct_media=len(sources), total_frames=total, media_fraction=frames['media']/max(1,total),
+    report.update(substantive_diagram_frames=substantive, weak_illustration_frames=weak,
+                  substantive_fraction=(frames['media']+substantive)/max(1,total),
+                  distinct_media=len(sources), total_frames=total, media_fraction=frames['media']/max(1,total),
                   illustrated_fraction=frames['illustrated']/max(1,total),
                   text_only_fraction=frames['text_only']/max(1,total))
     return report
+
+
+def quality_gap(report):
+    if report['text_only_fraction'] > .40:
+        return 'More than 40% of the Short is text-only.'
+    if report['substantive_fraction'] < .60:
+        return 'Fewer than 60% of frames contain real media or a substantive explanatory diagram.'
+    return ''

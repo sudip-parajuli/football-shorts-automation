@@ -838,7 +838,7 @@ class MediaSourcer:
 
         # 2. Wikimedia Commons (filtered)
         if len(results) < count:
-            wiki_paths = self._fetch_wikimedia_images(safe_query, count=count - len(results))
+            wiki_paths = self._fetch_wikimedia_images(visual_keyword, count=count - len(results))
             results.extend(wiki_paths)
 
         # 3. Unsplash (filtered)
@@ -1179,10 +1179,11 @@ class MediaSourcer:
         """Fetches up to `count` images from Wikimedia Commons with football-only filter."""
         results = []
 
-        # Apply football filter to the incoming query
-        safe_q = self._make_football_query(query)
-        # Clean: remove special chars, truncate
-        clean_query = re.sub(r"[^\w\s-]", "", safe_q)
+        # Commons search is conjunctive: appending "association football
+        # soccer men" to a concrete subject suppresses good licensed results.
+        # Retain the exact subject, and enforce sport/scope in the unchanged
+        # response-side filters, metadata checks and safety middleware.
+        clean_query = re.sub(r"[^\w\s-]", "", query)
         clean_query = re.sub(r"\s+", " ", clean_query).strip()[:60]
 
         queries_to_try = [clean_query]
@@ -1237,8 +1238,11 @@ class MediaSourcer:
                     license_name = meta.get("LicenseShortName", {}).get("value", "")
                     if not re.fullmatch(r"(?:CC BY(?:-SA)? \d(?:\.\d)?|CC0(?: 1\.0)?|Public domain)", license_name, re.I):
                         continue
-                    artist = meta.get("Artist", {}).get("value", "Unknown")
-                    artist = re.sub('<[^<]+?>', '', artist)
+                    artist = re.sub('<[^<]+?>', '', meta.get("Artist", {}).get("value", "")).strip()
+                    source_page = imageinfo[0].get("descriptionurl", "")
+                    license_url = meta.get("LicenseUrl", {}).get("value", "")
+                    if not source_page or (license_name.lower().startswith('cc by') and (not artist or not license_url)):
+                        continue
 
                     # ── Football-only filter ──────────────────────────────
                     img_title = page.get("title", "")
@@ -1252,6 +1256,8 @@ class MediaSourcer:
 
                     from footybitez.media.relevance import metadata_matches, tokens
                     description = meta.get("ImageDescription", {}).get("value", "")
+                    if not re.search(r'\b(football|soccer|futsal|fifa|uefa)\b', img_title+' '+description+' '+categories, re.I):
+                        continue
                     if not metadata_matches(query, img_title, description, categories):
                         continue
                     # Without vision, require every specific query token in the
@@ -1269,7 +1275,10 @@ class MediaSourcer:
                         source_page = imageinfo[0].get("descriptionurl", "")
                         license_url = meta.get("LicenseUrl", {}).get("value", "")
                         self._add_credit(f"Image from Wikimedia Commons: {artist} ({license_name}) — {source_page} — {license_url}; displayed in context")
-                        self._write_image_meta(fpath, "Wikimedia Commons", artist)
+                        with open(fpath + '.json','w',encoding='utf8') as sidecar:
+                            json.dump({'source':'Wikimedia Commons','artist':artist,'creator':artist,
+                                       'subject':query,'source_page':source_page,'license':license_name,
+                                       'license_url':license_url,'role':'football context photo'},sidecar)
                         results.append(fpath)
 
             except Exception as e:
