@@ -45,3 +45,22 @@ class ConceptVisualTests(unittest.TestCase):
                 meta=json.loads(Path(path+'.json').read_text());self.assertEqual(meta['license'],'CC BY-SA 4.0');self.assertIn('commons.wikimedia.org',meta['source_page'])
             self.assertFalse(vetted_academy_photos(sourcer,{'text':'Lionel Messi trains', 'visual_entities':['Lionel Messi']},script))
             self.assertFalse(vetted_academy_photos(sourcer,{'text':'Transfer costs and competitiveness.'},script))
+
+    def test_credits_survive_recovery_and_caption_limit(self):
+        from footybitez.media.attribution import credit_text, on_screen_credit, append_video_credits
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        meta={'creator':'Alameen khalid200','license':'CC BY-SA 4.0',
+              'source_page':'https://commons.wikimedia.org/wiki/File:Youth_training_at_a_football_field_19.jpg',
+              'license_url':'https://creativecommons.org/licenses/by-sa/4.0'}
+        line=credit_text(meta)
+        self.assertIn('CC BY-SA 4.0',on_screen_credit(meta)[0])
+        self.assertIn('Youth training at a football field 19.jpg',on_screen_credit(meta)[1])
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/'video.mp4'
+            Path(str(path)+'.visual-credits.txt').write_text(line,encoding='utf8')
+            desc=append_video_credits(path,'x'*2500,limit=2200)
+            self.assertLessEqual(len(desc),2200)
+            self.assertIn(meta['source_page'],desc)
+            self.assertIn(meta['license_url'],desc)
+            self.assertEqual(append_video_credits(path,desc,limit=2200),desc)

@@ -138,6 +138,8 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
         exact_host=(brief['motif']=='host' and known.get('role')=='host location' and bool(matches))
         if source and process and not exact_host:
             source = ''
+        from footybitez.media.attribution import on_screen_credit
+        photo_credits = on_screen_credit(known) if source else []
         kind = 'media' if source else 'diagram' if theme and not concept else 'editorial'
         brief = brief if kind == 'editorial' else None
         scenes.append({
@@ -146,6 +148,7 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
             "narration_snippet": phrase, "theme": theme or '',
             "src": source, "kind": kind,
             "photo_treatment": photo_treatment(phrase) if source else "photo",
+            "photo_credits": photo_credits,
             "visual_reason": 'Relevant supplied photo/clip' if source else f'Explicit {theme} explanation in the spoken clause' if theme else 'Narration-derived editorial graphic',
             "word_start": start, "word_end": end,
             "graphic": brief,

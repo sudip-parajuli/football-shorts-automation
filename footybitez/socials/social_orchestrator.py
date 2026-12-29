@@ -32,6 +32,8 @@ class SocialOrchestrator:
         if not self.dry_run:
             from footybitez.video.preflight import inspect_video
             inspect_video(local_video_path)
+        from footybitez.media.attribution import append_video_credits
+        credited_description = append_video_credits(local_video_path, desc, limit=2200)
         history = None
         claim = None
         if not self.dry_run:
@@ -41,6 +43,7 @@ class SocialOrchestrator:
             if claim['previous'] is not None:
                 logger.info('This piece has already been sent to its social platforms.')
                 return claim['previous']
+        desc = credited_description
         results = {}
 
         # 1. Publish to Facebook

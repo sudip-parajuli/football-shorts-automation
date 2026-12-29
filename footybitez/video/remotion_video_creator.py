@@ -41,7 +41,7 @@ class RemotionVideoCreator:
                     meta=json.load(source)
                 if isinstance(meta.get('subject'),str):
                     with open(dest+'.json','w',encoding='utf-8') as output:
-                        json.dump({'subject':meta['subject'],'role':meta.get('role','')},output)
+                        json.dump({key:meta[key] for key in ('subject','role','creator','artist','license','source_page','license_url') if key in meta},output)
             except (OSError,ValueError,TypeError):
                 pass
         return filename
@@ -341,6 +341,21 @@ class RemotionVideoCreator:
                 
             from footybitez.video.preflight import inspect_video
             report = inspect_video(output_abs_path)
+            from footybitez.media.attribution import credit_text
+            displayed = set(scene['src'] for segment in remotion_props['segments']
+                            for scene in segment['visual_scenes'] if scene['kind']=='media' and scene.get('src'))
+            credits = []
+            for src in sorted(displayed):
+                try:
+                    with open(os.path.join(self.remotion_public, src+'.json'),encoding='utf-8') as source:
+                        credit=credit_text(json.load(source))
+                    if credit:
+                        credits.append(credit)
+                except (OSError,ValueError,TypeError):
+                    pass
+            with open(output_abs_path+'.visual-credits.txt','w',encoding='utf-8') as output:
+                output.write('\n'.join(dict.fromkeys(credits)))
+
             from footybitez.video.visual_review import try_review_render
             try_review_render(output_abs_path, os.path.join(self.output_dir,'visual-review'),remotion_props,report['duration_seconds'])
             with open(output_abs_path + ".quality.json", "w", encoding="utf-8") as f:
