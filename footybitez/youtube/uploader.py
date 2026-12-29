@@ -69,6 +69,8 @@ class YouTubeUploader:
         from footybitez.video.preflight import inspect_video
         inspect_video(file_path)
 
+        from footybitez.media.attribution import append_video_credits
+        credited_description = append_video_credits(file_path, description, limit=5000)
         from footybitez.content.history import ContentHistory, media_identity
         history = ContentHistory()
         claim = history.claim(topic or title, content_text if content_text is not None else description, 'youtube', piece_id=media_identity(file_path))
@@ -82,7 +84,7 @@ class YouTubeUploader:
         body = {
             "snippet": {
                 "title": title[:100].replace("#shorts", "").strip() if not is_short else title[:100], # Max 100 chars
-                "description": description[:5000],
+                "description": credited_description[:5000],
                 "tags": tags,
                 "categoryId": category_id
             },

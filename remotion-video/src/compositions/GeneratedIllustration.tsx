@@ -10,7 +10,7 @@ const Layer:React.FC<{artwork:ArtLayer;frame:number;accent:string;duration:numbe
   const y=artwork.motion==='float'?Math.sin(frame/28)*4:0;
   const scale=artwork.motion==='pulse'?1+Math.sin(frame/32)*.012:1;
   return <div style={{position:'absolute',inset:0,transform:`translateY(${y}px) scale(${scale})`,
-    clipPath:artwork.motion==='draw'?`inset(0 ${(1-reveal)*100}% 0 0)`:undefined,opacity:.7+.3*reveal}}>
+    opacity:.9+.1*reveal}}>
     <Img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} style={{width:'100%',height:'100%',objectFit:'contain'}}/>
   </div>;
 };

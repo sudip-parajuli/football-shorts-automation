@@ -22,7 +22,7 @@ export const SegmentSchema = z.object({
   audio_path: z.string().optional(),
   visual_scenes: z.array(z.object({
     from_frame:z.number(), duration_frames:z.number(), headline:z.string(), narration_snippet:z.string(),
-    theme:z.string(), src:z.string(), kind:z.string(), photo_treatment:z.enum(['photo','archive','comparison']).optional(),
+    theme:z.string(), src:z.string(), kind:z.string(), photo_treatment:z.enum(['photo','archive','comparison']).optional(),photo_credits:z.array(z.string()).optional(),
     graphic:z.object({artwork:z.object({svg:z.string(),anchor:z.string(),motion:z.enum(['draw','float','pulse']),layers:z.array(z.object({svg:z.string(),anchor:z.string(),motion:z.enum(['draw','float','pulse'])})).max(4).optional()}).optional(),motif:z.string().optional(),layout:z.string(),label:z.string(),headline:z.string(),detail:z.string(),focus:z.string(),actors:z.array(z.string()).optional(),status:z.string().optional()}).nullable().optional(),
   })).optional(),
 });

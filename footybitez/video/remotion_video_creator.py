@@ -41,7 +41,7 @@ class RemotionVideoCreator:
                     meta=json.load(source)
                 if isinstance(meta.get('subject'),str):
                     with open(dest+'.json','w',encoding='utf-8') as output:
-                        json.dump({'subject':meta['subject'],'role':meta.get('role','')},output)
+                        json.dump({key:meta[key] for key in ('subject','role','creator','artist','license','source_page','license_url') if key in meta},output)
             except (OSError,ValueError,TypeError):
                 pass
         return filename
@@ -225,7 +225,9 @@ class RemotionVideoCreator:
                 except (OSError,ValueError,TypeError):
                     pass
             scenes, timing_data, timing_source = plan_visual_beats(
-                chunk["text"], timing_data, audio_duration, media_files, offset=i, media_subjects=media_subjects)
+                chunk["text"], timing_data, audio_duration, media_files, offset=i, media_subjects=media_subjects,
+                story_context=" ".join([script_data.get("title", ""), script_data.get("full_text", ""),
+                                         *[item.get("text", "") for item in script_data.get("segments", [])]]))
             missing = [scene for scene in scenes if scene['kind']=='unavailable']
             if missing:
                 report_path=os.path.join(self.output_dir,'visual-gaps.json')
@@ -259,12 +261,12 @@ class RemotionVideoCreator:
         with open(os.path.join(self.output_dir, 'svg-report.json'), 'w', encoding='utf-8') as report:
             json.dump(svg_report, report, indent=2)
 
-        from footybitez.video.short_timeline import visual_coverage
+        from footybitez.video.short_timeline import visual_coverage, quality_gap
         coverage_report = visual_coverage(remotion_props['segments'])
         with open(os.path.join(self.output_dir, 'visual-coverage.json'), 'w', encoding='utf-8') as coverage:
             json.dump(coverage_report, coverage, indent=2)
-        if coverage_report['text_only_fraction'] > .40:
-            raise MissingVisualError("More than 40% of the Short is text-only; try a better-sourced story rather than uploading sparse cards.")
+        if gap := quality_gap(coverage_report):
+            raise MissingVisualError(gap + ' Try a better-sourced story rather than uploading sparse cards.')
         from footybitez.media.edit_audio import make_edit_sounds, plan_sound_cues
         sounds = make_edit_sounds(os.path.join(self.output_dir,'edit_sounds'))
         remotion_props['edit_sounds'] = {name:self._copy_to_public(path) for name,path in sounds.items()}
@@ -339,6 +341,21 @@ class RemotionVideoCreator:
                 
             from footybitez.video.preflight import inspect_video
             report = inspect_video(output_abs_path)
+            from footybitez.media.attribution import credit_text
+            displayed = set(scene['src'] for segment in remotion_props['segments']
+                            for scene in segment['visual_scenes'] if scene['kind']=='media' and scene.get('src'))
+            credits = []
+            for src in sorted(displayed):
+                try:
+                    with open(os.path.join(self.remotion_public, src+'.json'),encoding='utf-8') as source:
+                        credit=credit_text(json.load(source))
+                    if credit:
+                        credits.append(credit)
+                except (OSError,ValueError,TypeError):
+                    pass
+            with open(output_abs_path+'.visual-credits.txt','w',encoding='utf-8') as output:
+                output.write('\n'.join(dict.fromkeys(credits)))
+
             from footybitez.video.visual_review import try_review_render
             try_review_render(output_abs_path, os.path.join(self.output_dir,'visual-review'),remotion_props,report['duration_seconds'])
             with open(output_abs_path + ".quality.json", "w", encoding="utf-8") as f:

@@ -15,6 +15,7 @@ export interface ShortVisual {
   src: string;
   kind: string;
   graphic?: GraphicBrief | null;
+  photo_credits?: string[];
   photo_treatment?: 'photo'|'archive'|'comparison';
 }
 
@@ -118,7 +119,7 @@ export const ShortsScene: React.FC<{scene:ShortVisual; hook?:boolean; hookText?:
   if (!hasMedia && (scene.kind!=='diagram' || !['contract','kit'].includes(scene.theme))) {
     throw new Error('Missing context-matching photo or supported explanatory diagram; unrelated filler is disabled');
   }
-  if (hasMedia && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:''} archive={scene.photo_treatment==='archive'}/>;
+  if (hasMedia && !/\.(mp4|mov|webm)$/i.test(scene.src)) return <PaperPhotoStage sources={[scene.src]} durationInFrames={scene.duration_frames} caption={hook?hookText:''} archive={scene.photo_treatment==='archive'} credits={scene.photo_credits}/>;
   return <AbsoluteFill style={{background:style.paper,overflow:'hidden'}}>
     {hasMedia ? <>
       <div style={{position:'absolute',left:70,top:hook?500:190,width:860,height:hook?880:1200,padding:15,boxSizing:'border-box',background:'#fffdf5',border:'1px solid #101b2430',boxShadow:'0 16px 30px #101b2430'}}>

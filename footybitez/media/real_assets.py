@@ -139,7 +139,7 @@ def stock_query(text):
         return "soccer stadium"
     if any(term in lower for term in ("kit", "shirt", "jersey")):
         return "soccer jersey"
-    if any(term in lower for term in ('training', 'practice', 'drill')):
+    if any(term in lower for term in ('training', 'practice', 'drill')) or ('coach' in lower and 'skills' in lower):
         return "soccer training"
     return None
 
@@ -191,6 +191,21 @@ def contextual_queries(segment, script):
     scope = scope_for(context)
     entities = supported_entities(segment, script)
     queries = list(entities)
+    from footybitez.content.edit_direction import topic_text
+    story = topic_text(' '.join((context, str(script.get('title','')))))
+    local = topic_text(text)
+    if scope == 'standard':
+        if re.search(r'\byouth academ(?:y|ies)\b', story) or 'youth football' in story:
+            if re.search(r'\b(coaches?|scouts?|analysts?|skills|training|youngster)\b',local):
+                queries.extend(['youth football training', 'football academy training'])
+            else:
+                queries.extend(['football youth academy', 'youth football training'])
+        if ('euro 2024' in story or 'european championship' in story) and re.search(r'\bplay offs?\b|\bplayoffs?\b',story):
+            # Prefer this exact competition and year, never label an unrelated
+            # tournament image as a play-off photograph.
+            if 'euro 2024' in story:
+                queries.extend(['UEFA Euro 2024 qualifying play-offs', 'UEFA Euro 2024 qualifying'])
+
     from footybitez.media.relevance import tokens
     evidence = str(script.get('research_context',''))
     spoken = tokens(' '.join((text,str(script.get('full_text','')))))
@@ -213,12 +228,53 @@ def contextual_queries(segment, script):
     return list(dict.fromkeys(q for q in queries if q))[:5], scope
 
 
+
+def vetted_academy_photos(sourcer, segment, script):
+    """A small reviewed context library for this exact generic concept only.
+
+    No fake named-club association. Credit each original CC BY-SA photo in the
+    production credits and preserve the source/license in the sidecar.
+    """
+    from footybitez.content.edit_direction import topic_text, concept_motif
+    story = ' '.join((str(script.get('title','')),str(script.get('full_text',''))))
+    concept = concept_motif(segment.get('text',''),story)
+    if concept not in {'academy-path','academy-staff'} or supported_entities(segment,script) and any(
+            'academ' not in entity.lower() for entity in supported_entities(segment,script)):
+        return []
+    if not re.search(r'\b(youth academy|coaches|scouts|training|skills)\b',topic_text(segment.get('text',''))):
+        return []
+    import shutil
+    root=Path(__file__).resolve().parents[2]/'remotion-video/scripts/fixtures'
+    result=[]
+    for number in ('19','22'):
+        source=root/f'academy-training-{number}.jpg'
+        if not source.is_file():
+            continue
+        if sourcer._is_bad_image(title='Youth training at a football field',tags='association football academy training'):
+            continue
+        path=Path(sourcer.download_dir)/source.name
+        if not path.is_file():
+            shutil.copyfile(source,path)
+            meta={'source':'Wikimedia Commons','subject':'youth football training','creator':'Alameen khalid200',
+                  'license':'CC BY-SA 4.0','license_url':'https://creativecommons.org/licenses/by-sa/4.0',
+                  'source_page':f'https://commons.wikimedia.org/wiki/File:Youth_training_at_a_football_field_{number}.jpg',
+                  'role':'football context photo','verification':'reviewed source photo; depicts academy training only'}
+            Path(str(path)+'.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
+            sourcer._add_credit(f"Youth academy training: {meta['creator']} / {meta['license']} / {meta['source_page']} / {meta['license_url']}; displayed in context")
+        result.append(str(path))
+    return result
+
+
 def segment_real_media(sourcer, segment, script, index):
     paths = []
     queries, scope = contextual_queries(segment, script)
     old_scope = getattr(sourcer,'_scene_scope',None)
     sourcer._scene_scope = scope
     try:
+        if scope == 'standard':
+            paths = vetted_academy_photos(sourcer, segment, script)
+            if paths:
+                return paths
         # Exact entity photographs are verified from their article and license.
         # Reuse a verified subject rather than spending quota on identical searches.
         cache = getattr(sourcer,'_verified_context_photos',None)

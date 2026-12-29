@@ -4,7 +4,7 @@ import {fitHeadline} from '../shortLayout';
 import style from '../editorialStyle.json';
 
 // Original paper-photo staging. Source photographs stay whole; no fabricated cutout faces.
-export const PaperPhotoStage:React.FC<{sources:string[];durationInFrames:number;caption?:string;archive?:boolean}> = ({sources,durationInFrames,caption='',archive=true}) => {
+export const PaperPhotoStage:React.FC<{sources:string[];durationInFrames:number;caption?:string;archive?:boolean;credits?:string[]}> = ({sources,durationInFrames,caption='',archive=true,credits=[]}) => {
   const frame=useCurrentFrame();
   const {width,height}=useVideoConfig();
   const portrait=height>width;
@@ -35,7 +35,10 @@ export const PaperPhotoStage:React.FC<{sources:string[];durationInFrames:number;
         </div>;
       })}
     </div>
-    <div style={{position:'absolute',left:box.left,bottom:portrait?450:190,fontSize:24,letterSpacing:3,color:'#526569'}}>{archive?'ARCHIVE / CONTEXT PHOTO':'CONTEXT PHOTO — NOT MATCH FOOTAGE'}</div>
+    {!credits.length && <div style={{position:'absolute',left:box.left,bottom:portrait?450:190,fontSize:24,letterSpacing:3,color:'#526569'}}>{archive?'ARCHIVE / CONTEXT PHOTO':'CONTEXT PHOTO — NOT MATCH FOOTAGE'}</div>}
+    {credits.length>0 && <div style={{position:'absolute',left:box.left,top:portrait?1430:805,width:portrait?840:1600,fontSize:portrait?25:22,lineHeight:1.08,color:style.ink,overflowWrap:'anywhere'}}>
+      {credits.map((credit,index)=><div key={index}>{index===0?'CONTEXT PHOTO · ':''}{credit}</div>)}
+    </div>}
     <div style={{position:'absolute',left:box.left,right:portrait?160:140,bottom:portrait?200:35,height:3,background:'#101b2420'}}><div style={{width:`${Math.min(1,frame/Math.max(1,durationInFrames-1))*100}%`,height:3,background:style.ink}}/></div>
   </AbsoluteFill>;
 };

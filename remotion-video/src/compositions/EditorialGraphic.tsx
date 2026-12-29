@@ -5,6 +5,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fitHeadline} from '../shortLayout';
 import {editorialPages} from '../editorialPages';
 import type {CaptionWord} from '../SpokenCaptions';
+import {ConceptDiagram,conceptMotifs} from './ConceptDiagram';
 import {ContextIllustration} from './ContextIllustration';
 import style from '../editorialStyle.json';
 export interface GraphicBrief {
@@ -23,7 +24,8 @@ export const EditorialGraphic:React.FC<{brief:GraphicBrief;durationInFrames:numb
   const foreground=style.ink;
   const accent=style.numberAccent;
   const motif=['contract','trophy','calendar','recovery','passing','host','tournament','stadium','tactics'].includes(brief.motif || '')?brief.motif:undefined;
-  const illustrated=Boolean(motif || brief.artwork);
+  const concept=conceptMotifs.includes(brief.motif || '');
+  const illustrated=Boolean(concept || motif || brief.artwork);
   const textWidth=portrait?830:illustrated?1040:1640;
   const textHeight=portrait?(illustrated?220:number?410:570):(number?330:450);
   const measure=(text:string,size:number)=>{
@@ -32,7 +34,7 @@ export const EditorialGraphic:React.FC<{brief:GraphicBrief;durationInFrames:numb
     context.font=`700 ${size}px "${style.font}"`;
     return context.measureText(text).width;
   };
-  const fitted=fitHeadline(page?.text || brief.detail,textWidth,textHeight,measure,portrait?(illustrated?68:88):86);
+  const fitted=fitHeadline(concept?brief.headline:(page?.text || brief.detail),textWidth,textHeight,measure,portrait?(illustrated?68:88):86);
   const focus=fitHeadline(brief.focus,textWidth-48,portrait?180:150,measure,portrait?(illustrated?125:170):145);
   return <AbsoluteFill style={{background,color:foreground,fontFamily:style.font,overflow:'hidden'}}>
     <AbsoluteFill style={{backgroundImage:'linear-gradient(#a9bbc209 1px,transparent 1px),linear-gradient(90deg,#a9bbc209 1px,transparent 1px)',backgroundSize:'80px 80px'}}/>
@@ -46,7 +48,7 @@ export const EditorialGraphic:React.FC<{brief:GraphicBrief;durationInFrames:numb
       </div>
     </div>
     {illustrated && <div style={{position:'absolute',left:portrait?70:1250,top:portrait?240:280,width:portrait?880:470,height:portrait?820:390}}>
-      {brief.artwork && !motif?<GeneratedIllustration artwork={brief.artwork} frame={frame} accent={accent} timing={timing} durationInFrames={durationInFrames} fps={fps}/>:<ContextIllustration motif={motif} frame={frame} accent={accent}/>}
+      {concept?<ConceptDiagram motif={brief.motif!} frame={frame}/>:brief.artwork && !motif?<GeneratedIllustration artwork={brief.artwork} frame={frame} accent={accent} timing={timing} durationInFrames={durationInFrames} fps={fps}/>:<ContextIllustration motif={motif} frame={frame} accent={accent}/>}
     </div>}
     {decision && brief.status && (!portrait || !illustrated) && <div style={{position:'absolute',left:100,top:portrait?(illustrated?1370:1440):810,padding:'12px 22px',border:`2px solid ${accent}`,borderRadius:8,color:accent,fontSize:28,textTransform:'uppercase'}}>{brief.status}</div>}
     {(!portrait || !illustrated) && <div style={{position:'absolute',left:100,bottom:portrait?450:150,fontSize:24,letterSpacing:3,color:'#526569'}}>FOOTBALL EXPLAINED</div>}

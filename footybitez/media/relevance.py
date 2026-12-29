@@ -8,7 +8,7 @@ STOP = set("the a an of in on for to and or with why how does do is are every so
 
 def tokens(value):
     value = html.unescape(re.sub(r"<[^>]+>", " ", unquote(value))).lower()
-    return {word.rstrip("s") for word in re.findall(r"[a-z]+|\d{4}", value) if word not in STOP and len(word) > 2}
+    return {(word[:-3]+"y" if word.endswith("ies") else word.rstrip("s")) for word in re.findall(r"[a-z]+|\d{4}", value) if word not in STOP and len(word) > 2}
 
 
 def metadata_matches(query, title, description="", categories=""):
