@@ -3614,5 +3614,98 @@
     "facebook_pending": {},
     "instagram_container_id": "18130792505062407",
     "instagram_id": "18113317475529589"
+  },
+  "2026-12-29": {
+    "plan": {
+      "slot": "2026-12-29",
+      "topic": "Marseille's 1993 Champions League final",
+      "category": "lifestyle",
+      "format": "photo",
+      "title": "Why Marseille missed the 1993 European Cup defense",
+      "caption": "Why were the defending champions banned from the tournament?\n\nMarseille entered the 1993-94 season as the reigning champions of Europe. Yet they were not allowed to defend their coveted title.\n\nUEFA blocked their entry following a major match fixing scandal in the French domestic league. The club was stripped of domestic honors from that season.\n\nMilan took full advantage of the absence by claiming their fifth title with a dominant four goal win against Barcelona in the final.\n\nCould Marseille have retained the trophy if the scandal had never surfaced?\n\nSources: https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League\n\n#football #footballplayers #FootyBitez",
+      "entities": [
+        "Marseille",
+        "Milan",
+        "Barcelona"
+      ],
+      "evidence": {
+        "title": "Why Marseille missed the 1993 European Cup defense",
+        "hook": "Why were the defending champions banned from the tournament?",
+        "primary_entity": "Marseille",
+        "music_mood": "reflective",
+        "segments": [
+          {
+            "text": "Marseille entered the 1993-94 season as the reigning champions of Europe. Yet they were not allowed to defend their coveted title.",
+            "visual_keyword": "marseille entered 1993 94 season reigning champions europe yet allowed football illustration",
+            "visual_entities": [
+              "Marseille"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag"
+            ],
+            "source_quote": "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League"
+            ]
+          },
+          {
+            "text": "UEFA blocked their entry following a major match fixing scandal in the French domestic league. The club was stripped of domestic honors from that season.",
+            "visual_keyword": "uefa blocked entry following major match fixing scandal french domestic football illustration",
+            "visual_entities": [
+              "Marseille"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag"
+            ],
+            "source_quote": "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League"
+            ]
+          },
+          {
+            "text": "Milan took full advantage of the absence by claiming their fifth title with a dominant four goal win against Barcelona in the final.",
+            "visual_keyword": "milan took full advantage absence claiming fifth title dominant four football illustration",
+            "visual_entities": [
+              "Milan",
+              "Barcelona"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag"
+            ],
+            "source_quote": "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League"
+            ]
+          }
+        ],
+        "outro": "Could Marseille have retained the trophy if the scandal had never surfaced?",
+        "full_text": "Why were the defending champions banned from the tournament? Marseille entered the 1993-94 season as the reigning champions of Europe. Yet they were not allowed to defend their coveted title. UEFA blocked their entry following a major match fixing scandal in the French domestic league. The club was stripped of domestic honors from that season. Milan took full advantage of the absence by claiming their fifth title with a dominant four goal win against Barcelona in the final. Could Marseille have retained the trophy if the scandal had never surfaced?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag",
+            "url": "https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League"
+          }
+        ],
+        "research_context": "ENTITY: 1993\u201394 UEFA Champions League\nSOURCE URL: https://en.wikipedia.org/wiki/1993%E2%80%9394_UEFA_Champions_League\nSUMMARY: The 1993\u201394 UEFA Champions League, originally known as the 1993\u201394 European Cup, was the 39th season of the UEFA Champions League, UEFA's premier club football tournament, and the second season with the UEFA Champions League logo (it was adopted in the group stage and semi-finals, the rest of the tournament continued to be called \"European Champion Clubs' Cup\" or \"European Cup\"). The competition was won by Italian club Milan, their fifth title, beating Spanish club Barcelona 4\u20130 in the final. Marseille were the defending champions, but were not allowed to enter the competition due their involvement in a match-fixing scandal in Division 1 the season prior. This saw them stripped of their leag"
+      },
+      "visual_type": "editorial",
+      "image_path": "footybitez/output/social_posts/post.jpg"
+    },
+    "facebook": {
+      "1098623579997373": "122123146970340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18130901195062407",
+    "instagram_id": "18120134846137252"
   }
 }
