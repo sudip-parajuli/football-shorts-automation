@@ -3707,5 +3707,116 @@
     "facebook_pending": {},
     "instagram_container_id": "18130901195062407",
     "instagram_id": "18120134846137252"
+  },
+  "2026-12-30": {
+    "plan": {
+      "slot": "2026-12-30",
+      "topic": "How a football player can become a free agent",
+      "category": "trophies",
+      "format": "text",
+      "title": "How a Footballer Turns Free After Contract Ends",
+      "caption": "What really happens when a player's contract finally expires?\n\nWhen the contract hits its last day, the club can simply let the player go, ending the legal tie.\n\nIf no fresh terms are agreed, the Bosman rule kicks in \u2013 the player becomes a free transfer, free to sign anywhere.\n\nThe player must check paperwork, training clauses and registration deadlines to avoid hidden snags.\n\nClubs often announce the release early, giving fans a heads\u2011up before the summer window opens.\n\nSpot the next free\u2011agent move on the transfer list?\n\nSources: https://en.wikipedia.org/wiki/Free_transfer_(association_football) https://www.goal.com/en/news/free-transfer-football-bosman-ruling-explained/blt911adb4c29331153\n\n#football #footballhistory #FootyBitez",
+      "entities": [
+        "football player"
+      ],
+      "evidence": {
+        "title": "How a Footballer Turns Free After Contract Ends",
+        "hook": "What really happens when a player's contract finally expires?",
+        "primary_entity": "football player",
+        "music_mood": "neutral",
+        "segments": [
+          {
+            "text": "When the contract hits its last day, the club can simply let the player go, ending the legal tie.",
+            "visual_keyword": "when contract hits last day club simply let player go football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract."
+            ],
+            "source_quote": "SNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract.",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Free_transfer_(association_football)"
+            ]
+          },
+          {
+            "text": "If no fresh terms are agreed, the Bosman rule kicks in \u2013 the player becomes a free transfer, free to sign anywhere.",
+            "visual_keyword": "Bosman free transfer mechanism explained",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S4"
+            ],
+            "source_quotes": [
+              "SNIPPET: Jul 1, 2022 \u00b7 A free transfer occurs when any given player reaches the end of their contract and no fresh terms are agreed. At that stage, with no legal bond between two parties, decisions can be made to..."
+            ],
+            "source_quote": "SNIPPET: Jul 1, 2022 \u00b7 A free transfer occurs when any given player reaches the end of their contract and no fresh terms are agreed. At that stage, with no legal bond between two parties, decisions can be made to...",
+            "source_urls": [
+              "https://www.goal.com/en/news/free-transfer-football-bosman-ruling-explained/blt911adb4c29331153"
+            ]
+          },
+          {
+            "text": "The player must check paperwork, training clauses and registration deadlines to avoid hidden snags.",
+            "visual_keyword": "player must check paperwork training clauses registration deadlines avoid hidden football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S2"
+            ],
+            "source_quotes": [
+              "SNIPPET: Mar 26, 2026 \u00b7 Find out what it means to be a free player in football, when you can sign out of the market and what to review about contract, training and documentation."
+            ],
+            "source_quote": "SNIPPET: Mar 26, 2026 \u00b7 Find out what it means to be a free player in football, when you can sign out of the market and what to review about contract, training and documentation.",
+            "source_urls": [
+              "https://futbolcv.com/en/blog/free-agent-in-football-rights-signing-and-contract"
+            ]
+          },
+          {
+            "text": "Clubs often announce the release early, giving fans a heads\u2011up before the summer window opens.",
+            "visual_keyword": "clubs often announce release early giving fans heads up before football illustration",
+            "visual_entities": [],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract."
+            ],
+            "source_quote": "SNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract.",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Free_transfer_(association_football)"
+            ]
+          }
+        ],
+        "outro": "Spot the next free\u2011agent move on the transfer list?",
+        "full_text": "What really happens when a player's contract finally expires? When the contract hits its last day, the club can simply let the player go, ending the legal tie. If no fresh terms are agreed, the Bosman rule kicks in \u2013 the player becomes a free transfer, free to sign anywhere. The player must check paperwork, training clauses and registration deadlines to avoid hidden snags. Clubs often announce the release early, giving fans a heads\u2011up before the summer window opens. Spot the next free\u2011agent move on the transfer list?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract.",
+            "url": "https://en.wikipedia.org/wiki/Free_transfer_(association_football)"
+          },
+          {
+            "id": "S2",
+            "text": "SNIPPET: Mar 26, 2026 \u00b7 Find out what it means to be a free player in football, when you can sign out of the market and what to review about contract, training and documentation.",
+            "url": "https://futbolcv.com/en/blog/free-agent-in-football-rights-signing-and-contract"
+          },
+          {
+            "id": "S3",
+            "text": "SNIPPET: Sep 11, 2026 \u00b7 The MLS Explained series breaks down the rules, mechanisms and structures behind Major League Soccer for anyone who wants to understand how the league actually works.",
+            "url": "https://thefootballweek.com/2026/09/11/mls-free-agency/"
+          },
+          {
+            "id": "S4",
+            "text": "SNIPPET: Jul 1, 2022 \u00b7 A free transfer occurs when any given player reaches the end of their contract and no fresh terms are agreed. At that stage, with no legal bond between two parties, decisions can be made to...",
+            "url": "https://www.goal.com/en/news/free-transfer-football-bosman-ruling-explained/blt911adb4c29331153"
+          }
+        ],
+        "research_context": "WEB SOURCE: Free transfer (association football) - Wikipedia\nSOURCE URL: https://en.wikipedia.org/wiki/Free_transfer_(association_football)\nSNIPPET: In professional association football, a free transfer, also known as a Bosman transfer, involves a professional association football club releasing a player when the player's contract has expired or made available just before the end of the contract.\n\n=====\n\nWEB SOURCE: Free agent in football: rights, signing and contract | Futbol CV\nSOURCE URL: https://futbolcv.com/en/blog/free-agent-in-football-rights-signing-and-contract\nSNIPPET: Mar 26, 2026 \u00b7 Find out what it means to be a free player in football, when you can sign out of the market and what to review about contract, training and documentation.\n\n=====\n\nWEB SOURCE: MLS Free Agency vs. the Bosman Rule Explained - The Football Week\nSOURCE URL: https://thefootballweek.com/2026/09/11/mls-free-agency/\nSNIPPET: Sep 11, 2026 \u00b7 The MLS Explained series breaks down the rules, mechanisms and structures behind Major League Soccer for anyone who wants to understand how the league actually works.\n\n=====\n\nWEB SOURCE: What is a free transfer in football? Bosman ruling explained\nSOURCE URL: https://www.goal.com/en/news/free-transfer-football-bosman-ruling-explained/blt911adb4c29331153\nSNIPPET: Jul 1, 2022 \u00b7 A free transfer occurs when any given player reaches the end of their contract and no fresh terms are agreed. At that stage, with no legal bond between two parties, decisions can be made to..."
+      }
+    },
+    "facebook": {
+      "1098623579997373": "1098623579997373_122123214710340601"
+    },
+    "facebook_pending": {},
+    "instagram_skipped": "Facebook text-only post; Instagram requires an image"
   }
 }
