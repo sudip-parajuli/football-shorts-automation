@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const conceptMotifs=['playoff-path','playoff-seeded','playoff-selection','playoff-final','academy-path','academy-staff','academy-value'];
+export const conceptMotifs=['playoff-path','playoff-seeded','playoff-selection','playoff-final','academy-path','academy-staff','academy-value','eligibility-two-paths'];
 const ink='#17343d', green='#216356', cream='#fff9e9', paper='#e1ebe2', gold='#e5ad5b';
 const Box:React.FC<{x:number;y:number;w:number;h:number;label:string;sub?:string;active?:boolean}>=({x,y,w,h,label,sub,active})=><g>
   <rect x={x} y={y} width={w} height={h} rx={9} fill={active?green:cream} stroke={green} strokeWidth={1.5}/>
@@ -18,7 +18,14 @@ export const ConceptDiagram:React.FC<{motif:string;frame:number}>=({motif,frame}
   const isPlayoff=motif.startsWith('playoff');
   return <svg viewBox="0 0 400 360" style={{width:'100%',height:'100%'}} role="img" aria-label={motif.replaceAll('-',' ')} fontFamily="Arial, sans-serif">
     <rect x={6} y={6} width={388} height={348} rx={18} fill={paper}/>
-    {motif==='playoff-selection'?<>
+    {motif==='eligibility-two-paths'?<>
+      <Caption x={200} y={32}>ATHLETIC CLUB ELIGIBILITY</Caption>
+      <Box x={18} y={68} w={173} h={80} label="Birth" sub="Designated Basque territories" active={!selected}/>
+      <Box x={209} y={68} w={173} h={80} label="Training" sub="Basque club academy" active={selected}/>
+      <Line d="M104 148 V195 H200 M296 148 V195 H200 V230"/><Arrow x={200} y={230}/>
+      <rect x={178} y={179} width={44} height={30} rx={15} fill={gold}/><text x={200} y={199} textAnchor="middle" fontSize={13} fontWeight={800} fill={ink}>OR</text>
+      <Box x={40} y={246} w={320} h={72} label="Eligible to play" sub="Either pathway can qualify" active/>
+    </>:motif==='playoff-selection'?<>
       <Caption x={200} y={32}>NATIONS LEAGUE PERFORMANCE</Caption>
       <rect x={22} y={51} width={356} height={88} rx={12} fill={cream} stroke={green} strokeWidth={1.5}/>
       <text x={200} y={103} textAnchor="middle" fontSize={40} fontWeight={800} fill={green}>12</text><text x={200} y={123} textAnchor="middle" fontSize={13} fill={ink}>TEAMS EARN PLAY-OFF SLOTS</text>

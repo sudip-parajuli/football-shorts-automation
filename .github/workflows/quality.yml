@@ -15,7 +15,7 @@ jobs:
           python-version: '3.12'
       - uses: ./.github/actions/setup-media
       - run: pip install python-dotenv pillow requests google-genai
-      - run: python -m unittest test_content_quality test_media_recovery test_video_preflight_integration test_reliable_writer test_spoken_visuals test_social_posts test_workflow_recovery test_editorial_editing test_content_history test_large_video_publishing test_fb_page_routing test_svg_director test_editing_tools test_requested_shorts test_publishing_state test_concept_visuals -v
+      - run: python -m unittest test_content_quality test_media_recovery test_video_preflight_integration test_reliable_writer test_spoken_visuals test_social_posts test_workflow_recovery test_editorial_editing test_content_history test_large_video_publishing test_fb_page_routing test_svg_director test_editing_tools test_requested_shorts test_publishing_state test_concept_visuals test_reviewed_sources -v
       - run: python -m compileall -q footybitez
   remotion:
     runs-on: ubuntu-latest
@@ -44,7 +44,8 @@ jobs:
           npx remotion still src/index.ts Main out/visual-photo.png --props=scripts/fixtures/visualPreview.json --frame=12 --log=error
           npx remotion still src/index.ts Main out/visual-diagram.png --props=scripts/fixtures/visualPreview.json --frame=36 --log=error
           cp scripts/fixtures/academy-training-*.jpg public/assets/
-          for fixture in 794 795; do
+          cp ../footybitez/data/reviewed_sources/athletic-*.jpg public/assets/
+          for fixture in 794 795 798; do
             npx remotion render src/index.ts Main out/review-$fixture.mp4 --props=scripts/fixtures/review-$fixture.json --concurrency=2 --log=error
           done
         working-directory: remotion-video
@@ -59,6 +60,8 @@ jobs:
             remotion-video/out/visual-diagram.png
             remotion-video/out/review-794.mp4
             remotion-video/out/review-795.mp4
+            remotion-video/out/review-798.mp4
+            footybitez/data/reviewed_sources/athletic-policy.json
             remotion-video/out/SafeLeaderboard.png
             remotion-video/scripts/fixtures/preview-context-credit.txt
             remotion-video/scripts/fixtures/academy-training-credit.txt

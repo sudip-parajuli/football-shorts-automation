@@ -60,15 +60,18 @@ def graphic_brief(text):
 # Curated explanatory compositions, not arbitrary generic icons. The content
 # predicates require the underlying concepts in the actual story, not just a
 # coincidentally similar keyword or visual prompt.
-SUBSTANTIVE_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value',
+SUBSTANTIVE_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value', 'eligibility-two-paths',
                        'tournament', 'calendar', 'passing', 'tactics', 'contract'}
-STORY_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value'}
+STORY_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value', 'eligibility-two-paths'}
 
 def topic_text(value):
     return re.sub(r'[^a-z0-9]+', ' ', str(value).lower()).strip()
 
 def concept_motif(text, story_context=''):
     local, story = topic_text(text), topic_text(story_context or text)
+    # Require both factual branches in the same narrated clause, not simply the club name.
+    if ('athletic' in story and 'basque' in story and 'birth' in local and 'territor' in local and 'or training' in local and 'academy' in local):
+        return 'eligibility-two-paths'
     if re.search(r'\bplay offs?\b|\bplayoffs?\b', story) and 'semi final' in story and 'final' in story and any(term in story for term in ('qualif', 'berth')):
         if 'twelve teams' in local and 'nations league' in local:
             return 'playoff-selection'
@@ -89,4 +92,5 @@ CONCEPT_HEADLINES = {
     'playoff-path':'The route to qualification', 'playoff-selection':'Who earns a play-off place?', 'playoff-final':'Win the final, qualify', 'playoff-seeded':'How a play-off path works',
     'academy-path':'From academy to first team', 'academy-staff':'The development team',
     'academy-value':'Why clubs invest in academies',
+    'eligibility-two-paths':'Two routes to eligibility',
 }

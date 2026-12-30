@@ -1,0 +1,87 @@
+{
+  "topic": "Why Athletic Bilbao recruits players from the Basque region",
+  "sources": [
+    {
+      "entity": "Athletic Club",
+      "url": "https://www.athletic-club.eus/en/philosophy/what-is-it/",
+      "summary": "Athletic Club is based in Bilbao, Biscay. Its player eligibility policy covers those born in Biscay, Gipuzkoa, Alava, Navarre, Labourd, Soule or Lower Navarre, or developed in Athletic's academy or another Basque Country club academy."
+    },
+    {
+      "entity": "Aymeric Laporte",
+      "url": "https://www.athletic-club.eus/en/players/aymeric-laporte/",
+      "summary": "Athletic Club lists Aymeric Laporte's birthplace as Agen, France. He made his first-team debut in November 2012 at age 18."
+    },
+    {
+      "entity": "Lezama",
+      "url": "https://www.athletic-club.eus/en/news/2025/09/11/aymeric-laporte-rejoins-athletic-club/",
+      "summary": "Aymeric Laporte joined the Lezama youth academy when he was 15 years old and progressed to Athletic's first team."
+    }
+  ],
+  "script": {
+    "title": "How can a France-born player play for Athletic Club?",
+    "hook": "Aymeric Laporte was born in Agen, France. Why is he eligible for Athletic?",
+    "primary_entity": "Athletic Club",
+    "music_mood": "neutral",
+    "segments": [
+      {
+        "text": "Laporte joined Athletic's Lezama academy at age 15 and went on to the first team.",
+        "visual_keyword": "Aymeric Laporte Athletic",
+        "visual_entities": [
+          "Aymeric Laporte"
+        ],
+        "evidence_ids": [
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "text": "There are two routes: birth in the designated Basque territories, or training at a Basque club academy.",
+        "visual_keyword": "Basque club academy diagram",
+        "visual_entities": [],
+        "evidence_ids": [
+          "S1"
+        ]
+      },
+      {
+        "text": "Athletic Club is based in Bilbao, in Biscay, one of its designated Basque territories.",
+        "visual_keyword": "Athletic Club Bilbao",
+        "visual_entities": [
+          "Athletic Club"
+        ],
+        "evidence_ids": [
+          "S1"
+        ]
+      }
+    ],
+    "outro": "The academy pathway, not his birthplace, makes Laporte eligible."
+  },
+  "media": [
+    {
+      "file": "athletic-laporte.jpg",
+      "sha1": "1f7b3df9d7beb841ffec3ffda3c86d1e0fdd4e2f",
+      "subject": "Aymeric Laporte",
+      "segment_terms": [
+        "laporte"
+      ],
+      "creator": "Lluis Fernandez Salas",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Aymeric_Laporte_and_Leo_Messi.jpg",
+      "description": "Laporte with Messi, Barcelona versus Athletic, 2014; JPEG recompressed"
+    },
+    {
+      "file": "athletic-san-mames.jpg",
+      "sha1": "d4cf855f0dc987935d4f58b945748ec75b60c83a",
+      "subject": "Athletic Club Bilbao",
+      "segment_terms": [
+        "athletic club",
+        "bilbao"
+      ],
+      "creator": "Валерий Дед",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bilbao_San_Mam%C3%A9s_Stadium_1.jpg",
+      "description": "San Mamés stadium, 2014; setting only; JPEG recompressed"
+    }
+  ]
+}
