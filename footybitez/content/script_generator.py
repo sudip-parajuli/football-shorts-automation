@@ -194,6 +194,16 @@ class ScriptGenerator:
         """
         Generates a researched short via configured providers; skips on failure.
         """
+        # Exact-topic, reviewed evergreen packs avoid weak generic searches.
+        # Custom supplied research remains authoritative for explicitly requested work.
+        if context is None:
+            from footybitez.content.reviewed_sources import reviewed_script, pack_for_topic
+            if pack_for_topic(topic):
+                data = reviewed_script(topic, self._validate_script_data)
+                if data:
+                    return self._sanitize_visual_keywords(data)
+                logger.warning("Reviewed source package failed validation; holding topic.")
+                return None
         # Counterfactual stories still need a researched historical baseline.
         if context is None:
             context = ""

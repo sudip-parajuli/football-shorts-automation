@@ -1,0 +1,613 @@
+{
+  "title_card": "",
+  "profile_image": "",
+  "background_music": "",
+  "club_logos": [],
+  "segments": [
+    {
+      "type": "hook",
+      "text": "Aymeric Laporte was born in Agen, France. Why is he eligible for Athletic?",
+      "start": 0,
+      "duration": 5.708333333333333,
+      "media": [
+        "assets/athletic-laporte.jpg"
+      ],
+      "timing": [
+        {
+          "word": "Aymeric",
+          "start": 0.0,
+          "duration": 0.6772598870056497
+        },
+        {
+          "word": "Laporte",
+          "start": 0.6772598870056497,
+          "duration": 0.6772598870056497
+        },
+        {
+          "word": "was",
+          "start": 1.3545197740112993,
+          "duration": 0.2902542372881356
+        },
+        {
+          "word": "born",
+          "start": 1.644774011299435,
+          "duration": 0.38700564971751406
+        },
+        {
+          "word": "in",
+          "start": 2.031779661016949,
+          "duration": 0.19350282485875692
+        },
+        {
+          "word": "Agen,",
+          "start": 2.225282485875706,
+          "duration": 0.3870056497175143
+        },
+        {
+          "word": "France.",
+          "start": 2.61228813559322,
+          "duration": 0.5805084745762712
+        },
+        {
+          "word": "Why",
+          "start": 3.1927966101694913,
+          "duration": 0.2902542372881358
+        },
+        {
+          "word": "is",
+          "start": 3.483050847457627,
+          "duration": 0.19350282485875692
+        },
+        {
+          "word": "he",
+          "start": 3.676553672316384,
+          "duration": 0.19350282485875692
+        },
+        {
+          "word": "eligible",
+          "start": 3.870056497175141,
+          "duration": 0.7740112994350286
+        },
+        {
+          "word": "for",
+          "start": 4.6440677966101696,
+          "duration": 0.2902542372881358
+        },
+        {
+          "word": "Athletic?",
+          "start": 4.934322033898305,
+          "duration": 0.7740112994350277
+        }
+      ],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 77,
+          "headline": "Aymeric Laporte was born in",
+          "narration_snippet": "Aymeric Laporte was born in Agen, France.",
+          "theme": "",
+          "src": "assets/athletic-laporte.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Lluis Fernandez Salas · CC BY 2.0",
+            "commons.wikimedia.org: Aymeric Laporte and Leo Messi.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 0,
+          "word_end": 7,
+          "graphic": null
+        },
+        {
+          "from_frame": 77,
+          "duration_frames": 60,
+          "headline": "Why is he eligible for",
+          "narration_snippet": "Why is he eligible for Athletic?",
+          "theme": "",
+          "src": "assets/athletic-laporte.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Lluis Fernandez Salas · CC BY 2.0",
+            "commons.wikimedia.org: Aymeric Laporte and Leo Messi.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 7,
+          "word_end": 13,
+          "graphic": null
+        }
+      ]
+    },
+    {
+      "type": "segment_0",
+      "text": "Laporte joined Athletic's Lezama academy at age 15 and went on to the first team.",
+      "start": 5.708333333333333,
+      "duration": 6.583333333333333,
+      "media": [
+        "assets/athletic-laporte.jpg"
+      ],
+      "timing": [
+        {
+          "word": "Laporte",
+          "start": 0.0,
+          "duration": 0.6982323232323232
+        },
+        {
+          "word": "joined",
+          "start": 0.6982323232323232,
+          "duration": 0.5984848484848485
+        },
+        {
+          "word": "Athletic's",
+          "start": 1.2967171717171717,
+          "duration": 0.9974747474747474
+        },
+        {
+          "word": "Lezama",
+          "start": 2.294191919191919,
+          "duration": 0.5984848484848486
+        },
+        {
+          "word": "academy",
+          "start": 2.8926767676767677,
+          "duration": 0.6982323232323231
+        },
+        {
+          "word": "at",
+          "start": 3.590909090909091,
+          "duration": 0.1994949494949494
+        },
+        {
+          "word": "age",
+          "start": 3.79040404040404,
+          "duration": 0.2992424242424234
+        },
+        {
+          "word": "15",
+          "start": 4.089646464646464,
+          "duration": 0.19949494949494984
+        },
+        {
+          "word": "and",
+          "start": 4.2891414141414135,
+          "duration": 0.29924242424242475
+        },
+        {
+          "word": "went",
+          "start": 4.588383838383838,
+          "duration": 0.3989898989898988
+        },
+        {
+          "word": "on",
+          "start": 4.987373737373737,
+          "duration": 0.19949494949494984
+        },
+        {
+          "word": "to",
+          "start": 5.186868686868687,
+          "duration": 0.19949494949494984
+        },
+        {
+          "word": "the",
+          "start": 5.386363636363637,
+          "duration": 0.29924242424242387
+        },
+        {
+          "word": "first",
+          "start": 5.6856060606060606,
+          "duration": 0.4987373737373728
+        },
+        {
+          "word": "team.",
+          "start": 6.184343434343433,
+          "duration": 0.39898989898989967
+        }
+      ],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 86,
+          "headline": "Laporte joined Athletic's Lezama academy",
+          "narration_snippet": "Laporte joined Athletic's Lezama academy",
+          "theme": "",
+          "src": "assets/athletic-laporte.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Lluis Fernandez Salas · CC BY 2.0",
+            "commons.wikimedia.org: Aymeric Laporte and Leo Messi.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 0,
+          "word_end": 5,
+          "graphic": null
+        },
+        {
+          "from_frame": 86,
+          "duration_frames": 72,
+          "headline": "at age 15 and went",
+          "narration_snippet": "at age 15 and went on to the first team.",
+          "theme": "",
+          "src": "assets/athletic-laporte.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Lluis Fernandez Salas · CC BY 2.0",
+            "commons.wikimedia.org: Aymeric Laporte and Leo Messi.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 5,
+          "word_end": 15,
+          "graphic": null
+        }
+      ]
+    },
+    {
+      "type": "segment_1",
+      "text": "There are two routes: birth in the designated Basque territories, or training at a Basque club academy.",
+      "start": 12.291666666666666,
+      "duration": 7.5,
+      "media": [],
+      "timing": [
+        {
+          "word": "There",
+          "start": 0.0,
+          "duration": 0.4411764705882353
+        },
+        {
+          "word": "are",
+          "start": 0.4411764705882353,
+          "duration": 0.26470588235294124
+        },
+        {
+          "word": "two",
+          "start": 0.7058823529411765,
+          "duration": 0.2647058823529411
+        },
+        {
+          "word": "routes:",
+          "start": 0.9705882352941176,
+          "duration": 0.6176470588235293
+        },
+        {
+          "word": "birth",
+          "start": 1.588235294117647,
+          "duration": 0.4411764705882353
+        },
+        {
+          "word": "in",
+          "start": 2.0294117647058822,
+          "duration": 0.17647058823529438
+        },
+        {
+          "word": "the",
+          "start": 2.2058823529411766,
+          "duration": 0.2647058823529411
+        },
+        {
+          "word": "designated",
+          "start": 2.4705882352941178,
+          "duration": 0.8823529411764706
+        },
+        {
+          "word": "Basque",
+          "start": 3.3529411764705883,
+          "duration": 0.5294117647058822
+        },
+        {
+          "word": "territories,",
+          "start": 3.8823529411764706,
+          "duration": 0.9705882352941173
+        },
+        {
+          "word": "or",
+          "start": 4.852941176470588,
+          "duration": 0.17647058823529438
+        },
+        {
+          "word": "training",
+          "start": 5.029411764705882,
+          "duration": 0.7058823529411766
+        },
+        {
+          "word": "at",
+          "start": 5.735294117647059,
+          "duration": 0.17647058823529438
+        },
+        {
+          "word": "a",
+          "start": 5.911764705882353,
+          "duration": 0.08823529411764675
+        },
+        {
+          "word": "Basque",
+          "start": 6.0,
+          "duration": 0.5294117647058822
+        },
+        {
+          "word": "club",
+          "start": 6.529411764705882,
+          "duration": 0.35294117647058876
+        },
+        {
+          "word": "academy.",
+          "start": 6.882352941176471,
+          "duration": 0.617647058823529
+        }
+      ],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 38,
+          "headline": "There are two routes:",
+          "narration_snippet": "There are two routes:",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 4,
+          "graphic": {
+            "motif": "eligibility-two-paths",
+            "layout": "statement",
+            "label": "THE EXPLAINER",
+            "headline": "Two routes to eligibility",
+            "detail": "There are two routes:",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 38,
+          "duration_frames": 78,
+          "headline": "birth in the designated Basque",
+          "narration_snippet": "birth in the designated Basque territories,",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 4,
+          "word_end": 10,
+          "graphic": {
+            "motif": "eligibility-two-paths",
+            "layout": "statement",
+            "label": "THE EXPLAINER",
+            "headline": "Two routes to eligibility",
+            "detail": "birth in the designated Basque territories,",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 116,
+          "duration_frames": 64,
+          "headline": "or training at a Basque",
+          "narration_snippet": "or training at a Basque club academy.",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 10,
+          "word_end": 17,
+          "graphic": {
+            "motif": "eligibility-two-paths",
+            "layout": "statement",
+            "label": "THE EXPLAINER",
+            "headline": "Two routes to eligibility",
+            "detail": "or training at a Basque club academy.",
+            "focus": "",
+            "actors": [
+              "club"
+            ],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "segment_2",
+      "text": "Athletic Club is based in Bilbao, in Biscay, one of its designated Basque territories.",
+      "start": 19.791666666666664,
+      "duration": 6.166666666666667,
+      "media": [
+        "assets/athletic-san-mames.jpg"
+      ],
+      "timing": [
+        {
+          "word": "Athletic",
+          "start": 0.0,
+          "duration": 0.7047619047619048
+        },
+        {
+          "word": "Club",
+          "start": 0.7047619047619048,
+          "duration": 0.35238095238095235
+        },
+        {
+          "word": "is",
+          "start": 1.0571428571428572,
+          "duration": 0.17619047619047623
+        },
+        {
+          "word": "based",
+          "start": 1.2333333333333334,
+          "duration": 0.44047619047619047
+        },
+        {
+          "word": "in",
+          "start": 1.6738095238095239,
+          "duration": 0.17619047619047623
+        },
+        {
+          "word": "Bilbao,",
+          "start": 1.85,
+          "duration": 0.5285714285714285
+        },
+        {
+          "word": "in",
+          "start": 2.3785714285714286,
+          "duration": 0.17619047619047645
+        },
+        {
+          "word": "Biscay,",
+          "start": 2.554761904761905,
+          "duration": 0.5285714285714285
+        },
+        {
+          "word": "one",
+          "start": 3.0833333333333335,
+          "duration": 0.26428571428571423
+        },
+        {
+          "word": "of",
+          "start": 3.3476190476190477,
+          "duration": 0.17619047619047645
+        },
+        {
+          "word": "its",
+          "start": 3.523809523809524,
+          "duration": 0.26428571428571423
+        },
+        {
+          "word": "designated",
+          "start": 3.7880952380952384,
+          "duration": 0.8809523809523809
+        },
+        {
+          "word": "Basque",
+          "start": 4.669047619047619,
+          "duration": 0.5285714285714285
+        },
+        {
+          "word": "territories.",
+          "start": 5.197619047619048,
+          "duration": 0.9690476190476192
+        }
+      ],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 80,
+          "headline": "Athletic Club is based in",
+          "narration_snippet": "Athletic Club is based in Bilbao, in Biscay, one",
+          "theme": "",
+          "src": "assets/athletic-san-mames.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Валерий Дед · CC BY 3.0",
+            "commons.wikimedia.org: Bilbao San Mamés Stadium 1.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 0,
+          "word_end": 9,
+          "graphic": null
+        },
+        {
+          "from_frame": 80,
+          "duration_frames": 68,
+          "headline": "of its designated Basque territories.",
+          "narration_snippet": "of its designated Basque territories.",
+          "theme": "",
+          "src": "assets/athletic-san-mames.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Валерий Дед · CC BY 3.0",
+            "commons.wikimedia.org: Bilbao San Mamés Stadium 1.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 9,
+          "word_end": 14,
+          "graphic": null
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "text": "The academy pathway, not his birthplace, makes Laporte eligible.",
+      "start": 25.958333333333332,
+      "duration": 3.9583333333333335,
+      "media": [
+        "assets/athletic-laporte.jpg"
+      ],
+      "timing": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "duration": 0.2240566037735849
+        },
+        {
+          "word": "academy",
+          "start": 0.2240566037735849,
+          "duration": 0.5227987421383647
+        },
+        {
+          "word": "pathway,",
+          "start": 0.7468553459119497,
+          "duration": 0.522798742138365
+        },
+        {
+          "word": "not",
+          "start": 1.2696540880503147,
+          "duration": 0.22405660377358472
+        },
+        {
+          "word": "his",
+          "start": 1.4937106918238994,
+          "duration": 0.22405660377358494
+        },
+        {
+          "word": "birthplace,",
+          "start": 1.7177672955974843,
+          "duration": 0.7468553459119496
+        },
+        {
+          "word": "makes",
+          "start": 2.464622641509434,
+          "duration": 0.37342767295597534
+        },
+        {
+          "word": "Laporte",
+          "start": 2.8380503144654092,
+          "duration": 0.5227987421383644
+        },
+        {
+          "word": "eligible.",
+          "start": 3.3608490566037736,
+          "duration": 0.5974842767295598
+        }
+      ],
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 95,
+          "headline": "The academy pathway, not his",
+          "narration_snippet": "The academy pathway, not his birthplace, makes Laporte eligible.",
+          "theme": "",
+          "src": "assets/athletic-laporte.jpg",
+          "kind": "media",
+          "photo_treatment": "photo",
+          "photo_credits": [
+            "Lluis Fernandez Salas · CC BY 2.0",
+            "commons.wikimedia.org: Aymeric Laporte and Leo Messi.jpg"
+          ],
+          "visual_reason": "Relevant supplied photo/clip",
+          "word_start": 0,
+          "word_end": 9,
+          "graphic": null
+        }
+      ]
+    }
+  ],
+  "edit_sounds": {},
+  "sound_cues": []
+}

@@ -272,6 +272,11 @@ def segment_real_media(sourcer, segment, script, index):
     sourcer._scene_scope = scope
     try:
         if scope == 'standard':
+            from footybitez.content.reviewed_sources import reviewed_media
+            if script.get('reviewed_source_topic'):
+                # No unrelated fallback for a reviewed pack: supplied scene media
+                # or an explanatory diagram is the intended visual.
+                return reviewed_media(sourcer, segment, script)
             paths = vetted_academy_photos(sourcer, segment, script)
             if paths:
                 return paths
