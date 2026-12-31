@@ -3818,5 +3818,126 @@
     },
     "facebook_pending": {},
     "instagram_skipped": "Facebook text-only post; Instagram requires an image"
+  },
+  "2026-12-31": {
+    "plan": {
+      "slot": "2026-12-31",
+      "topic": "The origins of the Celtic Park stadium",
+      "category": "stats",
+      "format": "photo",
+      "title": "From Brickyard to Scotland's Biggest: Celtic Park's Birth",
+      "caption": "Why did Celtic abandon their first ground for a brickyard?\n\nIn 1892 the club fled rising rents, swapping their original field for a former brickyard nearby.\n\nThe new ground opened on 20 August 1892 and today holds 60,411 fans \u2013 Scotland\u2019s biggest stadium.\n\nIts size also makes it the eighth\u2011largest venue across the whole United Kingdom.\n\nSo next time you hear the roar, remember it started on a former brickyard\u2014does that change how you see the Park?\n\nSources: https://www.scotsman.com/sport/football/in-pictures-the-evolution-of-celtic-park-through-the-years-1431537 https://en.wikipedia.org/wiki/History_of_Celtic_F.C._(1887\u20131994)\n\n#football #footballstats #FootyBitez\n\nPhoto: Vincenzo.togni / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg / https://creativecommons.org/licenses/by-sa/4.0. Cropped with text overlay; entity photograph.",
+      "entities": [
+        "Celtic Park"
+      ],
+      "evidence": {
+        "title": "From Brickyard to Scotland's Biggest: Celtic Park's Birth",
+        "hook": "Why did Celtic abandon their first ground for a brickyard?",
+        "primary_entity": "Celtic Park",
+        "music_mood": "reflective",
+        "segments": [
+          {
+            "text": "In 1892 the club fled rising rents, swapping their original field for a former brickyard nearby.",
+            "visual_keyword": "1892 club fled rising rents swapping original field former brickyard football illustration",
+            "visual_entities": [
+              "Celtic Park"
+            ],
+            "evidence_ids": [
+              "S3",
+              "S2"
+            ],
+            "source_quotes": [
+              "SNIPPET: Feb 19, 2018 \u00b7 1892 - After persistent rent increases the club decide to move away from their original stadium to a new site close by, Celtic Park is born on the grounds of a former brickyard.",
+              "SNIPPET: History of Celtic F.C. (1887\u20131994) Commemorative sculpture of Brother Walfrid, founder of Celtic Football Club Celtic Football Club was constituted in 1888 with the purpose of creating a club for Irish Immigrants. Celtic play home games at Celtic Park, having moved there from their original ground in 1892."
+            ],
+            "source_quote": "SNIPPET: Feb 19, 2018 \u00b7 1892 - After persistent rent increases the club decide to move away from their original stadium to a new site close by, Celtic Park is born on the grounds of a former brickyard.",
+            "source_urls": [
+              "https://www.scotsman.com/sport/football/in-pictures-the-evolution-of-celtic-park-through-the-years-1431537",
+              "https://en.wikipedia.org/wiki/History_of_Celtic_F.C._(1887\u20131994)"
+            ]
+          },
+          {
+            "text": "The new ground opened on 20\u202fAugust\u202f1892 and today holds 60,411 fans \u2013 Scotland\u2019s biggest stadium.",
+            "visual_keyword": "Celtic Park capacity 60,411",
+            "visual_entities": [
+              "Celtic Park"
+            ],
+            "evidence_ids": [
+              "S4",
+              "S1"
+            ],
+            "source_quotes": [
+              "SNIPPET: Celtic Park is a football stadium situated in the Parkhead area of Glasgow's East End, Scotland, serving as the home ground for Celtic Football Club since its opening on 20 August 1892. With a capacit",
+              "SNIPPET: Celtic Park is a football stadium and the home of Scottish Premiership team Celtic, in the Parkhead area of Glasgow, Scotland. With a capacity of 60,411, it is the largest football stadium in Scotland, and the eighth-largest football stadium in the United Kingdom."
+            ],
+            "source_quote": "SNIPPET: Celtic Park is a football stadium situated in the Parkhead area of Glasgow's East End, Scotland, serving as the home ground for Celtic Football Club since its opening on 20 August 1892. With a capacit",
+            "source_urls": [
+              "https://grokipedia.com/page/Celtic_Park",
+              "https://en.wikipedia.org/wiki/Celtic_Park"
+            ]
+          },
+          {
+            "text": "Its size also makes it the eighth\u2011largest venue across the whole United Kingdom.",
+            "visual_keyword": "size also makes eighth largest venue across whole united kingdom football illustration",
+            "visual_entities": [
+              "Celtic Park"
+            ],
+            "evidence_ids": [
+              "S1"
+            ],
+            "source_quotes": [
+              "SNIPPET: Celtic Park is a football stadium and the home of Scottish Premiership team Celtic, in the Parkhead area of Glasgow, Scotland. With a capacity of 60,411, it is the largest football stadium in Scotland, and the eighth-largest football stadium in the United Kingdom."
+            ],
+            "source_quote": "SNIPPET: Celtic Park is a football stadium and the home of Scottish Premiership team Celtic, in the Parkhead area of Glasgow, Scotland. With a capacity of 60,411, it is the largest football stadium in Scotland, and the eighth-largest football stadium in the United Kingdom.",
+            "source_urls": [
+              "https://en.wikipedia.org/wiki/Celtic_Park"
+            ]
+          }
+        ],
+        "outro": "So next time you hear the roar, remember it started on a former brickyard\u2014does that change how you see the Park?",
+        "full_text": "Why did Celtic abandon their first ground for a brickyard? In 1892 the club fled rising rents, swapping their original field for a former brickyard nearby. The new ground opened on 20\u202fAugust\u202f1892 and today holds 60,411 fans \u2013 Scotland\u2019s biggest stadium. Its size also makes it the eighth\u2011largest venue across the whole United Kingdom. So next time you hear the roar, remember it started on a former brickyard\u2014does that change how you see the Park?",
+        "research_evidence": [
+          {
+            "id": "S1",
+            "text": "SNIPPET: Celtic Park is a football stadium and the home of Scottish Premiership team Celtic, in the Parkhead area of Glasgow, Scotland. With a capacity of 60,411, it is the largest football stadium in Scotland, and the eighth-largest football stadium in the United Kingdom.",
+            "url": "https://en.wikipedia.org/wiki/Celtic_Park"
+          },
+          {
+            "id": "S2",
+            "text": "SNIPPET: History of Celtic F.C. (1887\u20131994) Commemorative sculpture of Brother Walfrid, founder of Celtic Football Club Celtic Football Club was constituted in 1888 with the purpose of creating a club for Irish Immigrants. Celtic play home games at Celtic Park, having moved there from their original ground in 1892.",
+            "url": "https://en.wikipedia.org/wiki/History_of_Celtic_F.C._(1887\u20131994)"
+          },
+          {
+            "id": "S3",
+            "text": "SNIPPET: Feb 19, 2018 \u00b7 1892 - After persistent rent increases the club decide to move away from their original stadium to a new site close by, Celtic Park is born on the grounds of a former brickyard.",
+            "url": "https://www.scotsman.com/sport/football/in-pictures-the-evolution-of-celtic-park-through-the-years-1431537"
+          },
+          {
+            "id": "S4",
+            "text": "SNIPPET: Celtic Park is a football stadium situated in the Parkhead area of Glasgow's East End, Scotland, serving as the home ground for Celtic Football Club since its opening on 20 August 1892. With a capacit",
+            "url": "https://grokipedia.com/page/Celtic_Park"
+          }
+        ],
+        "research_context": "WEB SOURCE: Celtic Park - Wikipedia\nSOURCE URL: https://en.wikipedia.org/wiki/Celtic_Park\nSNIPPET: Celtic Park is a football stadium and the home of Scottish Premiership team Celtic, in the Parkhead area of Glasgow, Scotland. With a capacity of 60,411, it is the largest football stadium in Scotland, and the eighth-largest football stadium in the United Kingdom.\n\n=====\n\nWEB SOURCE: History of Celtic F.C. (1887\u20131994) - Wikipedia\nSOURCE URL: https://en.wikipedia.org/wiki/History_of_Celtic_F.C._(1887\u20131994)\nSNIPPET: History of Celtic F.C. (1887\u20131994) Commemorative sculpture of Brother Walfrid, founder of Celtic Football Club Celtic Football Club was constituted in 1888 with the purpose of creating a club for Irish Immigrants. Celtic play home games at Celtic Park, having moved there from their original ground in 1892.\n\n=====\n\nWEB SOURCE: In pictures: The evolution of Celtic Park through the years\nSOURCE URL: https://www.scotsman.com/sport/football/in-pictures-the-evolution-of-celtic-park-through-the-years-1431537\nSNIPPET: Feb 19, 2018 \u00b7 1892 - After persistent rent increases the club decide to move away from their original stadium to a new site close by, Celtic Park is born on the grounds of a former brickyard.\n\n=====\n\nWEB SOURCE: Celtic Park \u2014 Grokipedia\nSOURCE URL: https://grokipedia.com/page/Celtic_Park\nSNIPPET: Celtic Park is a football stadium situated in the Parkhead area of Glasgow's East End, Scotland, serving as the home ground for Celtic Football Club since its opening on 20 August 1892. With a capacit"
+      },
+      "image_path": "footybitez/output/social_posts/post.jpg",
+      "image_source": {
+        "source": "Wikipedia exact article photo",
+        "subject": "Celtic Park",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg/1280px-Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "creator": "Vincenzo.togni",
+        "verification": "exact article identity; context photo, not proof of a specific match",
+        "role": "football context photo"
+      }
+    },
+    "facebook": {
+      "1098623579997373": "122123285108340601"
+    },
+    "facebook_pending": {},
+    "instagram_container_id": "18131170871062407",
+    "instagram_id": "18117459233234463"
   }
 }
