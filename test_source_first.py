@@ -74,6 +74,10 @@ class SourceFirstTests(unittest.TestCase):
         self.assertFalse(exact_evidence('Barcelona Champions League final 2015',context))
         overview='ENTITY: UEFA Euro 1988\nSOURCE URL: https://en.wikipedia.org/wiki/UEFA_Euro_1988\nSUMMARY: Netherlands won the tournament against the Soviet Union in the final.'
         self.assertFalse(exact_evidence("The Netherlands' Euro 1988 final against the Soviet Union",overview))
+        old='ENTITY: Wembley Stadium (1923)\nSOURCE URL: https://en.wikipedia.org/wiki/Wembley_Stadium_(1923)\nSUMMARY: The old Wembley Stadium hosted football from 1923 to 2000. The new Wembley Stadium was built on this site.'
+        park='ENTITY: Wembley Park\nSOURCE URL: https://en.wikipedia.org/wiki/Wembley_Park\nSUMMARY: Wembley Park contains the new Wembley Stadium and its construction sites.'
+        self.assertFalse(exact_evidence('The construction of the new Wembley Stadium',old))
+        self.assertFalse(exact_evidence('The construction of the new Wembley Stadium',park))
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
             def photo(name,c,license='CC BY 4.0'):

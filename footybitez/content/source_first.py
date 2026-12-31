@@ -104,8 +104,15 @@ def exact_evidence(topic, context):
             continue
         if not metadata_matches(topic,title,block):
             continue
-        if not tokens(title).intersection(tokens(topic)):
+        anchors=tokens(topic)-{'history','construction','origin','new','old','became','work','change','first','story'}
+        if len(tokens(title)&anchors)<min(2,len(anchors)):
             continue
+        # A modern/rebuilt venue cannot inherit a historic venue's photos.
+        if re.search(r'\b(?:new|rebuilt|modern)\b',topic,re.I):
+            lead=re.search(r'^SUMMARY:\s*(.+)$',block,re.M)
+            first=lead.group(1).split('. ',1)[0] if lead else ''
+            if re.search(r'\((?:19|18)\d{2}\)',title) or re.search(r'\b(?:former|old|demolished)\b',first,re.I):
+                continue
         blocks.append((title,block))
     return blocks[:2]
 
