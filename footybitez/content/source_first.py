@@ -96,12 +96,47 @@ def exact_evidence(topic, context):
         title=entity.group(1)
         if not years.issubset(set(re.findall(r'\b(?:19|20)\d{2}\b',title))):
             continue
+        # A tournament overview is not an exact final or knockout match.
+        # Reject the specific failure observed in #799 before any writing.
+        clean=lambda value:re.sub(r'[^a-z0-9]','',value.casefold())
+        stage=re.search(r'\b(quarter[- ]?final|semi[- ]?final|final|round of 16|knockout)\b',topic,re.I)
+        if stage and clean(stage.group(1)) not in clean(title):
+            continue
         if not metadata_matches(topic,title,block):
             continue
         if not tokens(title).intersection(tokens(topic)):
             continue
         blocks.append((title,block))
     return blocks[:2]
+
+def exact_article_context(topic):
+    """Search multiple exact candidate pages, rather than trusting the top summary."""
+    headers={"User-Agent":"FootyBitez/2.0 (football editorial automation)"}
+    endpoint='https://en.wikipedia.org/w/api.php'
+    try:
+        # Trim the conversational prefix without adding speculative entities.
+        query=re.sub(r'^(?:how|why|the history of|the story of)\s+','',topic,flags=re.I)
+        search=requests.get(endpoint,params={'action':'query','format':'json','list':'search',
+                            'srsearch':query,'srlimit':5},headers=headers,timeout=10)
+        search.raise_for_status()
+        ids=[str(item['pageid']) for item in search.json().get('query',{}).get('search',[]) if item.get('pageid')]
+        if not ids:return ""
+        records=requests.get(endpoint,params={'action':'query','format':'json','pageids':'|'.join(ids),
+                            'prop':'extracts|info','inprop':'url','exintro':1,'explaintext':1,'exchars':2000},
+                            headers=headers,timeout=12)
+        records.raise_for_status()
+        pages=records.json().get('query',{}).get('pages',{})
+        blocks=[]
+        for identifier in ids:
+            page=pages.get(identifier,{})
+            title,extract,url=page.get('title',''),page.get('extract',''),page.get('fullurl','')
+            if not (title and extract and url):continue
+            if not re.search(r'\b(?:football|soccer|UEFA|FIFA)\b',extract,re.I):continue
+            block=f"ENTITY: {title}\nSOURCE URL: {url}\nSUMMARY: {extract}"
+            if exact_evidence(topic,block):blocks.append(block)
+        return '\n=====\n'.join(blocks[:2])
+    except (requests.RequestException,ValueError,TypeError,AttributeError):
+        return ""
 
 def linked_commons_category(entity):
     """Resolve only the category linked to the EXACT Wikipedia article via P373."""
@@ -188,7 +223,7 @@ def prepare(topic, script_generator, sourcer):
                 if Path(path).name==asset['file']:
                     add_asset(plan,path,terms=asset['segment_terms'])
         return plan
-    context=script_generator._fetch_context(topic)
+    context=exact_article_context(topic) or script_generator._fetch_context(topic)
     blocks=exact_evidence(topic,context)
     plan.context='\n=====\n'.join(block for _,block in blocks)
     for entity,_ in blocks:

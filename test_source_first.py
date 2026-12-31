@@ -72,6 +72,8 @@ class SourceFirstTests(unittest.TestCase):
         self.assertTrue(exact_evidence(topic,context))
         self.assertFalse(exact_evidence('Newcastle United stadium 2020',context))
         self.assertFalse(exact_evidence('Barcelona Champions League final 2015',context))
+        overview='ENTITY: UEFA Euro 1988\nSOURCE URL: https://en.wikipedia.org/wiki/UEFA_Euro_1988\nSUMMARY: Netherlands won the tournament against the Soviet Union in the final.'
+        self.assertFalse(exact_evidence("The Netherlands' Euro 1988 final against the Soviet Union",overview))
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
             def photo(name,c,license='CC BY 4.0'):
@@ -85,6 +87,7 @@ class SourceFirstTests(unittest.TestCase):
             invalid=photo('bad','green','All rights reserved')
             self.assertIsNone(verified_asset(invalid))
             gen=Mock();gen._fetch_context.return_value=context
+            exact=patch('footybitez.content.source_first.exact_article_context',return_value='');exact.start();self.addCleanup(exact.stop)
             with patch('footybitez.content.source_first.commons_exact_category',return_value=[a,b,invalid]),patch('footybitez.content.source_first.wikipedia_primary_photo',return_value=None):
                 plan=prepare(topic,gen,Mock())
                 self.assertFalse(plan.ready)
