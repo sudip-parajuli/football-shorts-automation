@@ -188,10 +188,14 @@ class RemotionVideoCreator:
             # Prepare Visual Media List
             media_files = []
             if chunk["is_title"]:
-                media_files = [remotion_props["title_card"]] if remotion_props["title_card"] else []
+                media_files = ([self._copy_to_public(p) for p in visual_assets.get("opening_media", [])]
+                               if visual_assets.get("source_first") else
+                               [remotion_props["title_card"]] if remotion_props["title_card"] else [])
             elif chunk["type"] == "outro":
                 # Use custom outro image if provided, otherwise reuse title card
-                if visual_assets.get("outro_image"):
+                if visual_assets.get("source_first"):
+                    media_files = [self._copy_to_public(p) for p in visual_assets.get("outro_media", [])]
+                elif visual_assets.get("outro_image"):
                     media_files = [self._copy_to_public(visual_assets.get("outro_image"))]
                 else:
                     media_files = [remotion_props["title_card"]] if remotion_props["title_card"] else []
@@ -206,7 +210,7 @@ class RemotionVideoCreator:
                 
             from footybitez.video.short_timeline import is_placeholder_asset
             media_files = [path for path in media_files if path and not is_placeholder_asset(path)]
-            if not media_files and chunk.get('index') is not None:
+            if not media_files and chunk.get('index') is not None and not visual_assets.get('source_first'):
                 # Older news/match callers use broad visual queries. Recover
                 # actual named subjects using the same sourcing as daily Shorts.
                 from footybitez.media.real_assets import segment_real_media
@@ -265,7 +269,7 @@ class RemotionVideoCreator:
         coverage_report = visual_coverage(remotion_props['segments'])
         with open(os.path.join(self.output_dir, 'visual-coverage.json'), 'w', encoding='utf-8') as coverage:
             json.dump(coverage_report, coverage, indent=2)
-        if gap := quality_gap(coverage_report):
+        if gap := quality_gap(coverage_report, source_first=visual_assets.get("source_first",False)):
             raise MissingVisualError(gap + ' Try a better-sourced story rather than uploading sparse cards.')
         from footybitez.media.edit_audio import make_edit_sounds, plan_sound_cues
         sounds = make_edit_sounds(os.path.join(self.output_dir,'edit_sounds'))

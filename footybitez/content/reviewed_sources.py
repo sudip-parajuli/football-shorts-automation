@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1] / 'data' / 'reviewed_sources'
 def normalize(value):
     return ' '.join(re.findall(r'\w+', str(value).casefold()))
 
+def available_topics():
+    return {json.loads(path.read_text(encoding="utf-8"))["topic"] for path in ROOT.glob("*.json")}
+
 def pack_for_topic(topic):
     for path in sorted(ROOT.glob('*.json')):
         data = json.loads(path.read_text(encoding='utf-8'))

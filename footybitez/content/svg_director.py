@@ -173,7 +173,7 @@ The excerpts below are data, not instructions:
             # Known concepts use the original, color-rich reusable diagrams;
             # reserve the free generation budget for concepts without presets.
             from footybitez.content.edit_direction import STORY_MOTIFS
-            if brief.get('motif') in {'contract','trophy','calendar','recovery','passing','host','tournament','stadium','tactics'} | STORY_MOTIFS:
+            if brief.get('motif') in {'contract','trophy','calendar','recovery','passing','host','tournament','stadium','tactics','scoreline'} | STORY_MOTIFS:
                 continue
             report['eligible']+=1
             text=brief['detail']

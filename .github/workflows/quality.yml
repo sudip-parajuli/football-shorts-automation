@@ -15,7 +15,7 @@ jobs:
           python-version: '3.12'
       - uses: ./.github/actions/setup-media
       - run: pip install python-dotenv pillow requests google-genai
-      - run: python -m unittest test_content_quality test_media_recovery test_video_preflight_integration test_reliable_writer test_spoken_visuals test_social_posts test_workflow_recovery test_editorial_editing test_content_history test_large_video_publishing test_fb_page_routing test_svg_director test_editing_tools test_requested_shorts test_publishing_state test_concept_visuals test_reviewed_sources -v
+      - run: python -m unittest test_content_quality test_media_recovery test_video_preflight_integration test_reliable_writer test_spoken_visuals test_social_posts test_workflow_recovery test_editorial_editing test_content_history test_large_video_publishing test_fb_page_routing test_svg_director test_editing_tools test_requested_shorts test_publishing_state test_concept_visuals test_reviewed_sources test_source_first -v
       - run: python -m compileall -q footybitez
   remotion:
     runs-on: ubuntu-latest
@@ -36,6 +36,15 @@ jobs:
         working-directory: remotion-video
       - run: npm run test:render-safety
         working-directory: remotion-video
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'pull_request'
+        with:
+          python-version: '3.12'
+      - name: Build actual source-first preview props
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install python-dotenv pillow requests google-genai
+          python scripts/source_ready_preview.py
       - name: Render no-publish visual preview
         if: github.event_name == 'pull_request'
         run: |
@@ -47,6 +56,9 @@ jobs:
           cp ../footybitez/data/reviewed_sources/athletic-*.jpg public/assets/
           for fixture in 794 795 798; do
             npx remotion render src/index.ts Main out/review-$fixture.mp4 --props=scripts/fixtures/review-$fixture.json --concurrency=2 --log=error
+          done
+          for name in san-siro morocco-2022; do
+            npx remotion render src/index.ts Main out/source-ready-$name.mp4 --props=out/source-ready-$name.json --concurrency=2 --log=error
           done
         working-directory: remotion-video
       - name: Upload no-publish visual preview artifacts
@@ -62,6 +74,8 @@ jobs:
             remotion-video/out/review-795.mp4
             remotion-video/out/review-798.mp4
             footybitez/data/reviewed_sources/athletic-policy.json
+            remotion-video/out/source-ready-*.mp4
+            remotion-video/out/source-ready-*.json
             remotion-video/out/SafeLeaderboard.png
             remotion-video/scripts/fixtures/preview-context-credit.txt
             remotion-video/scripts/fixtures/academy-training-credit.txt

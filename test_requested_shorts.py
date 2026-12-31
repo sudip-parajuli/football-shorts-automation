@@ -33,6 +33,14 @@ class RequestedShortTests(unittest.TestCase):
         self.history_mock.return_value.is_duplicate.return_value=False
         tools=patch('footybitez.video.preflight.require_media_tools');tools.start();self.addCleanup(tools.stop)
         music=patch('footybitez.media.music_selector.select_music',return_value=None);music.start();self.addCleanup(music.stop)
+        prepare=patch('footybitez.content.source_first.prepare')
+        self.prepare=prepare.start();self.addCleanup(prepare.stop)
+        self.prepare.return_value.ready=True
+        self.prepare.return_value.reviewed=True
+        self.prepare.return_value.matching.return_value=['one.jpg','two.jpg']
+        self.prepare.return_value.catalog.return_value=[]
+        rehearsal=patch('footybitez.content.source_first.rehearsal_report',return_value={'text_only_fraction':0,'substantive_fraction':1,'opening_media':True,'distinct_media':2,'media_fraction':1,'largest_media_fraction':.5})
+        rehearsal.start();self.addCleanup(rehearsal.stop)
         self.script={'title':'Requested story','hook':'A grounded opening','full_text':'Narration','segments':[]}
         self.module.ScriptGenerator.return_value.generate_script.return_value=self.script
         self.module.RemotionVideoCreator.return_value.create_video.return_value='preview.mp4'
@@ -41,6 +49,23 @@ class RequestedShortTests(unittest.TestCase):
     def cleanup(self):
         os.chdir(self.previous)
         self.directory.cleanup()
+
+    def test_source_failure_holds_before_script_or_render(self):
+        self.prepare.return_value.ready=False
+        with patch.dict(os.environ,{'GITHUB_OUTPUT':str(Path(self.directory.name)/'outputs.txt'),'ENABLE_UPLOAD':'true'}):
+            self.module.main(['--topic','Specific story'])
+        self.prepare.assert_called_once()
+        self.module.ScriptGenerator.return_value.generate_script.assert_not_called()
+        self.module.RemotionVideoCreator.return_value.create_video.assert_not_called()
+        self.assertIn('skipped=true',Path('outputs.txt').read_text())
+
+    def test_dynamic_plan_passed_to_writer(self):
+        self.prepare.return_value.reviewed=False
+        self.prepare.return_value.context='exact source evidence'
+        self.prepare.return_value.catalog.return_value=[{'subject':'Verified subject'}]
+        self.module.main(['--topic','Specific story'])
+        self.module.ScriptGenerator.return_value.generate_script.assert_called_once_with(
+            'Specific story','General',context='exact source evidence',visual_catalog=[{'subject':'Verified subject'}])
 
     def test_requested_topic_and_angle_reach_script_and_artifact_without_random_selection(self):
         topic='England vs Croatia UEFA Nations League 2026-11-17'
