@@ -274,6 +274,16 @@ class TopicGenerator:
         def is_unused(topic):
             return topic.lower() not in used_topics and not history.is_duplicate(topic)
 
+        # Prefer a source-ready editorial backlog over speculative random
+        # topics. Each pack is verified again by the daily source preflight.
+        if not category:
+            from footybitez.content.reviewed_sources import available_topics as reviewed_topics
+            reviewed=reviewed_topics()
+            ready=[(topic,name) for name,topics in self.categories.items()
+                   for topic in topics if topic in reviewed and is_unused(topic)]
+            if ready:
+                return random.choice(ready)
+
         # Select Category
         if not category:
             category = random.choice(list(self.categories.keys()))

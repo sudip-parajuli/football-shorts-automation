@@ -1,0 +1,96 @@
+{
+  "topic": "How the San Siro stadium became home to two clubs",
+  "sources": [
+    {
+      "entity": "San Siro",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d0428149472-c620e38e6fa9-1000--2016-final-milan/",
+      "summary": "San Siro was built for AC Milan in 1925, opened in 1926, and was named for its Milan district. Inter moved into the stadium in 1947. Both Milan and Inter share the stadium."
+    },
+    {
+      "entity": "Stadio San Siro",
+      "url": "https://www.uefa.com/uefachampionsleague/news/022a-0e933b9d8fdd-98791652690d-1000--stadio-san-siro/",
+      "summary": "AC Milan sold the stadium to the city in 1935. Enlarged stands increased the capacity to more than 50,000 in 1939. Inter moved there in 1947."
+    }
+  ],
+  "script": {
+    "title": "Why Milan and Inter share San Siro",
+    "hook": "Two Milan rivals share San Siro. But it was built for just one.",
+    "primary_entity": "San Siro",
+    "music_mood": "neutral",
+    "segments": [
+      {
+        "text": "San Siro opened in 1926 after being built for AC Milan in the district of the same name.",
+        "visual_keyword": "San Siro AC Milan",
+        "visual_entities": [
+          "San Siro"
+        ],
+        "evidence_ids": [
+          "S1"
+        ]
+      },
+      {
+        "text": "AC Milan sold the ground to the city in 1935. Its stands were later enlarged.",
+        "visual_keyword": "San Siro stands",
+        "visual_entities": [
+          "San Siro"
+        ],
+        "evidence_ids": [
+          "S2"
+        ]
+      },
+      {
+        "text": "Inter moved into the stadium in 1947, making the two Milan rivals share a home.",
+        "visual_keyword": "Inter Milan stadium",
+        "visual_entities": [
+          "San Siro"
+        ],
+        "evidence_ids": [
+          "S1",
+          "S2"
+        ]
+      }
+    ],
+    "outro": "The shared San Siro began as AC Milan's home before Inter arrived."
+  },
+  "media": [
+    {
+      "file": "sansiro-exterior.jpg",
+      "subject": "San Siro",
+      "segment_terms": [
+        "san siro"
+      ],
+      "sha1": "f7b29248f4325af29e8beb599b3bea3435b04460",
+      "creator": "https://www.flickr.com/photos/johnseb/",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Giuseppe_Meazza_(San_Siro)_stadium,_exterior_view.jpg",
+      "description": "Exterior of San Siro, photographed well after its opening; resized/recompressed, context only"
+    },
+    {
+      "file": "sansiro-interior.jpg",
+      "subject": "San Siro stands",
+      "segment_terms": [
+        "stands"
+      ],
+      "sha1": "fd7eaa289fdaf90d504e538aba99dd593cd6b33c",
+      "creator": "https://www.flickr.com/photos/prijordao/",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:San_Siro_Stadium_(Meazza)_panorama_empty.jpg",
+      "description": "Empty interior of San Siro, not an archival record of the 1930s expansion; resized/recompressed, context only"
+    },
+    {
+      "file": "sansiro-sharing.jpg",
+      "subject": "San Siro stadium",
+      "segment_terms": [
+        "milan"
+      ],
+      "sha1": "328922f4fb9547c8ac8ca1932649bc0a23ddf3d4",
+      "creator": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Milano_stadion_San_Siro.jpg",
+      "description": "San Siro stadium exterior, modern context; resized/recompressed, context only"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "topic": "Morocco's 2022 World Cup quarterfinal against Portugal",
+  "sources": [
+    {
+      "entity": "Morocco Portugal 2022",
+      "url": "https://www.fifa.com/en/articles/morocco-portugal",
+      "summary": "Morocco played Portugal at Al Thumama Stadium in Doha on 10 December 2022. Youssef En-Nesyri headed Yahya Attia-Alla’s cross in the 42nd minute. Morocco goalkeeper Yassine Bounou made saves. Morocco held its lead and became the first African team to reach the World Cup semi-finals."
+    },
+    {
+      "entity": "Morocco Portugal 2022",
+      "url": "https://inside.fifa.com/blogs//fwc-2022-live-blog-vi-en",
+      "summary": "Morocco won 1-0 over Portugal in the World Cup quarter-final, thanks to a headed goal by Youssef En-Nesyri. The victory sent Morocco through to the semi-finals, the first African team ever to reach that stage."
+    }
+  ],
+  "script": {
+    "title": "How Morocco made World Cup history in 2022",
+    "hook": "At Al Thumama Stadium, Morocco faced Portugal for a place in World Cup history.",
+    "primary_entity": "Morocco",
+    "music_mood": "neutral",
+    "segments": [
+      {
+        "text": "Youssef En-Nesyri headed home Yahya Attia-Alla's cross in the 42nd minute. Morocco had the lead.",
+        "visual_keyword": "Youssef En-Nesyri Morocco",
+        "visual_entities": [
+          "Youssef En-Nesyri"
+        ],
+        "evidence_ids": [
+          "S1"
+        ]
+      },
+      {
+        "text": "Portugal could not find an equaliser, and Morocco goalkeeper Yassine Bounou helped preserve the lead.",
+        "visual_keyword": "Yassine Bounou Morocco",
+        "visual_entities": [
+          "Yassine Bounou"
+        ],
+        "evidence_ids": [
+          "S1",
+          "S2"
+        ]
+      },
+      {
+        "text": "Morocco beat Portugal 1-0 to book a place in the World Cup semi-finals.",
+        "visual_keyword": "Morocco Portugal score diagram",
+        "visual_entities": [],
+        "evidence_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "outro": "En-Nesyri's goal sent Morocco through, the first African team ever to reach a World Cup semi-final."
+  },
+  "media": [
+    {
+      "file": "morocco-ennesyri.jpg",
+      "subject": "Youssef En-Nesyri",
+      "segment_terms": [
+        "en-nesyri"
+      ],
+      "sha1": "ef876a030adb36cf5d72f0feb4a50a2fadc30ce7",
+      "creator": "Nawfel Ajari",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ennesyri.jpg",
+      "description": "En-Nesyri during a 2023 friendly against Burkina Faso, not the 2022 goal; resized/recompressed, context only"
+    },
+    {
+      "file": "morocco-bounou.jpg",
+      "subject": "Yassine Bounou",
+      "segment_terms": [
+        "bounou"
+      ],
+      "sha1": "a3640cae0d86e720eb9586959c0170c3b1be974d",
+      "creator": "Nawfel Ajari",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bounou.jpg",
+      "description": "Bounou during a 2023 friendly against Burkina Faso, not the 2022 save; resized/recompressed, context only"
+    },
+    {
+      "file": "morocco-thumama.jpg",
+      "subject": "Al Thumama Stadium",
+      "segment_terms": [
+        "al thumama"
+      ],
+      "sha1": "ed3c75d16874c054572820795bf8b847fa0331ef",
+      "creator": "Adnen1985",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_at_Al_Thumama_Stadium.jpg",
+      "description": "Al Thumama Stadium during Qatar 2022; not a claim of the quarter-final moment; resized/recompressed, context only"
+    }
+  ]
+}

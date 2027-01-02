@@ -190,7 +190,7 @@ class ScriptGenerator:
                         break
         return None
 
-    def generate_script(self, topic, category="General", context=None):
+    def generate_script(self, topic, category="General", context=None, visual_catalog=None):
         """
         Generates a researched short via configured providers; skips on failure.
         """
@@ -227,7 +227,8 @@ class ScriptGenerator:
         from footybitez.content.short_writer import ShortWriter
         if not hasattr(self, "_short_writer"):
             self._short_writer = ShortWriter(self.groq_keys, self.gemini_keys, self.anthropic_api_key)
-        result = self._short_writer.write(topic, category, context, self._validate_script_data)
+        result = (self._short_writer.write(topic, category, context, self._validate_script_data, visual_catalog=visual_catalog)
+                  if visual_catalog is not None else self._short_writer.write(topic, category, context, self._validate_script_data))
         if result:
             return self._sanitize_visual_keywords(result)
         logger.error("No provider produced a publishable script. Skipping this topic.")

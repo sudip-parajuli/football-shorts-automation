@@ -1,7 +1,7 @@
 """Word-anchored visual beats for Shorts. No equal-time paragraph slides."""
 import math
 import re
-from footybitez.content.edit_direction import graphic_brief, concept_motif, CONCEPT_HEADLINES, SUBSTANTIVE_MOTIFS, STORY_MOTIFS
+from footybitez.content.edit_direction import graphic_brief, concept_motif, CONCEPT_HEADLINES, SUBSTANTIVE_MOTIFS, STORY_MOTIFS, scoreline
 from footybitez.content.staging import photo_treatment
 
 
@@ -136,6 +136,13 @@ def plan_visual_beats(text, timing, duration, media=None, fps=24, offset=0, medi
             and ('football' in context_subject or 'soccer' in context_subject)):
             process = False
         exact_host=(brief['motif']=='host' and known.get('role')=='host location' and bool(matches))
+        result = scoreline(local)
+        if result and not concept:
+            teams,score=result
+            brief.update(motif='scoreline',layout='scoreline',label='MATCH RESULT',
+                         headline='Full time',focus=score,actors=teams,detail=local)
+            source=''
+            theme=None
         if source and process and not exact_host:
             source = ''
         from footybitez.media.attribution import on_screen_credit
@@ -162,16 +169,32 @@ def visual_coverage(segments):
     substantive = 0
     weak = 0
     sources = set()
-    for segment in segments:
+    photo_frames = {}
+    opening_media = False
+    first = True
+    credited_diagrams = {}
+    for segment_index,segment in enumerate(segments):
         for scene in segment.get('visual_scenes', []):
             brief = scene.get('graphic') or {}
             count = max(0,int(scene['duration_frames']))
+            if first and count:
+                opening_media = scene['kind']=='media' and bool(scene.get('src'))
+                first = False
             if scene['kind']=='media' and scene.get('src'):
                 frames['media'] += count
                 sources.add(scene['src'])
+                photo_frames[scene['src']] = photo_frames.get(scene['src'],0)+count
             elif scene['kind']=='diagram' or brief.get('motif') or brief.get('artwork'):
                 frames['illustrated'] += count
-                if scene['kind']=='diagram' or brief.get('motif') in SUBSTANTIVE_MOTIFS:
+                motif=brief.get('motif')
+                signature=None
+                if scene['kind']=='diagram' and visual_theme(scene.get('narration_snippet','')) == scene.get('theme') and scene.get('theme'):
+                    signature=('theme',scene['theme'])
+                elif motif in SUBSTANTIVE_MOTIFS and brief.get('headline') == CONCEPT_HEADLINES.get(motif):
+                    signature=('concept',motif)
+                elif motif=='scoreline' and scoreline(brief.get('detail','')) == (brief.get('actors'),brief.get('focus')):
+                    signature=('score',tuple(brief['actors']),brief['focus'])
+                if signature and credited_diagrams.setdefault(signature,segment_index)==segment_index:
                     substantive += count
                 else:
                     weak += count
@@ -181,15 +204,23 @@ def visual_coverage(segments):
     report = {name+'_frames':value for name,value in frames.items()}
     report.update(substantive_diagram_frames=substantive, weak_illustration_frames=weak,
                   substantive_fraction=(frames['media']+substantive)/max(1,total),
-                  distinct_media=len(sources), total_frames=total, media_fraction=frames['media']/max(1,total),
+                  distinct_media=len(sources), opening_media=opening_media,
+                  largest_media_fraction=max(photo_frames.values(),default=0)/max(1,total), total_frames=total, media_fraction=frames['media']/max(1,total),
                   illustrated_fraction=frames['illustrated']/max(1,total),
                   text_only_fraction=frames['text_only']/max(1,total))
     return report
 
 
-def quality_gap(report):
+def quality_gap(report, source_first=False):
     if report['text_only_fraction'] > .40:
         return 'More than 40% of the Short is text-only.'
     if report['substantive_fraction'] < .60:
         return 'Fewer than 60% of frames contain real media or a substantive explanatory diagram.'
+    if source_first:
+        if not report.get('opening_media'):
+            return 'The opening has no prequalified documentary photo.'
+        if report.get('distinct_media',0)<2 or report.get('media_fraction',0)<.35:
+            return 'Too few distinct verified photos in the actual edit.'
+        if report.get('largest_media_fraction',1)>.60:
+            return 'One photo dominates more than 60% of the edit.'
     return ''

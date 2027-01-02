@@ -2,6 +2,16 @@
 import re
 
 
+def scoreline(text):
+    """Extract one explicit winner / opponent / score from spoken facts.
+
+    Do not invent or reorder teams on a guessed result. Match a conservative
+    grammar and only render values present verbatim in the sentence.
+    """
+    m=re.search(r"^([A-Z][\w.'’ -]{1,35}?) (?:beat|defeated) ([A-Z][\w.'’ -]{1,35}?) (\d{1,2})[-–](\d{1,2})(?:\s|[.!?,]|$)",str(text).strip())
+    if not m or int(m[3])<=int(m[4]): return None
+    return [m[1],m[2]],f"{m[3]}-{m[4]}"
+
 def graphic_brief(text):
     text = re.sub(r"[*_`]", "", str(text)).strip()
     words = text.split()
@@ -61,7 +71,7 @@ def graphic_brief(text):
 # predicates require the underlying concepts in the actual story, not just a
 # coincidentally similar keyword or visual prompt.
 SUBSTANTIVE_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value', 'eligibility-two-paths',
-                       'tournament', 'calendar', 'passing', 'tactics', 'contract'}
+                       }
 STORY_MOTIFS = {'playoff-path', 'playoff-seeded', 'playoff-selection', 'playoff-final', 'academy-path', 'academy-staff', 'academy-value', 'eligibility-two-paths'}
 
 def topic_text(value):

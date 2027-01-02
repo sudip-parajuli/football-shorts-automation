@@ -163,6 +163,7 @@ jobs:
           footybitez/output/remotion-render.log
           footybitez/output/render-props.json
           footybitez/output/visual-plan.json
+          footybitez/output/source-plan.json
           footybitez/output/visual-review/
           footybitez/output/svg-report.json
           footybitez/output/visual-coverage.json

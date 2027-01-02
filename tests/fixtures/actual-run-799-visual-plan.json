@@ -1,0 +1,291 @@
+{
+  "segments": [
+    {
+      "type": "hook",
+      "duration": 3.82,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 92,
+          "headline": "Can you recall when the",
+          "narration_snippet": "Can you recall when the Netherlands claimed their first European title?",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 11,
+          "graphic": {
+            "motif": "",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "Can you recall when the Netherlands claimed",
+            "detail": "Can you recall when the Netherlands claimed their first European title?",
+            "focus": "",
+            "actors": [],
+            "status": "",
+            "artwork": {
+              "svg": "<svg viewBox=\"0 0 400 300\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"><circle cx=\"200\" cy=\"140\" r=\"80\" stroke=\"currentColor\" stroke-width=\"6\" fill=\"none\" /><path d=\"M160 140 L190 170 L250 110\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" /><path d=\"M140 230 L260 230\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" /><path d=\"M200 220 L200 260\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" /></svg>",
+              "anchor": "Netherlands claimed their first European title",
+              "motion": "draw"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "segment_0",
+      "duration": 5.71,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 81,
+          "headline": "The eighth UEFA European Championship",
+          "narration_snippet": "The eighth UEFA European Championship took place in West Germany",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 10,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "The eighth UEFA European Championship took place",
+            "detail": "The eighth UEFA European Championship took place in West Germany",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 81,
+          "duration_frames": 56,
+          "headline": "during June 1988.",
+          "narration_snippet": "during June 1988.",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 10,
+          "word_end": 13,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "number",
+            "label": "THE STORY",
+            "headline": "during June 1988.",
+            "detail": "during June 1988.",
+            "focus": "1988",
+            "actors": [],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "segment_1",
+      "duration": 5.02,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 69,
+          "headline": "France entered as the defending",
+          "narration_snippet": "France entered as the defending champions, but they failed to",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 10,
+          "graphic": {
+            "motif": "trophy",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "France entered as the defending champions, but",
+            "detail": "France entered as the defending champions, but they failed to",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 69,
+          "duration_frames": 51,
+          "headline": "qualify for this tournament.",
+          "narration_snippet": "qualify for this tournament.",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 10,
+          "word_end": 14,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "qualify for this tournament.",
+            "detail": "qualify for this tournament.",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "segment_2",
+      "duration": 6.24,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 78,
+          "headline": "The Netherlands ultimately won the",
+          "narration_snippet": "The Netherlands ultimately won the entire tournament, securing their",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 9,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "MATCHROOM",
+            "headline": "The Netherlands ultimately won the entire tournament,",
+            "detail": "The Netherlands ultimately won the entire tournament, securing their",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 78,
+          "duration_frames": 72,
+          "headline": "very first European championship title.",
+          "narration_snippet": "very first European championship title.",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 9,
+          "word_end": 14,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "very first European championship title.",
+            "detail": "very first European championship title.",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "segment_3",
+      "duration": 6.43,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 82,
+          "headline": "Remarkably, this tournament ended without",
+          "narration_snippet": "Remarkably, this tournament ended without a single sending off",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 9,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "Remarkably, this tournament ended without a single",
+            "detail": "Remarkably, this tournament ended without a single sending off",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        },
+        {
+          "from_frame": 82,
+          "duration_frames": 72,
+          "headline": "or any knockout matches going",
+          "narration_snippet": "or any knockout matches going to extra time.",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 9,
+          "word_end": 17,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "or any knockout matches going to extra",
+            "detail": "or any knockout matches going to extra time.",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "duration": 3.53,
+      "timing_source": "provider_word_marks",
+      "visual_scenes": [
+        {
+          "from_frame": 0,
+          "duration_frames": 85,
+          "headline": "Which team will you support",
+          "narration_snippet": "Which team will you support in the upcoming European tournament?",
+          "theme": "",
+          "src": "",
+          "kind": "editorial",
+          "photo_treatment": "photo",
+          "photo_credits": [],
+          "visual_reason": "Narration-derived editorial graphic",
+          "word_start": 0,
+          "word_end": 10,
+          "graphic": {
+            "motif": "tournament",
+            "layout": "statement",
+            "label": "THE STORY",
+            "headline": "Which team will you support in the",
+            "detail": "Which team will you support in the upcoming European tournament?",
+            "focus": "",
+            "actors": [],
+            "status": ""
+          }
+        }
+      ]
+    }
+  ]
+}

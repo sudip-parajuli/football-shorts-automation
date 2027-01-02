@@ -63,7 +63,9 @@ def main(argv=None):
         from footybitez.video.remotion_video_creator import MissingVisualError
         tried = set()
         had_script = False
-        attempts=1 if requested_topic else 3
+        had_source_plan = False
+        attempts=1 if requested_topic else 5
+        media_sourcer = MediaSourcer()
         for attempt in range(1, attempts+1):
             if requested_topic:
                 topic,category=requested_topic,requested_category
@@ -80,8 +82,23 @@ def main(argv=None):
                 continue
             tried.add(topic)
             logger.info("Attempt %s/%s: %s", attempt, attempts, topic)
-            script = script_gen.generate_script(topic, category)
+            # Source feasibility comes before writing or narration. Reviewed
+            # source packs and dynamic exact-article/category sources use the
+            # same plan and visual-quality gate.
+            from footybitez.content.source_first import prepare, rehearsal_report
+            plan = prepare(topic, script_gen, media_sourcer)
+            if not plan.ready:
+                logger.warning("Holding %s before script: fewer than two verified distinct source photos.", topic)
+                media_sourcer.cleanup()
+                continue
+            had_source_plan = True
+            if plan.reviewed:
+                script = script_gen.generate_script(topic, category)
+            else:
+                script = script_gen.generate_script(topic, category, context=plan.context,
+                                                    visual_catalog=plan.catalog())
             if not script:
+                media_sourcer.cleanup()
                 continue
             had_script = True
             import json
@@ -89,32 +106,33 @@ def main(argv=None):
             with open("footybitez/output/script.json", "w", encoding="utf-8") as report:
                 json.dump({"topic": topic, "category": category, "script": script}, report, indent=2)
             logger.info(f"Script Generated: {script['full_text']}")
-            # 3. Get Visuals (Pexels)
-            logger.info(f"Fetching media for topic: {topic}")
-            media_sourcer = MediaSourcer()
-        
-            from footybitez.media.real_assets import segment_real_media
-            segment_media = []
-            for index, segment in enumerate(script.get("segments", [])):
-                paths = segment_real_media(media_sourcer, segment, script, index)
-                segment_media.append(paths)
-                logger.info("Segment %s: %s real photos/clips", index + 1, len(paths))
-            # Spend the limited media budget on the actual story first. The opening
-            # uses a relevant story asset, not a broad keyword-search title card.
-            title_card_path = next((path for pool in segment_media for path in pool if path), None)
-            profile_image_path = title_card_path
-
+            segment_media = [plan.matching(segment['text'],segment_index=index+1)
+                             for index,segment in enumerate(script.get('segments', []))]
+            opening = plan.matching(script['hook'],segment_index=0)
+            closing = plan.matching(script.get('outro',''),segment_index=len(segment_media)+1)
             visual_assets = {
-                "title_card": title_card_path,
-                "profile_image": profile_image_path,
-                "segment_media": segment_media # Now a list of lists [[p1, p2], [p3, p4]...]
+                "title_card": opening[0] if opening else None,
+                "opening_media": opening,
+                "outro_media": closing,
+                "profile_image": opening[0] if opening else None,
+                "segment_media": segment_media,
+                "source_first": True,
             }
-            from footybitez.media.football_assets import scene_club_logos
-            visual_assets['club_logos'] = list(dict.fromkeys(path for segment in script.get('segments',[])
-                for path in scene_club_logos(media_sourcer,segment)))[:2]
-        
-            logger.info(f"Assets gathered. Title: {bool(title_card_path)}, Profile: {bool(profile_image_path)}, Media: {len(segment_media)}")
-        
+            with open("footybitez/output/source-plan.json", "w", encoding="utf-8") as report:
+                json.dump({"topic":topic,"reviewed":plan.reviewed,"sources":plan.catalog(),
+                           "opening":bool(opening),"covered_segments":[bool(p) for p in segment_media],
+                           "ending":bool(closing)},report,indent=2)
+            if not opening or len({path for pool in [opening,*segment_media,closing] for path in pool}) < 2:
+                logger.warning("Holding %s: script does not match the prequalified source photos.",topic)
+                media_sourcer.cleanup()
+                continue
+
+            from footybitez.video.short_timeline import quality_gap
+            estimate=rehearsal_report(script,visual_assets)
+            if gap:=quality_gap(estimate,source_first=True):
+                logger.warning("Holding %s before narration: %s",topic,gap)
+                media_sourcer.cleanup()
+                continue
             # 3.1 Get Random Music (NEW)
             from footybitez.media.music_selector import select_music
             background_music = select_music(script.get("music_mood", "neutral"))
@@ -129,11 +147,11 @@ def main(argv=None):
                 continue
             break
         else:
-            if not had_script:
+            if had_source_plan and not had_script:
                 if requested_topic:
                     raise RuntimeError(f'No grounded script passed editorial checks for requested topic: {requested_topic}')
                 raise RuntimeError("All candidate topics failed editorial or research checks")
-            logger.warning("No topic had both a grounded script and relevant visuals. Skipping upload.")
+            logger.warning("No topic had both verified sources and a grounded visual edit. Skipping upload.")
             if os.getenv("GITHUB_OUTPUT"):
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                     output.write("skipped=true\n")
